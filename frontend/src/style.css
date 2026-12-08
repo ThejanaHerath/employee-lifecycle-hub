@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  color: #122a38;
+  background: #eff5f3;
+  font-synthesis: none;
+}
+
+.site-header {
+  @apply flex items-center justify-between gap-3 border-b px-4 py-4 sm:px-8;
+  border-color: #dce8e2;
+  background: #fafcfb;
+}
+.brand { @apply flex items-center gap-3 text-sm font-semibold sm:text-base; }
+.brand-mark {
+  @apply flex h-9 w-9 shrink-0 items-center justify-center gap-0.5 rounded-lg;
+  background: #095e53;
+}
+.brand-mark span { width: 3px; border-radius: 2px; height: 10px; background: #a5edce; }
+.brand-mark span:nth-child(2) { height: 17px; background: #fff; }
+.brand-mark span:nth-child(3) { height: 13px; }
+.auth-layout {
+  @apply grid place-items-center px-4 py-12 sm:py-20;
+  background: radial-gradient(ellipse at 50% 0%, #e0f0e8 0%, transparent 65%);
+}
+.auth-card {
+  @apply w-full max-w-md rounded-2xl border p-6 sm:p-9;
+  background: #fff;
+  border-color: #dce8e2;
+  box-shadow: 0 18px 50px #15362c0c;
+}
+h1 { @apply text-3xl font-semibold tracking-tight; }
+.description { @apply mt-2 text-sm leading-relaxed; color: #455e61; }
+.auth-form { @apply mt-7 grid gap-4; }
+.form-field { @apply grid gap-1.5 text-sm font-medium; }
+.form-field input {
+  @apply w-full rounded-lg border px-3 py-2.5 text-base;
+  border-color: #b7ccc6;
+  background: #fbfdfc;
+}
+input:focus-visible, a:focus-visible, button:focus-visible {
+  outline: 2px solid #168376;
+  outline-offset: 3px;
+}
+.field-help { @apply mt-1.5 text-sm; color: #455e61; }
+.primary-action, .secondary-action { @apply rounded-lg px-4 py-2.5 text-sm font-semibold; }
+.primary-action { @apply mt-1 w-full; background: #095e53; color: #fff; }
+.primary-action:hover { background: #07463e; }
+.secondary-action { border: 1px solid #b7ccc6; white-space: nowrap; }
+button:disabled { @apply cursor-wait opacity-70; }
+a { @apply text-sm font-semibold underline-offset-4 hover:underline; color: #095e53; }
+.card-links { @apply mt-6 flex flex-wrap justify-between gap-3 border-t pt-5; border-color: #dce8e2; }
+.error, .notice { @apply my-2 rounded-lg px-3 py-2.5 text-sm; }
+.error { background: #fff1ef; color: #8f2c24; }
+.notice { background: #e5f5ed; color: #19563d; }
+.workspace { @apply mx-auto max-w-4xl px-5 py-10 sm:py-14; }
+.account-card { @apply mt-6 rounded-2xl border bg-white p-6 sm:p-8; border-color: #dce8e2; }
+.account-card h2 { @apply text-xl font-semibold; }
+.account-card dl { @apply my-6 grid gap-4 sm:grid-cols-3; }
+.account-card dt { @apply text-sm font-medium; color: #455e61; }
+.account-card dd { @apply mt-1 break-words; }

@@ -24,6 +24,34 @@ Make one employee record the Single Source of Truth, publish every lifecycle cha
   - `team/qa/` — QA test execution matrix & `BUGS_AND_DEFECTS.md` (**Sathushka**)
   - `team/scrum-master/` — Sprint governance, risk register & standups/minutes (**Janith**)
 
+## Run Milestone 1 locally
+
+From the repository root in PowerShell, install the backend dependencies and start the API.
+
+```powershell
+Set-Location backend
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements-dev.txt
+$env:AUTH_MODE = 'test'
+$env:DEV_MAIL_CAPTURE = 'true'
+$env:DEV_TEST_PASSWORD = Read-Host 'Choose a disposable test password of at least 12 characters' -MaskInput
+.venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+In another terminal, run `npm ci` and `npm run dev` in `frontend/`, then open [localhost:5173](http://localhost:5173). Use a synthetic account such as `hr@surge-demo.test` and the disposable password you entered. List all six test logins with `.venv/Scripts/python.exe -m app.seed_test_accounts` from `backend/`. The test accounts and their sessions reset when the API restarts.
+
+After requesting a reset, open the account's HTML message under `backend/.dev-mail/` and follow its link. The inbox lives on the API machine and each file is replaced by the next reset request for that address. The API never serves the inbox over HTTP. Close the message and remove the local inbox files after QA.
+
+Run `.venv/Scripts/python.exe -m pytest -q` in `backend/` and `npm run build` in `frontend/` to reproduce the verification.
+
+### Hosted Supabase
+
+Use `AUTH_MODE=supabase` in a new backend terminal with the project URL, publishable key, secret key, and `DATABASE_URL` set in `backend/.env`. The database account must read `public.user_profiles` and `auth.sessions` so the API can deny signed-out tokens immediately. The frontend only uses its project URL, publishable key, and API base URL.
+
+Allow `http://localhost:5173/reset-password` in Supabase Auth URL Configuration. Use `DEV_MAIL_CAPTURE=false` for normal email recovery, and open hosted reset links in the same browser profile that requested them. Use `DEV_MAIL_CAPTURE=true` for the local demo with the six synthetic accounts. In that mode the API generates the Supabase link without SMTP and puts it in the local inbox.
+
+From `backend/`, run `.venv/Scripts/python.exe -m app.seed_test_accounts --apply` to create or sync the six synthetic identities and their role profiles. The helper asks for initial passwords only when an account is new.
+
 ## Team
 - **Thejana Herath (`CB017303`)** — Developer
 - **Pasindu Yatiwella (`CB018860`)** — Business Analyst (BA)

@@ -21,18 +21,20 @@
 ## 2. Sprint 1 Remaining Development Tasks (Target: By 18 Dec 2026)
 
 ### Environment & Scaffolding
-- [ ] Install Python 3.12 locally & fill `SUPABASE_SECRET_KEY`, `DATABASE_URL`, `GITHUB_TEST_ORG`, and `GITHUB_ORG_TOKEN` in git-ignored `backend/.env`.
+- [x] Install Python 3.12.10 for the Windows user and create `backend/.venv`.
+- [ ] Fill `SUPABASE_SECRET_KEY`, `DATABASE_URL`, `GITHUB_TEST_ORG`, and `GITHUB_ORG_TOKEN` in git-ignored `backend/.env`.
 - [ ] Create dedicated GitHub Education Test Organization (e.g., `surge-lifecycle-sandbox`) with teams `engineering`, `qa`, `product`.
-- [ ] Scaffold `backend/` FastAPI application (`app/main.py`, `app/config.py`, `app/db.py`, `app/auth.py`, `requirements.txt`, `pytest` setup).
-- [ ] Scaffold `frontend/` React (**JavaScript `.jsx`**) + Vite + Tailwind CSS + `@supabase/supabase-js` client.
-- [ ] Create synthetic role test accounts in Supabase Auth + `public.user_profiles` (`HR`, `IT_ADMIN`, `AUDITOR`, `MANAGER`, `EMPLOYEE`, `PAYROLL_ADMIN`).
+- [x] Scaffold `backend/` FastAPI application (`app/main.py`, `app/config.py`, `app/db.py`, `app/auth.py`, `requirements.txt`, `pytest` setup).
+- [x] Scaffold `frontend/` React (**JavaScript `.jsx`**) + Vite + Tailwind CSS + `@supabase/supabase-js` client.
+- [x] Build the six-role seed helper with preview and explicit apply options.
+- [ ] Seed the synthetic role test accounts in hosted Supabase Auth and `public.user_profiles` once credentials are available.
 
 ### Group A — Authentication & Password Security (`US-01` – `US-05`)
-- [ ] `US-01`: Sign-in screen + FastAPI JWT verification & `require_roles(...)` dependency guards (`401` / `403`).
-- [ ] `US-02`: Sign-out action clearing session & locking protected routes.
-- [ ] `US-03`: **Forgot password?** link on login opening work-email reset request (neutral confirmation + rate limiting).
-- [ ] `US-04`: Reset-password completion screen handling one-time expiring Supabase recovery token & invalidating old sessions.
-- [ ] `US-05`: **Change password** entry from login/header requiring active session + current-password verification.
+- [x] `US-01`: Sign-in screen + FastAPI JWT verification & `require_roles(...)` dependency guards (`401` / `403`).
+- [x] `US-02`: Sign-out action clearing session & locking protected routes.
+- [x] `US-03`: **Forgot password?** link on login opening work-email reset request (neutral confirmation + rate limiting).
+- [x] `US-04`: Reset-password completion via Supabase PKCE and an opt-in local captured inbox.
+- [x] `US-05`: **Change password** entry from sign-in and the workspace requiring active session + current-password verification.
 
 ### Group B — HR Employee Directory, Hire & Exit (`US-06` – `US-09`)
 - [ ] `US-06`: `POST /api/employees` & HR Register Hire form committing `employees` + `lifecycle_events` (`employee.hired`, `seq=1`) + `event_deliveries` + `audit_logs` in **one atomic DB transaction** (rejecting duplicates `409` & non-HR `403`).
@@ -47,6 +49,7 @@
 - [ ] `US-15`: Idempotent delivery enforcement (`(connector_id, event_id)` deduplication + `POST /api/events/{id}/simulate-duplicate` demo endpoint).
 - [ ] `US-16`: `GET /api/deliveries` & IT Admin Delivery Inspector (showing dispatch status vs. observed access & sanitized failure reasons).
 - [ ] `US-17`: HR Per-Employee Onboarding/Offboarding Progress summary badges (`PENDING` / `COMPLETE` / `FAILED`).
+  - GitHub onboarding stays `PENDING` while the grant is `PENDING_INVITE`, then moves to `COMPLETE` when the grant is `ACTIVE`. The IT inspector shows dispatch separately from observed membership.
 
 ---
 
@@ -67,7 +70,7 @@
 
 | Module / Endpoint Group | Related Stories | Status | Notes for Sathushka (QA) |
 | :--- | :--- | :---: | :--- |
-| Auth & Password Flows (`/login`, `/reset-password`, `/api/auth/me`) | `US-01`..`US-05` | `NOT_BUILT_YET` | Will seed 6 role test accounts once scaffolded |
+| Auth & Password Flows (`/login`, `/forgot-password`, `/reset-password`, `/change-password`, `/api/auth/*`) | `US-01`..`US-05` | `READY_FOR_QA` | Test mode covers `TC-AUTH-01..15`. Live verification requires backend credentials, synthetic account seeding and the reset redirect allowlist. Setup is in the repository README. |
 | HR Employees API & UI (`/api/employees`, `/api/employees/{id}/exit`) | `US-06`..`US-09` | `NOT_BUILT_YET` | DB schema ready on Supabase |
 | Connectors & Outbox Worker (`Mock Workspace` + `Real GitHub Org`) | `US-10`..`US-15` | `NOT_BUILT_YET` | Seeded rules ready in `access_mapping_rules` |
 | IT Delivery Inspector & HR Progress Badges (`/api/deliveries`) | `US-16`..`US-17` | `NOT_BUILT_YET` | — |
@@ -76,3 +79,4 @@
 
 ## 5. Developer Activity Log
 - **`2026-12-08` (Thejana + Antigravity):** Created public GitHub repo `ThejanaHerath/employee-lifecycle-hub`, provisioned Supabase Postgres 17 (`ivxnivbhtqzfuzketlku`, `ap-south-1`), applied 9-table schema + RLS + immutable audit trigger, configured `.env.example` templates, Codex `AGENTS.md` hierarchy, and multi-role `team/` progress tracking system.
+- **`2026-12-08` (Thejana + Codex):** Built Milestone 1 (`US-01..05`) with local captured recovery mail and the hosted Supabase Auth adapter. Ran 24 pytest cases and the Vite production build. Browser-tested HR sign-in and sign-out, the change-password entry, and the reset request writing to the local inbox. Verified the seed helper in preview mode.
