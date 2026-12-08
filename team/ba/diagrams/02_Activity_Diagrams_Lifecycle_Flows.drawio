@@ -1,0 +1,288 @@
+<mxfile host="app.diagrams.net" modified="2026-12-08T00:49:00.000Z" agent="Antigravity" version="24.7.0" type="device">
+  <diagram id="act-hire-flow" name="1. New Hire &amp; Parallel Provisioning">
+    <mxGraphModel dx="1560" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="1220" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- SWIMLANE BACKGROUNDS & HEADERS (Container-free flat coords for clean orthogonal routing) -->
+        <mxCell id="lane1" value="HR Officer" style="swimlane;startSize=36;fillColor=#eff6ff;strokeColor=#1e3a8a;fontStyle=1;fontSize=13;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="30" y="30" width="310" height="1140" as="geometry" />
+        </mxCell>
+        <mxCell id="lane2" value="Lifecycle Hub (API &amp;amp; Database)" style="swimlane;startSize=36;fillColor=#eef2ff;strokeColor=#1e3a8a;fontStyle=1;fontSize=13;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="340" y="30" width="350" height="1140" as="geometry" />
+        </mxCell>
+        <mxCell id="lane3" value="Async Outbox &amp;amp; Connector Worker" style="swimlane;startSize=36;fillColor=#ecfdf5;strokeColor=#1e3a8a;fontStyle=1;fontSize=13;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="690" y="30" width="400" height="1140" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4" value="Connected Platforms (GitHub / Jira / Mocks)" style="swimlane;startSize=36;fillColor=#fffbeb;strokeColor=#1e3a8a;fontStyle=1;fontSize=13;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="30" width="440" height="1140" as="geometry" />
+        </mxCell>
+
+        <!-- INITIAL NODE -->
+        <mxCell id="start1" value="" style="ellipse;html=1;shape=startState;fillColor=#111827;strokeColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="170" y="85" width="30" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- HR ACTIONS -->
+        <mxCell id="a_open_form" value="Open Register Hire Form" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="85" y="145" width="200" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="a_submit_hire" value="Enter Employee Details &amp;amp;&lt;br&gt;Submit Hire Request" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="85" y="220" width="200" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- HUB API & DB VALIDATION -->
+        <mxCell id="a_check_rbac" value="Verify Session &amp;amp; HR Role" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4338ca;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="410" y="222" width="210" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="d_rbac" value="Authorized&lt;br&gt;HR Role?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef08a;strokeColor=#ca8a04;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="295" width="110" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a_err_403" value="Display 403 Forbidden Error" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#b91c1c;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="85" y="308" width="200" height="44" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a_validate" value="Validate Fields &amp;amp; Check&lt;br&gt;Duplicate Work Email" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4338ca;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="410" y="400" width="210" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="d_valid" value="Valid &amp;amp; Unique&lt;br&gt;Email?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef08a;strokeColor=#ca8a04;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="480" width="110" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a_err_400" value="Display Validation / Duplicate&lt;br&gt;Email Error (Zero Rows Saved)" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#b91c1c;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="85" y="491" width="205" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a_commit" value="Commit Employee Record &amp;amp;&lt;br&gt;Versioned employee.hired Event" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1e40af;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="405" y="585" width="220" height="52" as="geometry" />
+        </mxCell>
+
+        <!-- OUTBOX WORKER & IDEMPOTENCY -->
+        <mxCell id="a_claim" value="Claim Pending Outbox Event" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#047857;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="785" y="589" width="210" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="d_idem" value="Event ID Already&lt;br&gt;Succeeded?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef08a;strokeColor=#ca8a04;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="830" y="665" width="120" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="a_noop" value="Record Idempotent No-Op&lt;br&gt;(Suppress Duplicate)" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#475569;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="415" y="678" width="200" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a_map" value="Resolve Role &amp;amp; Team&lt;br&gt;Access Mapping Rules" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#047857;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="785" y="770" width="210" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- PARALLEL FORK BAR -->
+        <mxCell id="fork1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#111827;strokeColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="750" y="845" width="740" height="7" as="geometry" />
+        </mxCell>
+
+        <!-- PARALLEL CONNECTOR ACTIONS -->
+        <mxCell id="a_gh" value="Invite / Assign Team in&lt;br&gt;Real GitHub Organization" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="735" y="885" width="175" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a_ws_jira" value="Grant Mock Workspace &amp;amp;&lt;br&gt;Real Jira Cloud Groups" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1115" y="885" width="185" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a_mpay" value="Create Active Profile in&lt;br&gt;Mock Payroll Sandbox" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#b45309;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="885" width="185" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- PARALLEL JOIN BAR -->
+        <mxCell id="join1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#111827;strokeColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="750" y="965" width="740" height="7" as="geometry" />
+        </mxCell>
+
+        <!-- OUTCOME DECISION -->
+        <mxCell id="d_outcome" value="All Connectors&lt;br&gt;Succeeded?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef08a;strokeColor=#ca8a04;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="830" y="998" width="120" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="a_ok" value="Record Confirmed Grants &amp;amp;&lt;br&gt;Update Onboarding Progress" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="410" y="1010" width="210" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="a_fail" value="Log Sanitized Failure Reason&lt;br&gt;&amp;amp; Expose Retry Option" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#b91c1c;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="1010" width="215" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- MERGE DIAMOND & FINAL NODE -->
+        <mxCell id="m_end" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="495" y="1088" width="40" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="end1" value="" style="ellipse;html=1;shape=endState;fillColor=#111827;strokeColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="590" y="1091" width="30" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- EDGES -->
+        <mxCell id="f1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="start1" target="a_open_form"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="a_open_form" target="a_submit_hire"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="a_submit_hire" target="a_check_rbac"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="a_check_rbac" target="d_rbac"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="f5_no" value="[Not HR Role]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;fontColor=#b91c1c;fontStyle=1;" edge="1" parent="1" source="d_rbac" target="a_err_403"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f5_yes" value="[Authorized HR]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;fontColor=#15803d;fontStyle=1;" edge="1" parent="1" source="d_rbac" target="a_validate"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="f6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="a_validate" target="d_valid"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f7_no" value="[Invalid or Duplicate]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;fontColor=#b91c1c;fontStyle=1;" edge="1" parent="1" source="d_valid" target="a_err_400"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f7_yes" value="[Valid &amp;amp; Unique]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;fontColor=#15803d;fontStyle=1;" edge="1" parent="1" source="d_valid" target="a_commit"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="f8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="a_commit" target="a_claim"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="a_claim" target="d_idem"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="f10_dup" value="[Already Succeeded]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;fontColor=#475569;fontStyle=1;" edge="1" parent="1" source="d_idem" target="a_noop"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f10_new" value="[First Delivery]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;fontColor=#15803d;fontStyle=1;" edge="1" parent="1" source="d_idem" target="a_map"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="f11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="a_map" target="fork1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="fp1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;exitX=0.1;exitY=1;" edge="1" parent="1" source="fork1" target="a_gh"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="fp2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;exitX=0.62;exitY=1;" edge="1" parent="1" source="fork1" target="a_ws_jira"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="fp3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;exitX=0.89;exitY=1;" edge="1" parent="1" source="fork1" target="a_mpay"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="fj1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;entryX=0.1;entryY=0;" edge="1" parent="1" source="a_gh" target="join1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="fj2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;entryX=0.62;entryY=0;" edge="1" parent="1" source="a_ws_jira" target="join1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="fj3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;entryX=0.89;entryY=0;" edge="1" parent="1" source="a_mpay" target="join1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="f12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;exitX=0.19;exitY=1;" edge="1" parent="1" source="join1" target="d_outcome"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="f13_ok" value="[All Succeeded]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;fontColor=#15803d;fontStyle=1;" edge="1" parent="1" source="d_outcome" target="a_ok"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f13_fail" value="[Connector Failed]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;fontColor=#b91c1c;fontStyle=1;" edge="1" parent="1" source="d_outcome" target="a_fail"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ALL BRANCHES MERGE TO FINAL NODE -->
+        <mxCell id="m1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.2;strokeColor=#64748b;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="a_err_403" target="m_end">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="55" y="330" /><mxPoint x="55" y="1106" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="m2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.2;strokeColor=#64748b;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="a_err_400" target="m_end">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="55" y="515" /><mxPoint x="55" y="1106" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="m3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.2;strokeColor=#64748b;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="a_noop" target="m_end">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="370" y="702" /><mxPoint x="370" y="1106" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="m4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="a_ok" target="m_end"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="m5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="a_fail" target="m_end">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1248" y="1145" /><mxPoint x="515" y="1145" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="m_final" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="m_end" target="end1"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="act-exit-flow" name="2. Employee Exit &amp; Stale-Event Guard">
+    <mxGraphModel dx="1560" dy="1050" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- SWIMLANES -->
+        <mxCell id="el1" value="HR Officer" style="swimlane;startSize=36;fillColor=#eff6ff;strokeColor=#1e3a8a;fontStyle=1;fontSize=13;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="30" y="30" width="310" height="980" as="geometry" />
+        </mxCell>
+        <mxCell id="el2" value="Lifecycle Hub (API &amp;amp; Database)" style="swimlane;startSize=36;fillColor=#eef2ff;strokeColor=#1e3a8a;fontStyle=1;fontSize=13;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="340" y="30" width="350" height="980" as="geometry" />
+        </mxCell>
+        <mxCell id="el3" value="Async Outbox &amp;amp; Connector Worker" style="swimlane;startSize=36;fillColor=#ecfdf5;strokeColor=#1e3a8a;fontStyle=1;fontSize=13;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="690" y="30" width="400" height="980" as="geometry" />
+        </mxCell>
+        <mxCell id="el4" value="Connected Platforms &amp;amp; Audit Trail" style="swimlane;startSize=36;fillColor=#fffbeb;strokeColor=#1e3a8a;fontStyle=1;fontSize=13;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="30" width="440" height="980" as="geometry" />
+        </mxCell>
+
+        <mxCell id="es1" value="" style="ellipse;html=1;shape=startState;fillColor=#111827;strokeColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="170" y="85" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_find" value="Search Directory &amp;amp; Open&lt;br&gt;Employee Record" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="85" y="145" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_req_exit" value="Submit Employee Exit&lt;br&gt;&amp;amp; Effective Date" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="85" y="225" width="200" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ed_active" value="Employee Currently&lt;br&gt;Active?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef08a;strokeColor=#ca8a04;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="455" y="213" width="120" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_dup_exit" value="Reject Duplicate Exit Request&lt;br&gt;(Zero New Events)" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#b91c1c;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="85" y="320" width="200" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ea_commit_exit" value="Commit EXITED Status &amp;amp;&lt;br&gt;Versioned employee.exited Event" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1e40af;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="405" y="335" width="220" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ea_eval_seq" value="Evaluate Event Sequence &amp;amp;&lt;br&gt;Current Employee State" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#047857;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="785" y="337" width="210" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ed_stale" value="Event Valid or&lt;br&gt;Stale After Exit?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef08a;strokeColor=#ca8a04;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="830" y="420" width="120" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_superseded" value="Mark Stale Event SUPERSEDED&lt;br&gt;(Prevent Zombie Access)" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#475569;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="410" y="433" width="210" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- FORK FOR REVOCATIONS -->
+        <mxCell id="efork" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#111827;strokeColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="750" y="545" width="740" height="7" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ea_rev_gh" value="Revoke Real GitHub Org&lt;br&gt;&amp;amp; Real Jira Cloud Groups" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#b91c1c;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="735" y="590" width="185" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_rev_ws" value="Revoke Hub-Managed&lt;br&gt;Mock Workspace Grants" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#b91c1c;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1115" y="590" width="185" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_rev_mpay" value="Set Mock Payroll Profile&lt;br&gt;Status to EXITED" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#b45309;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="590" width="185" height="52" as="geometry" />
+        </mxCell>
+
+        <!-- JOIN -->
+        <mxCell id="ejoin" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#111827;strokeColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="750" y="685" width="740" height="7" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ea_audit" value="Record Immutable Timestamped&lt;br&gt;Revocation Audit Entries" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#faf5ff;strokeColor=#7e22ce;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="780" y="740" width="220" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="em_end" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="495" y="880" width="40" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="ee1" value="" style="ellipse;html=1;shape=endState;fillColor=#111827;strokeColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="590" y="883" width="30" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- EDGES -->
+        <mxCell id="ef1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="es1" target="ea_find"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ef2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="ea_find" target="ea_req_exit"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ef3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="ea_req_exit" target="ed_active"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="ef4_no" value="[Already Exited]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;fontColor=#b91c1c;fontStyle=1;" edge="1" parent="1" source="ed_active" target="ea_dup_exit"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ef4_yes" value="[Active Employee]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;fontColor=#15803d;fontStyle=1;" edge="1" parent="1" source="ed_active" target="ea_commit_exit"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="ef5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="ea_commit_exit" target="ea_eval_seq"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ef6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="ea_eval_seq" target="ed_stale"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="ef7_stale" value="[Stale Event After Exit]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;fontColor=#475569;fontStyle=1;" edge="1" parent="1" source="ed_stale" target="ea_superseded"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ef7_valid" value="[Valid Exit Event]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;fontColor=#15803d;fontStyle=1;" edge="1" parent="1" source="ed_stale" target="efork"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="efp1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;exitX=0.1;exitY=1;" edge="1" parent="1" source="efork" target="ea_rev_gh"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="efp2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;exitX=0.62;exitY=1;" edge="1" parent="1" source="efork" target="ea_rev_ws"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="efp3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;exitX=0.89;exitY=1;" edge="1" parent="1" source="efork" target="ea_rev_mpay"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="efj1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;entryX=0.1;entryY=0;" edge="1" parent="1" source="ea_rev_gh" target="ejoin"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="efj2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;entryX=0.62;entryY=0;" edge="1" parent="1" source="ea_rev_ws" target="ejoin"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="efj3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;entryX=0.89;entryY=0;" edge="1" parent="1" source="ea_rev_mpay" target="ejoin"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="ef8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;exitX=0.19;exitY=1;" edge="1" parent="1" source="ejoin" target="ea_audit"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- MERGES -->
+        <mxCell id="em1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.2;strokeColor=#64748b;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ea_dup_exit" target="em_end">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="55" y="344" /><mxPoint x="55" y="898" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="em2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.2;strokeColor=#64748b;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="ea_superseded" target="em_end">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="375" y="457" /><mxPoint x="375" y="840" /><mxPoint x="515" y="840" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="em3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="ea_audit" target="em_end">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="890" y="945" /><mxPoint x="515" y="945" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="em_fin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="em_end" target="ee1"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

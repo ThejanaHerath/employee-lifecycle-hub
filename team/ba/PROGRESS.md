@@ -1,0 +1,48 @@
+# Business Analyst Progress Tracker (`team/ba/PROGRESS.md`)
+
+- **Owner:** **Pasindu Yatiwella** (`CB018860`) — **Business Analyst (BA) & Product Owner Proxy**
+- **Last Updated:** `2026-12-08`
+
+> **How to Use:** Check off items (`- [x]`) as wireframes, diagrams, and User Story spec tables are completed, add links/files in `team/ba/diagrams/`, and update the **Product Owner Story Sign-Off** status once QA passes each feature.
+
+---
+
+## 1. Completed So Far (`DONE`)
+- [x] Elicited client requirements from Surge Global Scenario 04 brief and lecturer feedback (including Dec 8 Login **Forgot password?** & **Change password** requirement).
+- [x] Defined all 6 End-User Personas (*Nadeesha* HR, *Kavindu* IT Admin, *Dilani* Auditor, *Roshan* Manager, *Amaya* Employee, *Chaminda* Payroll Admin).
+- [x] Finalized and decomposed the 47-story Master Product Backlog (`US-01` – `US-47`) with SMART Acceptance Criteria (`docs/PROJECT_SPEC_AND_BACKLOG.md`).
+- [x] Documented formal scope refinement from in-hub salary/payslip math to **Mock Payroll Profile Sync** for the Change Management record.
+- [x] Created editable `draw.io` **Use Case Diagram** (`diagrams/01_Use_Case_Diagram.drawio`) and **Swimlane Activity Diagrams** (`diagrams/02_Activity_Diagrams_Lifecycle_Flows.drawio`).
+- [x] Froze canonical Employee fields, Event `v1.0` JSON envelope, Role-to-Grant mappings, and Field-Ownership rules (`DATA_AND_RULE_CONTRACTS.md`).
+
+---
+
+## 2. Sprint 1 Remaining BA Deliverables (Due Before 21 Dec 2026)
+
+### UI Wireframes (Target: By 10 Dec 2026)
+- [ ] **Wireframe 1:** Login screen showing **Forgot password?** and **Change password** flows (`US-01`–`US-05`).
+- [ ] **Wireframe 2:** HR Employee Directory + Register New Hire modal/form (`US-06`, `US-07`).
+- [ ] **Wireframe 3:** HR Employee Record Detail view showing Per-Platform Onboarding Progress badges & Record Exit button (`US-08`, `US-09`, `US-17`).
+- [ ] **Wireframe 4:** IT Admin Configured Connectors cards + Per-Event Delivery Inspector + Mock Workspace Sandbox tab (`US-10`–`US-16`).
+- *Figma / Draw.io Wireframe Link:* `[Paste link or drop exported PNGs into team/ba/diagrams/]`
+
+### UML & Database Design Artifacts (Target: By 11 Dec 2026)
+- [ ] Review `01_Use_Case_Diagram.drawio` & `02_Activity_Diagrams_Lifecycle_Flows.drawio` in `app.diagrams.net` and export 300-DPI PNGs into `team/ba/diagrams/`.
+- [ ] Create **`03_Sequence_Diagram.drawio`** (Hire & Atomic Outbox -> Parallel Real GitHub + Mock Workspace with `alt` idempotency/failure block) and export PNG.
+- [ ] Create **`04_Database_ERD.drawio`** matching the 9 tables in `supabase/migrations/20261208100500_init_lifecycle_hub_schema.sql` and export PNG.
+
+### Sprint 1 Documentation & PO Sign-Off (Target: 12–19 Dec 2026)
+- [ ] Format all 17 Sprint 1 stories (`US-01` – `US-17`) into the 12-row User Story Specification Table format (Slide 11 of `Acceptance-Criteria.pdf`).
+- [ ] Verify built Sprint 1 features (`US-01` – `US-17`) against Acceptance Criteria after QA pass and mark `ACCEPTED` in `team/PROJECT_STATUS.md`.
+
+---
+
+## 3. Sprint 2 BA Deliverables (After 21 Dec 2026)
+- [ ] Wireframes for Dynamic Access Mapping Rules UI, Retry/Replay & Drift Discrepancy views, Mock Payroll Profile view, Security Audit view, Manager view, and Employee view.
+- [ ] Slide-11 User Story Specification Tables for Sprint 2 stories (`US-18` – `US-47`).
+- [ ] Final Solution Report sections: Problem Statement, Aim/Objectives, Elicitation Evidences, Design Diagrams, and Change Management Appendix.
+
+---
+
+## 4. BA Activity Log
+- **`2026-12-08`:** Initialized `team/ba/` workspace, synced 47-story SMART spec, frozen data/rule contracts, and initial Use Case & Swimlane Activity `.drawio` files.

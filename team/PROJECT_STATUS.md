@@ -1,0 +1,66 @@
+# Master Project Status & Story Pipeline (`PROJECT_STATUS.md`)
+
+> **AI Agent Instruction:** Read this file first at the start of any coding, QA, BA, or PM session to see the live state of every Sprint 1 and Sprint 2 workstream. When you complete or verify a story, update both your role's `team/<role>/PROGRESS.md` and the story's row below.
+
+- **Last Updated:** `2026-12-08`
+- **Active Phase:** **Sprint 1 — Pre-Coding & Foundation Setup** *(Target Submission: **Monday, 21 December 2026**)*
+- **Live Infrastructure Status:**
+  - **GitHub Repository:** `https://github.com/ThejanaHerath/employee-lifecycle-hub` (`READY`)
+  - **Supabase PostgreSQL 17 & Auth (`ap-south-1`):** `https://ivxnivbhtqzfuzketlku.supabase.co` — All 9 tables, FK indexes, RLS policies, append-only audit trigger, and seeded rules (`READY`)
+  - **FastAPI Backend (`backend/`):** Scaffold pending (`NEXT UP`)
+  - **React JS Frontend (`frontend/`):** Scaffold pending (`NEXT UP`)
+  - **GitHub Test Organization (`GITHUB_TEST_ORG`):** Pending org creation & token in `backend/.env`
+  - **Jira Scrum Project (`t12thejana.atlassian.net`):** Pending team confirmation of fresh Scrum board key
+
+---
+
+## Role Snapshot Summary
+
+| Workstream | Owner | Completed | In Progress / Next Priority | Blockers |
+| :--- | :--- | :--- | :--- | :--- |
+| **Developer** | Thejana (`CB017303`) | Monorepo, Supabase DB/RLS (9 tables), `.env` templates, Codex `AGENTS.md` | Install Python 3.12 locally, create GitHub Test Org, scaffold FastAPI + React JS, build `US-01..05` | Needs `SUPABASE_SECRET_KEY`, `DATABASE_URL`, & `GITHUB_ORG_TOKEN` in `backend/.env` |
+| **Business Analyst** | Pasindu (`CB018860`) | 6 Personas, 47-story SMART AC spec, initial Use Case & Activity `.drawio` diagrams | Draw 4 Sprint 1 UI wireframes, Sequence Diagram & DB ERD, Slide-11 tables for `US-01..17` | None |
+| **QA Engineer** | Sathushka (`CB017304`) | Test ID mapping (`TC-*`) defined for all 47 stories | Collect 2–3 test GitHub usernames, draft Manual Test Cases (`US-01..17`), set up Postman | None |
+| **Scrum Master** | Janith (`CB016392`) | Sprint 1 Team Roadmap PDF, Backlog Refinement record | Create/enable Jira Scrum board (with Sprints & Story Points), log Meeting Minutes #1, start Standups | Confirm new Jira Scrum project key with team |
+
+---
+
+## Sprint 1 Story Pipeline (`US-01` – `US-17` · 40 Points · Due 21 Dec 2026)
+
+*Legend: `TODO` · `IN_PROGRESS` · `READY_FOR_QA` · `PASSED` · `ACCEPTED` · `BLOCKED`*
+
+| ID | Feature Summary | Pts | BA Spec & Design | Dev Build | QA Test (`TC-*`) | PO Sign-Off |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: |
+| `US-01` | Role-scoped Sign In & Server-Side RBAC | 2 | `READY` | `TODO` | `TODO` (`TC-AUTH-01..03`) | `PENDING` |
+| `US-02` | Sign Out & Session Invalidation | 1 | `READY` | `TODO` | `TODO` (`TC-AUTH-04`) | `PENDING` |
+| `US-03` | Forgot Password Reset Request (Login Link) | 2 | `READY` | `TODO` | `TODO` (`TC-AUTH-05..07`) | `PENDING` |
+| `US-04` | Complete Password Reset via One-Time Email Link | 3 | `READY` | `TODO` | `TODO` (`TC-AUTH-08..11`) | `PENDING` |
+| `US-05` | Authenticated Change Password Flow | 2 | `READY` | `TODO` | `TODO` (`TC-AUTH-12..15`) | `PENDING` |
+| `US-06` | HR Register New Hire & Atomic `employee.hired` Outbox | 5 | `READY` | `TODO` | `TODO` (`TC-HR-01..05`) | `PENDING` |
+| `US-07` | HR Search & List Employee Directory | 2 | `READY` | `TODO` | `TODO` (`TC-HR-06..07`) | `PENDING` |
+| `US-08` | HR Open Authoritative Employee Detail View | 1 | `READY` | `TODO` | `TODO` (`TC-HR-08`) | `PENDING` |
+| `US-09` | HR Record Employee Exit & Atomic `employee.exited` | 2 | `READY` | `TODO` | `TODO` (`TC-HR-09..10`) | `PENDING` |
+| `US-10` | IT Admin View Configured Connectors & Health | 1 | `READY` | `TODO` | `TODO` (`TC-CFG-01`) | `PENDING` |
+| `US-11` | Mock Workspace Provision Mapped Access on Hire | 3 | `READY` | `TODO` | `TODO` (`TC-CON-01`) | `PENDING` |
+| `US-12` | **Real GitHub Org** Invite / Team Membership on Hire | 5 | `READY` | `TODO` | `TODO` (`TC-GH-01..02`) | `PENDING` |
+| `US-13` | Mock Workspace Revoke Managed Access on Exit | 2 | `READY` | `TODO` | `TODO` (`TC-CON-02`) | `PENDING` |
+| `US-14` | **Real GitHub Org** Revoke Org/Invite Access on Exit | 3 | `READY` | `TODO` | `TODO` (`TC-GH-03`) | `PENDING` |
+| `US-15` | Idempotent Event Delivery (Suppress Duplicates) | 3 | `READY` | `TODO` | `TODO` (`TC-IDEM-01..02`) | `PENDING` |
+| `US-16` | IT Admin Per-Event Connector Delivery Inspector | 2 | `READY` | `TODO` | `TODO` (`TC-MON-01..02`) | `PENDING` |
+| `US-17` | HR Per-Hire Onboarding Setup Progress Badges | 1 | `READY` | `TODO` | `TODO` (`TC-MON-03`) | `PENDING` |
+
+---
+
+## Sprint 2 Backlog Pipeline (`US-18` – `US-47` · 50 Core + 4 Stretch Points · Week 13)
+
+| ID Range | Workstream Summary | Pts | Current State |
+| :---: | :--- | :---: | :--- |
+| `US-18` – `US-21` | Extended HR Transitions (Role, Manager, Team, Leave) | 6 | `DB_SCHEMA_READY` · Scheduled Sprint 2 |
+| `US-22` – `US-26` | Dynamic Mapping Rules UI, Out-of-Order/Stale Guard & Reconciliation | 11 | `DB_SCHEMA_READY` · Scheduled Sprint 2 |
+| `US-27` – `US-29` | **Real Jira Cloud** User Group Provisioning, Reconciliation & Revocation | 8 | `DB_SCHEMA_READY` · Scheduled Sprint 2 |
+| `US-30` – `US-33` | **Mock Payroll** Profile Sync (Hire/Exit) & Payroll Admin Views | 7 | `DB_SCHEMA_READY` · Scheduled Sprint 2 |
+| `US-34` – `US-35` | Targeted Single-Delivery Retry & Safe Event Replay | 5 | `DB_SCHEMA_READY` · Scheduled Sprint 2 |
+| `US-36` – `US-37` | Inbound Signed Webhooks & Field-Ownership Drift Discrepancies | 4 | `DB_SCHEMA_READY` · Scheduled Sprint 2 |
+| `US-38` – `US-39` | Immutable Security & Compliance Access Audit Views | 3 | `DB_SCHEMA_READY` · Scheduled Sprint 2 |
+| `US-40` – `US-44` | Employee Self-Service (+ External Password Links) & Manager Team Views | 6 | `DB_SCHEMA_READY` · Scheduled Sprint 2 |
+| `US-45` – `US-47` | *(Stretch)* Auto-Retry Backoff, Fault Toggle, Connector Pause & Resume | 4 | `DB_SCHEMA_READY` · Stretch Sprint 2 |

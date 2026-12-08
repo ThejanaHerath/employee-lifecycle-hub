@@ -1,0 +1,78 @@
+# Developer Progress Tracker (`team/developer/PROGRESS.md`)
+
+- **Owner:** **Thejana Herath** (`CB017303`) — **Developer**
+- **Coding Assistants:** OpenAI Codex / Antigravity
+- **Last Updated:** `2026-12-08`
+
+> **Agent Rule:** Whenever you implement, test, or fix code in `backend/` or `frontend/`, check off the completed items below, update the **API & UI Readiness Table** so QA (`team/qa/`) knows what is testable, and append an entry to the **Developer Activity Log**.
+
+---
+
+## 1. Completed So Far (`DONE`)
+- [x] Initialized GitHub monorepo `ThejanaHerath/employee-lifecycle-hub` (`frontend/`, `backend/`, `supabase/`, `docs/`, `team/`).
+- [x] Created Supabase PostgreSQL 17 project `employee-lifecycle-hub` (`ivxnivbhtqzfuzketlku` in `ap-south-1` Mumbai).
+- [x] Applied migration `20261208100500_init_lifecycle_hub_schema.sql` creating all 9 tables (`user_profiles`, `employees`, `lifecycle_events`, `connectors`, `access_mapping_rules`, `event_deliveries`, `access_grants`, `mock_payroll_profiles`, `audit_logs`).
+- [x] Enabled Row-Level Security (RLS) on all 9 tables, created `private.get_my_role()` / `private.get_my_employee_id()` helpers, added append-only DB trigger on `audit_logs`, and verified **0 security warnings** via Supabase linter.
+- [x] Seeded `connectors` (`github_org`, `mock_workspace`, `jira_cloud`, `mock_payroll`) and initial `access_mapping_rules`.
+- [x] Configured `.gitignore`, `frontend/.env.example`, `backend/.env.example`, and hierarchical `AGENTS.md` context files for Codex.
+
+---
+
+## 2. Sprint 1 Remaining Development Tasks (Target: By 18 Dec 2026)
+
+### Environment & Scaffolding
+- [ ] Install Python 3.12 locally & fill `SUPABASE_SECRET_KEY`, `DATABASE_URL`, `GITHUB_TEST_ORG`, and `GITHUB_ORG_TOKEN` in git-ignored `backend/.env`.
+- [ ] Create dedicated GitHub Education Test Organization (e.g., `surge-lifecycle-sandbox`) with teams `engineering`, `qa`, `product`.
+- [ ] Scaffold `backend/` FastAPI application (`app/main.py`, `app/config.py`, `app/db.py`, `app/auth.py`, `requirements.txt`, `pytest` setup).
+- [ ] Scaffold `frontend/` React (**JavaScript `.jsx`**) + Vite + Tailwind CSS + `@supabase/supabase-js` client.
+- [ ] Create synthetic role test accounts in Supabase Auth + `public.user_profiles` (`HR`, `IT_ADMIN`, `AUDITOR`, `MANAGER`, `EMPLOYEE`, `PAYROLL_ADMIN`).
+
+### Group A — Authentication & Password Security (`US-01` – `US-05`)
+- [ ] `US-01`: Sign-in screen + FastAPI JWT verification & `require_roles(...)` dependency guards (`401` / `403`).
+- [ ] `US-02`: Sign-out action clearing session & locking protected routes.
+- [ ] `US-03`: **Forgot password?** link on login opening work-email reset request (neutral confirmation + rate limiting).
+- [ ] `US-04`: Reset-password completion screen handling one-time expiring Supabase recovery token & invalidating old sessions.
+- [ ] `US-05`: **Change password** entry from login/header requiring active session + current-password verification.
+
+### Group B — HR Employee Directory, Hire & Exit (`US-06` – `US-09`)
+- [ ] `US-06`: `POST /api/employees` & HR Register Hire form committing `employees` + `lifecycle_events` (`employee.hired`, `seq=1`) + `event_deliveries` + `audit_logs` in **one atomic DB transaction** (rejecting duplicates `409` & non-HR `403`).
+- [ ] `US-07`: `GET /api/employees?q=` & HR Employee Directory search/list (restricted from unauthorized roles).
+- [ ] `US-08`: `GET /api/employees/{id}` & HR Employee Record Detail screen.
+- [ ] `US-09`: `POST /api/employees/{id}/exit` & HR Exit modal atomically setting `EXITED`, incrementing `sequence_version`, and queuing `employee.exited` (blocking duplicate exits).
+
+### Group C & D — Outbox Worker, Real GitHub + Mock Workspace & Monitoring (`US-10` – `US-17`)
+- [ ] `US-10`: `GET /api/connectors` & IT Admin Configured Connectors view.
+- [ ] `US-11` & `US-13`: Async Outbox Worker (`FOR UPDATE SKIP LOCKED`) + `MockWorkspaceConnector` granting on hire and revoking on exit, plus Mock Workspace Sandbox viewer tab.
+- [ ] `US-12` & `US-14`: `GitHubOrgConnector` calling live GitHub REST API against `GITHUB_TEST_ORG` to invite/assign team on hire and revoke membership/pending invite on exit.
+- [ ] `US-15`: Idempotent delivery enforcement (`(connector_id, event_id)` deduplication + `POST /api/events/{id}/simulate-duplicate` demo endpoint).
+- [ ] `US-16`: `GET /api/deliveries` & IT Admin Delivery Inspector (showing dispatch status vs. observed access & sanitized failure reasons).
+- [ ] `US-17`: HR Per-Employee Onboarding/Offboarding Progress summary badges (`PENDING` / `COMPLETE` / `FAILED`).
+
+---
+
+## 3. Sprint 2 Development Backlog (`US-18` – `US-47` · After 21 Dec)
+- [ ] `US-18`–`US-21`: Role change, Manager change, Team move, and Leave start endpoints & UI modals.
+- [ ] `US-22`–`US-26`: Create/Edit Access Mapping Rules UI, Out-of-order & `SUPERSEDED` stale-event guard, Role/Team grant reconciliation.
+- [ ] `US-27`–`US-29`: **Real Jira Cloud Connector** (`JiraCloudConnector` managing Jira Users & User Groups via REST API v3).
+- [ ] `US-30`–`US-33`: **Mock Payroll Connector** (hire creates active mock profile, exit sets `EXITED`) + Payroll Admin read-only views.
+- [ ] `US-34`–`US-35`: Targeted single-delivery **Retry** and safe event **Replay** endpoints & UI controls.
+- [ ] `US-36`–`US-37`: Inbound signed GitHub/Mock webhook endpoint with field-ownership checks & Drift Discrepancy UI.
+- [ ] `US-38`–`US-39`: Security Auditor chronological access history & immutable audit detail views.
+- [ ] `US-40`–`US-44`: Employee Self-Service portal (+ external **Manage password** links) & Department Manager direct-reports views.
+- [ ] `US-45`–`US-47` *(Stretch)*: Auto-retry exponential backoff + Mock `503` fault toggle + Pause/Resume connector controls.
+
+---
+
+## 4. Live API & Screen Readiness Registry (For QA Handoff)
+
+| Module / Endpoint Group | Related Stories | Status | Notes for Sathushka (QA) |
+| :--- | :--- | :---: | :--- |
+| Auth & Password Flows (`/login`, `/reset-password`, `/api/auth/me`) | `US-01`..`US-05` | `NOT_BUILT_YET` | Will seed 6 role test accounts once scaffolded |
+| HR Employees API & UI (`/api/employees`, `/api/employees/{id}/exit`) | `US-06`..`US-09` | `NOT_BUILT_YET` | DB schema ready on Supabase |
+| Connectors & Outbox Worker (`Mock Workspace` + `Real GitHub Org`) | `US-10`..`US-15` | `NOT_BUILT_YET` | Seeded rules ready in `access_mapping_rules` |
+| IT Delivery Inspector & HR Progress Badges (`/api/deliveries`) | `US-16`..`US-17` | `NOT_BUILT_YET` | — |
+
+---
+
+## 5. Developer Activity Log
+- **`2026-12-08` (Thejana + Antigravity):** Created public GitHub repo `ThejanaHerath/employee-lifecycle-hub`, provisioned Supabase Postgres 17 (`ivxnivbhtqzfuzketlku`, `ap-south-1`), applied 9-table schema + RLS + immutable audit trigger, configured `.env.example` templates, Codex `AGENTS.md` hierarchy, and multi-role `team/` progress tracking system.

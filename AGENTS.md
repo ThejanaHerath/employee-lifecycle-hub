@@ -7,6 +7,19 @@ This file provides authoritative project context for OpenAI Codex and other AI c
 - **Core Rule:** `public.employees` is the Single Source of Truth. Every HR lifecycle transition atomically writes an employee update and a versioned event into `public.lifecycle_events` (Transactional Outbox), which background connectors consume to grant, reconcile, or revoke access across real and mock platforms.
 - **Full User Stories & Acceptance Criteria:** Always consult `docs/PROJECT_SPEC_AND_BACKLOG.md` before implementing any story (`US-01` to `US-47`) so every acceptance criterion and QA test case (`TC-*`) is satisfied.
 
+## 1.5 Multi-Role & Multi-Agent Progress Sync Protocol (`team/`)
+Each of the 4 group roles maintains an isolated Markdown workspace under `team/` to prevent merge conflicts and keep every human teammate and AI agent synchronized:
+- **Before starting ANY task, read:**
+  1. `team/PROJECT_STATUS.md` — Live end-to-end story pipeline (`BA Spec -> Dev Build -> QA Test -> PO Sign-Off`) and infrastructure state.
+  2. `team/ba/DATA_AND_RULE_CONTRACTS.md` — Frozen employee fields, `v1.0` event JSON envelope, role-to-grant mappings, and field-ownership rules (**Pasindu — BA**).
+  3. `team/developer/PROGRESS.md` & `team/developer/ARCHITECTURE_DECISIONS.md` — Completed dev tasks, API readiness for QA, and ADRs (**Thejana — Developer**).
+  4. `team/qa/BUGS_AND_DEFECTS.md` & `team/qa/PROGRESS.md` — Open QA defects (`OPEN` bugs to fix) and test case matrix (**Sathushka — QA**).
+  5. `team/scrum-master/PROGRESS.md` & `team/scrum-master/STANDUPS_AND_MINUTES.md` — Sprint deadlines, active risks, and standup blockers (**Janith — Scrum Master**).
+- **After completing ANY task, update in the same commit:**
+  - Check off completed items (`- [x]`), update the **API & Screen Readiness Registry** and **Activity Log** in `team/developer/PROGRESS.md` (or the active role's `PROGRESS.md`).
+  - Update the corresponding story status (`IN_PROGRESS` / `READY_FOR_QA` / `PASSED` / `ACCEPTED`) in `team/PROJECT_STATUS.md`.
+  - When resolving an `OPEN` bug from `team/qa/BUGS_AND_DEFECTS.md`, mark it `FIXED_READY_FOR_RETEST` with commit notes (leave `VERIFIED_CLOSED` for QA).
+
 ## 2. Tech Stack & Architecture
 - **Frontend (`frontend/`):** React 18+ (**JavaScript `.jsx` only — do NOT use TypeScript**), Vite, Tailwind CSS, `@supabase/supabase-js`. Hosted on Netlify.
 - **Backend (`backend/`):** Python 3.12+, FastAPI, Pydantic v2, SQLAlchemy 2.0 / `psycopg` v3, `httpx` (async HTTP client), and an in-process `asyncio` Outbox Event Worker.

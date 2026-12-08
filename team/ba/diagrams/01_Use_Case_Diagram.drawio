@@ -1,0 +1,277 @@
+<mxfile host="app.diagrams.net" modified="2026-12-08T00:48:00.000Z" agent="Antigravity" version="24.7.0" type="device">
+  <diagram id="use-case-hub" name="Use Case Diagram - Lifecycle Hub">
+    <mxGraphModel dx="1600" dy="1150" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1160" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- System Boundary -->
+        <mxCell id="sys_boundary" value="&amp;laquo;system&amp;raquo;&lt;br&gt;&lt;b&gt;Event-Driven Employee Lifecycle Hub&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=8;fontSize=14;fillColor=#f8fafc;strokeColor=#1e3a8a;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="230" y="40" width="1100" height="1080" as="geometry" />
+        </mxCell>
+
+        <!-- LEFT ACTORS (Human Roles) -->
+        <mxCell id="act_all" value="Hub User&lt;br&gt;(All 6 Roles)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dbeafe;strokeColor=#1d4ed8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="75" y="75" width="35" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="act_hr" value="HR Officer&lt;br&gt;(Nadeesha)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dbeafe;strokeColor=#1d4ed8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="75" y="300" width="35" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="act_it" value="IT / Platform Admin&lt;br&gt;(Kavindu)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dbeafe;strokeColor=#1d4ed8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="75" y="610" width="35" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="act_aud" value="Security &amp;amp; Audit&lt;br&gt;(Dilani)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dbeafe;strokeColor=#1d4ed8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="75" y="785" width="35" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="act_mgr" value="Department Manager&lt;br&gt;(Roshan)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dbeafe;strokeColor=#1d4ed8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="75" y="885" width="35" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="act_emp" value="Employee&lt;br&gt;(Amaya)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dbeafe;strokeColor=#1d4ed8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="75" y="975" width="35" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="act_pay" value="Payroll Admin&lt;br&gt;(Chaminda)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dbeafe;strokeColor=#1d4ed8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="75" y="1055" width="35" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- RIGHT ACTORS (External Connected Systems) -->
+        <mxCell id="sys_gh" value="&amp;laquo;external system&amp;raquo;&lt;br&gt;&lt;b&gt;GitHub Org API&lt;/b&gt;&lt;br&gt;(Real)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dcfce7;strokeColor=#15803d;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="210" width="35" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_jira" value="&amp;laquo;external system&amp;raquo;&lt;br&gt;&lt;b&gt;Jira Cloud API&lt;/b&gt;&lt;br&gt;(Real)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dcfce7;strokeColor=#15803d;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="380" width="35" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_ws" value="&amp;laquo;external system&amp;raquo;&lt;br&gt;&lt;b&gt;Mock Workspace&lt;/b&gt;&lt;br&gt;(Sandbox)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fef3c7;strokeColor=#b45309;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="550" width="35" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_mpay" value="&amp;laquo;external system&amp;raquo;&lt;br&gt;&lt;b&gt;Mock Payroll&lt;/b&gt;&lt;br&gt;(Sandbox)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fef3c7;strokeColor=#b45309;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="720" width="35" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- COLUMN 1: Primary User Use Cases (x=280, w=230) -->
+        <mxCell id="uc_signin" value="Sign In, Sign Out &amp;amp;&lt;br&gt;Change Password" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="85" width="230" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_search" value="Search &amp;amp; View&lt;br&gt;Employee Record" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="280" y="175" width="230" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_hire" value="Register New Hire" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="245" width="230" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_change" value="Record Lifecycle Change&lt;br&gt;(Role / Manager / Team / Leave)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="280" y="315" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_exit" value="Record Employee Exit" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="390" width="230" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_progress" value="Check Hire Onboarding&lt;br&gt;Setup Progress" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="280" y="460" width="230" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_rules" value="Configure Connectors &amp;amp;&lt;br&gt;Access Mapping Rules" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#4338ca;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="280" y="545" width="230" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_inspect" value="Inspect Connector&lt;br&gt;Delivery Outcomes" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#4338ca;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="618" width="230" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_drift" value="Inspect Access Drift&lt;br&gt;Discrepancies" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#4338ca;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="280" y="692" width="230" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_audit" value="Query Employee Access&lt;br&gt;Audit History" style="ellipse;whiteSpace=wrap;html=1;fillColor=#faf5ff;strokeColor=#7e22ce;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="280" y="785" width="230" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_mgr" value="View Direct Reports &amp;amp;&lt;br&gt;Team Platform Access" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#047857;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="280" y="875" width="230" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_emp" value="View Own Profile &amp;amp;&lt;br&gt;Assigned Platform Access" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#047857;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="280" y="960" width="230" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_pay_view" value="Inspect Mock Payroll Profile&lt;br&gt;&amp;amp; Sync Outcome" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#b45309;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="280" y="1045" width="230" height="54" as="geometry" />
+        </mxCell>
+
+        <!-- COLUMN 2: Included / Extending Hub Logic Use Cases (x=630, w=235) -->
+        <mxCell id="uc_reset" value="Reset Forgotten Password&lt;br&gt;(One-Time Email Link)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1d4ed8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="85" width="235" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_publish" value="Publish Versioned&lt;br&gt;Lifecycle Event (Outbox)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1e40af;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="630" y="315" width="235" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_pause" value="Pause or Resume&lt;br&gt;Connector Queue" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4338ca;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="535" width="235" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_retry" value="Retry Failed Delivery" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4338ca;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="600" width="235" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_replay" value="Replay Lifecycle Event" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4338ca;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="660" width="235" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_inbound" value="Validate Inbound Webhook &amp;amp;&lt;br&gt;Field Ownership" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4338ca;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="720" width="235" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_aud_entry" value="Inspect Immutable&lt;br&gt;Audit Entry Detail" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7e22ce;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="795" width="235" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ext_pwd" value="Open External Account&lt;br&gt;Password Management Link" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#047857;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="960" width="235" height="54" as="geometry" />
+        </mxCell>
+
+        <!-- COLUMN 3: Automated Connector Use Cases (x=990, w=250) -->
+        <mxCell id="uc_prov" value="Provision &amp;amp; Reconcile&lt;br&gt;Mapped Platform Access" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="990" y="230" width="250" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_idem" value="Enforce Idempotency &amp;amp;&lt;br&gt;Event Sequence Order" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#334155;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="990" y="345" width="250" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_revoke" value="Revoke Managed&lt;br&gt;Platform Access" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#b91c1c;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="990" y="460" width="250" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_mpay_sync" value="Synchronize Mock Payroll&lt;br&gt;Profile (Hire / Exit)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#b45309;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="990" y="695" width="250" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- ASSOCIATIONS: Left Actors to Column 1 -->
+        <mxCell id="e_all_signin" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" edge="1" parent="1" source="act_all" target="uc_signin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_hr_1" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" edge="1" parent="1" source="act_hr" target="uc_search">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_hr_2" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" edge="1" parent="1" source="act_hr" target="uc_hire">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_hr_3" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" edge="1" parent="1" source="act_hr" target="uc_change">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_hr_4" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" edge="1" parent="1" source="act_hr" target="uc_exit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_hr_5" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" edge="1" parent="1" source="act_hr" target="uc_progress">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_it_1" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" edge="1" parent="1" source="act_it" target="uc_rules">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_it_2" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" edge="1" parent="1" source="act_it" target="uc_inspect">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_it_3" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" edge="1" parent="1" source="act_it" target="uc_drift">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_aud_1" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" edge="1" parent="1" source="act_aud" target="uc_audit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mgr_1" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" edge="1" parent="1" source="act_mgr" target="uc_mgr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_emp_1" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" edge="1" parent="1" source="act_emp" target="uc_emp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pay_1" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" edge="1" parent="1" source="act_pay" target="uc_pay_view">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- INCLUDE & EXTEND RELATIONSHIPS (Dashed Open Arrows) -->
+        <!-- «extend»: Reset -> Sign In -->
+        <mxCell id="rel_ext_reset" value="&amp;laquo;extend&amp;raquo;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#1d4ed8;" edge="1" parent="1" source="uc_reset" target="uc_signin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- «include»: Hire / Change / Exit -> Publish Versioned Lifecycle Event -->
+        <mxCell id="rel_inc_hire" value="&amp;laquo;include&amp;raquo;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#1e40af;" edge="1" parent="1" source="uc_hire" target="uc_publish">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_inc_chg" value="&amp;laquo;include&amp;raquo;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#1e40af;" edge="1" parent="1" source="uc_change" target="uc_publish">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_inc_exit" value="&amp;laquo;include&amp;raquo;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#1e40af;" edge="1" parent="1" source="uc_exit" target="uc_publish">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- «extend»: Pause/Resume -> Configure Connectors -->
+        <mxCell id="rel_ext_pause" value="&amp;laquo;extend&amp;raquo;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#4338ca;" edge="1" parent="1" source="uc_pause" target="uc_rules">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- «extend»: Retry & Replay -> Inspect Connector Delivery Outcomes -->
+        <mxCell id="rel_ext_retry" value="&amp;laquo;extend&amp;raquo;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#4338ca;" edge="1" parent="1" source="uc_retry" target="uc_inspect">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_ext_replay" value="&amp;laquo;extend&amp;raquo;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#4338ca;" edge="1" parent="1" source="uc_replay" target="uc_inspect">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- «include»: Inspect Drift -> Validate Inbound Webhook -->
+        <mxCell id="rel_inc_drift" value="&amp;laquo;include&amp;raquo;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#4338ca;" edge="1" parent="1" source="uc_drift" target="uc_inbound">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- «extend»: Audit Entry Detail -> Query Audit History -->
+        <mxCell id="rel_ext_aud" value="&amp;laquo;extend&amp;raquo;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#7e22ce;" edge="1" parent="1" source="uc_aud_entry" target="uc_audit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- «extend»: Open External Password Link -> View Own Profile & Access -->
+        <mxCell id="rel_ext_pwd" value="&amp;laquo;extend&amp;raquo;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#047857;" edge="1" parent="1" source="uc_ext_pwd" target="uc_emp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Column 2 to Column 3 Relationships -->
+        <mxCell id="rel_pub_prov" value="&amp;laquo;extend&amp;raquo;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#15803d;" edge="1" parent="1" source="uc_prov" target="uc_publish">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_pub_rev" value="&amp;laquo;extend&amp;raquo;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#b91c1c;" edge="1" parent="1" source="uc_revoke" target="uc_publish">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_pub_mpay" value="&amp;laquo;extend&amp;raquo;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#b45309;" edge="1" parent="1" source="uc_mpay_sync" target="uc_publish">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- «include»: Provision / Revoke / Payroll Sync ALWAYS include Enforce Idempotency & Sequence Order -->
+        <mxCell id="rel_inc_idem1" value="&amp;laquo;include&amp;raquo;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#334155;" edge="1" parent="1" source="uc_prov" target="uc_idem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_inc_idem2" value="&amp;laquo;include&amp;raquo;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#334155;" edge="1" parent="1" source="uc_revoke" target="uc_idem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_inc_idem3" value="&amp;laquo;include&amp;raquo;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#334155;" edge="1" parent="1" source="uc_mpay_sync" target="uc_idem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ASSOCIATIONS: Column 3 & Inbound to Right External Systems -->
+        <mxCell id="e_prov_gh" style="endArrow=none;html=1;strokeColor=#15803d;strokeWidth=1.5;" edge="1" parent="1" source="uc_prov" target="sys_gh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_prov_jira" style="endArrow=none;html=1;strokeColor=#15803d;strokeWidth=1.5;" edge="1" parent="1" source="uc_prov" target="sys_jira">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_prov_ws" style="endArrow=none;html=1;strokeColor=#b45309;strokeWidth=1.5;" edge="1" parent="1" source="uc_prov" target="sys_ws">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_rev_gh" style="endArrow=none;html=1;strokeColor=#b91c1c;strokeWidth=1.5;" edge="1" parent="1" source="uc_revoke" target="sys_gh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rev_jira" style="endArrow=none;html=1;strokeColor=#b91c1c;strokeWidth=1.5;" edge="1" parent="1" source="uc_revoke" target="sys_jira">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rev_ws" style="endArrow=none;html=1;strokeColor=#b91c1c;strokeWidth=1.5;" edge="1" parent="1" source="uc_revoke" target="sys_ws">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_mpay_sys" style="endArrow=none;html=1;strokeColor=#b45309;strokeWidth=1.5;" edge="1" parent="1" source="uc_mpay_sync" target="sys_mpay">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_in_gh" style="endArrow=none;html=1;strokeColor=#4338ca;strokeWidth=1.2;dashed=1;" edge="1" parent="1" source="uc_inbound" target="sys_gh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_in_ws" style="endArrow=none;html=1;strokeColor=#4338ca;strokeWidth=1.2;dashed=1;" edge="1" parent="1" source="uc_inbound" target="sys_ws">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
