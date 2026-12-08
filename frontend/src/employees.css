@@ -1,0 +1,28 @@
+.workspace-link { display: inline-block; width: auto; margin-top: 1.25rem; }
+.hr-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
+.hr-action.primary-action { width: auto; margin: 0; }
+.directory-search { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem; margin-block: 1.5rem; }
+.directory-search label { flex: 1 1 16rem; }
+.directory-table { overflow: auto; background: #fff; border: 1px solid #dce8e2; border-radius: 1rem; }
+.directory-table table { width: 100%; text-align: left; border-collapse: collapse; font-size: 0.875rem; }
+.directory-table th, .directory-table td { padding: 0.85rem 1rem; }
+.directory-table th { background: #fafcfb; white-space: nowrap; }
+.directory-table td { border-top: 1px solid #dce8e2; }
+.directory-table small { display: block; margin-top: 0.25rem; color: #455e61; }
+.employment-status { display: inline-block; border-radius: 0.4rem; padding: 0.2rem 0.5rem; background: #e5f5ed; color: #19563d; font-size: 0.8rem; white-space: nowrap; }
+.employment-status[data-status="ON_LEAVE"] { background: #fff2d9; color: #715411; }
+.employment-status[data-status="EXITED"] { background: #e9eef0; color: #455e61; }
+.hr-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem; }
+.hr-controls .secondary-action:disabled { cursor: default; }
+.hire-form, .hire-fields, .manager-fields { display: grid; gap: 1rem; }
+.manager-fields { border-top: 1px solid #dce8e2; padding-top: 0.75rem; }
+.manager-fields legend { padding-right: 0.5rem; font-weight: 600; }
+.manager-fields select { width: 100%; padding: 0.625rem 0.75rem; border: 1px solid #b7ccc6; border-radius: 0.5rem; background: #fbfdfc; }
+.manager-fields select:focus-visible { outline: 2px solid #168376; outline-offset: 3px; }
+.exit-dialog { inset: 0; width: min(calc(100% - 2rem), 32rem); margin: auto; padding: 1.5rem; border: 1px solid #dce8e2; border-radius: 1rem; color: inherit; }
+.exit-dialog::backdrop { background: #122a3880; }
+.exit-dialog h2 { font-weight: 600; font-size: 1.25rem; }
+.exit-dialog .form-field { margin-top: 1.25rem; }
+@media (min-width: 640px) {
+  .hire-fields, .manager-fields { grid-template-columns: 1fr 1fr; }
+}

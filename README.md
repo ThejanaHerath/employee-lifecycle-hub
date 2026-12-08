@@ -35,7 +35,7 @@ python -m venv .venv
 $env:AUTH_MODE = 'test'
 $env:DEV_MAIL_CAPTURE = 'true'
 $env:DEV_TEST_PASSWORD = Read-Host 'Choose a disposable test password of at least 12 characters' -MaskInput
-.venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+.venv/Scripts/python.exe -m uvicorn app.main:app --loop app.db:database_loop_factory --host 127.0.0.1 --port 8000
 ```
 
 In another terminal, run `npm ci` and `npm run dev` in `frontend/`, then open [localhost:5173](http://localhost:5173). Use a synthetic account such as `hr@surge-demo.test` and the disposable password you entered. List all six test logins with `.venv/Scripts/python.exe -m app.seed_test_accounts` from `backend/`. The test accounts and their sessions reset when the API restarts.
@@ -51,6 +51,20 @@ Use `AUTH_MODE=supabase` in a new backend terminal with the project URL, publish
 Allow `http://localhost:5173/reset-password` in Supabase Auth URL Configuration. Use `DEV_MAIL_CAPTURE=false` for normal email recovery, and open hosted reset links in the same browser profile that requested them. Use `DEV_MAIL_CAPTURE=true` for the local demo with the six synthetic accounts. In that mode the API generates the Supabase link without SMTP and puts it in the local inbox.
 
 From `backend/`, run `.venv/Scripts/python.exe -m app.seed_test_accounts --apply` to create or sync the six synthetic identities and their role profiles. The helper asks for initial passwords only when an account is new.
+
+## Verify the HR workflows
+
+Sign in as HR and open **Employee directory** to search employees, register hires and record exits. Each hire and exit commits the employee change, outbox event, initial deliveries and audit entry in one PostgreSQL transaction.
+
+Use a disposable local PostgreSQL 17 instance to run `TC-HR-01` through `TC-HR-10` alongside the auth tests. The test fixture creates temporary databases and applies the repository migration with a minimal local Auth schema.
+
+```powershell
+docker run --rm -d --name elhub-postgres-test -p 127.0.0.1:55432:5432 -e POSTGRES_PASSWORD=lifecycle-local-test postgres:17
+# Run the following once PostgreSQL is ready, from backend/
+$env:HR_TEST_DATABASE_URL = 'postgresql://postgres:lifecycle-local-test@127.0.0.1:55432/postgres'
+.venv/Scripts/python.exe -m pytest -q
+docker stop elhub-postgres-test
+```
 
 ## Team
 - **Thejana Herath (`CB017303`)** — Developer

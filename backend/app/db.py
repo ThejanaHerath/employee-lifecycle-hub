@@ -1,9 +1,15 @@
+import asyncio
 from uuid import UUID
 
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
 from .profiles import Profile
+
+
+def database_loop_factory() -> asyncio.AbstractEventLoop:
+    # psycopg cannot use the Windows Proactor loop selected by Uvicorn's single-process default.
+    return asyncio.SelectorEventLoop()
 
 
 def create_database_engine(database_url: str) -> AsyncEngine:

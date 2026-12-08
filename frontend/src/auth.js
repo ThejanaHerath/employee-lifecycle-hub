@@ -32,17 +32,18 @@ function liveClient() {
   return supabase
 }
 
-async function request(path, { body, token, method = 'POST' } = {}) {
+async function requestApi(path, { body, token, method = 'POST', signal } = {}) {
   const headers = new Headers()
   if (body) headers.set('Content-Type', 'application/json')
   if (token) headers.set('Authorization', `Bearer ${token}`)
   let response
   try {
-    response = await fetch(`${apiBase}/api/auth/${path}`, {
+    response = await fetch(`${apiBase}${path}`, {
       method,
       headers,
       body: body ? JSON.stringify(body) : undefined,
       cache: 'no-store',
+      signal,
     })
   } catch {
     throw new Error('The hub is unavailable. Check your connection and try again.')
@@ -53,6 +54,23 @@ async function request(path, { body, token, method = 'POST' } = {}) {
     throw new ApiError(response.status, payload.detail || 'The request could not be completed.')
   }
   return payload
+}
+
+function request(path, options) {
+  return requestApi(`/api/auth/${path}`, options)
+}
+
+export async function employeeRequest(path = '', options) {
+  const token = await accessToken()
+  try {
+    return await requestApi(`/api/employees${path}`, { method: 'GET', ...options, token })
+  } catch (error) {
+    if (error.status === 401) {
+      clearBrowserSession()
+      window.location.replace('/login')
+    }
+    throw error
+  }
 }
 
 async function accessToken() {

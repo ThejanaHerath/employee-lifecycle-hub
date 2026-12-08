@@ -11,7 +11,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from .auth_models import validate_new_password
 from .auth_provider import AuthProblem
 from .config import Settings
-from .db import create_database_engine
+from .db import create_database_engine, database_loop_factory
 from .profiles import TEST_IDENTITIES
 from .supabase_auth import SupabaseAuth
 
@@ -68,7 +68,8 @@ def main() -> None:
             print(f"{email} ({role})")
         return
     try:
-        asyncio.run(seed_accounts(Settings()))
+        with asyncio.Runner(loop_factory=database_loop_factory) as runner:
+            runner.run(seed_accounts(Settings()))
     except (AuthProblem, KeyError, OSError, SQLAlchemyError, ValueError):
         raise SystemExit("Seeding stopped. Check the backend settings and retry. Existing accounts are reused.") from None
 

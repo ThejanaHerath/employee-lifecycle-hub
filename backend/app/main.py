@@ -6,6 +6,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import SQLAlchemyError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .auth_provider import AuthProblem
@@ -13,6 +14,7 @@ from .config import Settings
 from .db import create_database_engine
 from .mail_capture import CapturedInbox
 from .routers.auth import RecoveryRateLimit, router as auth_router
+from .routers.employees import router as employee_router
 from .supabase_auth import SupabaseAuth
 from .test_auth import DemoAuth
 
@@ -34,6 +36,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             yield
         elif settings.live_auth_configured:
             engine = create_database_engine(settings.database_url.get_secret_value())
+            app.state.database = engine
             try:
                 async with httpx.AsyncClient(
                     base_url=f"{settings.supabase_url.rstrip('/')}/auth/v1/", timeout=10.0
@@ -41,6 +44,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     app.state.auth_provider = SupabaseAuth(settings, client, engine, inbox)
                     yield
             finally:
+                app.state.database = None
                 await engine.dispose()
         else:
             logger.warning("Supabase auth is unavailable until the backend configuration is complete.")
@@ -48,16 +52,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app = FastAPI(title="Employee Lifecycle Hub", version="1.0.0", lifespan=lifespan)
     app.state.auth_provider = None
+    app.state.database = None
     app.state.recovery_limit = RecoveryRateLimit()
     app.include_router(auth_router)
+    app.include_router(employee_router)
 
     @app.middleware("http")
-    async def protect_auth_responses(request: Request, call_next):
+    async def protect_private_responses(request: Request, call_next):
         if settings.auth_mode == "test" or settings.dev_mail_capture:
             if not request.client or request.client.host not in LOOPBACK:
                 return JSONResponse({"detail": "This mode is available on localhost only."}, status_code=403)
         response = await call_next(request)
-        if request.url.path.startswith("/api/auth/"):
+        if request.url.path.startswith(("/api/auth/", "/api/employees")):
             response.headers["Cache-Control"] = "no-store"
             response.headers["Referrer-Policy"] = "no-referrer"
         return response
@@ -81,6 +87,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:
         # FastAPI's default 422 payload can echo submitted passwords and recovery credentials.
         return JSONResponse({"detail": "Check the submitted fields and try again."}, status_code=422)
+
+    @app.exception_handler(SQLAlchemyError)
+    async def database_error(request: Request, exc: SQLAlchemyError) -> JSONResponse:
+        logger.error("An employee database operation failed.")
+        return JSONResponse({"detail": "The employee database operation failed."}, status_code=500)
 
     @app.get("/api/health")
     async def health() -> dict[str, str]:

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Employees from './Employees.jsx'
 import {
   changePassword,
   clearBrowserSession,
@@ -11,6 +12,7 @@ import {
 } from './auth.js'
 
 const path = window.location.pathname.replace(/\/$/, '') || '/login'
+const employeeRoute = path === '/employees' || path.startsWith('/employees/')
 const recoveryProof = path === '/reset-password' ? readRecoveryLink() : null
 const roleLabels = {
   HR: 'HR',
@@ -99,7 +101,7 @@ function Login({ forPasswordChange }) {
       <ActionForm
         action={async (data) => {
           await signIn(data.get('email'), data.get('password'))
-          window.location.replace(forPasswordChange ? '/change-password' : '/workspace')
+          window.location.replace(forPasswordChange ? '/change-password' : employeeRoute ? path : '/workspace')
         }}
         submitLabel={forPasswordChange ? 'Sign in and continue' : 'Sign in'}
       >
@@ -202,17 +204,30 @@ function Workspace({ profile }) {
         </button>
       </header>
       <main className="workspace">
-        <h1>{role} workspace</h1>
         {error && <p className="error" role="alert">{error}</p>}
-        <section className="account-card" aria-labelledby="account-title">
-          <h2 id="account-title">Your account</h2>
-          <dl>
-            <div><dt>Name</dt><dd>{profile.full_name}</dd></div>
-            <div><dt>Work email</dt><dd>{profile.email}</dd></div>
-            <div><dt>Role</dt><dd>{role}</dd></div>
-          </dl>
-          <a href="/change-password">Change password</a>
-        </section>
+        {employeeRoute ? (
+          profile.role === 'HR' ? <Employees path={path} /> : (
+            <>
+              <h1>Access denied</h1>
+              <p className="description">Employee records are available to HR.</p>
+              <a href="/workspace">Back to workspace</a>
+            </>
+          )
+        ) : (
+          <>
+            <h1>{role} workspace</h1>
+            {profile.role === 'HR' && <a className="workspace-link primary-action" href="/employees">Employee directory</a>}
+            <section className="account-card" aria-labelledby="account-title">
+              <h2 id="account-title">Your account</h2>
+              <dl>
+                <div><dt>Name</dt><dd>{profile.full_name}</dd></div>
+                <div><dt>Work email</dt><dd>{profile.email}</dd></div>
+                <div><dt>Role</dt><dd>{role}</dd></div>
+              </dl>
+              <a href="/change-password">Change password</a>
+            </section>
+          </>
+        )}
       </main>
     </div>
   )

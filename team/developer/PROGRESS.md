@@ -22,12 +22,13 @@
 
 ### Environment & Scaffolding
 - [x] Install Python 3.12.10 for the Windows user and create `backend/.venv`.
-- [ ] Fill `SUPABASE_SECRET_KEY`, `DATABASE_URL`, `GITHUB_TEST_ORG`, and `GITHUB_ORG_TOKEN` in git-ignored `backend/.env`.
+- [x] Configure `SUPABASE_SECRET_KEY` and the Session Pooler `DATABASE_URL` in git-ignored `backend/.env`.
+- [ ] Configure `GITHUB_TEST_ORG` and `GITHUB_ORG_TOKEN` in git-ignored `backend/.env`.
 - [ ] Create dedicated GitHub Education Test Organization (e.g., `surge-lifecycle-sandbox`) with teams `engineering`, `qa`, `product`.
 - [x] Scaffold `backend/` FastAPI application (`app/main.py`, `app/config.py`, `app/db.py`, `app/auth.py`, `requirements.txt`, `pytest` setup).
 - [x] Scaffold `frontend/` React (**JavaScript `.jsx`**) + Vite + Tailwind CSS + `@supabase/supabase-js` client.
 - [x] Build the six-role seed helper with preview and explicit apply options.
-- [ ] Seed the synthetic role test accounts in hosted Supabase Auth and `public.user_profiles` once credentials are available.
+- [x] Seed the six synthetic role accounts in hosted Supabase Auth and `public.user_profiles`, then verify their assigned roles.
 
 ### Group A — Authentication & Password Security (`US-01` – `US-05`)
 - [x] `US-01`: Sign-in screen + FastAPI JWT verification & `require_roles(...)` dependency guards (`401` / `403`).
@@ -37,10 +38,10 @@
 - [x] `US-05`: **Change password** entry from sign-in and the workspace requiring active session + current-password verification.
 
 ### Group B — HR Employee Directory, Hire & Exit (`US-06` – `US-09`)
-- [ ] `US-06`: `POST /api/employees` & HR Register Hire form committing `employees` + `lifecycle_events` (`employee.hired`, `seq=1`) + `event_deliveries` + `audit_logs` in **one atomic DB transaction** (rejecting duplicates `409` & non-HR `403`).
-- [ ] `US-07`: `GET /api/employees?q=` & HR Employee Directory search/list (restricted from unauthorized roles).
-- [ ] `US-08`: `GET /api/employees/{id}` & HR Employee Record Detail screen.
-- [ ] `US-09`: `POST /api/employees/{id}/exit` & HR Exit modal atomically setting `EXITED`, incrementing `sequence_version`, and queuing `employee.exited` (blocking duplicate exits).
+- [x] `US-06`: `POST /api/employees` & HR Register Hire form committing `employees` + `lifecycle_events` (`employee.hired`, `seq=1`) + `event_deliveries` + `audit_logs` in **one atomic DB transaction** (rejecting duplicates `409` & non-HR `403`).
+- [x] `US-07`: `GET /api/employees?q=` & HR Employee Directory search/list (restricted from unauthorized roles).
+- [x] `US-08`: `GET /api/employees/{id}` & HR Employee Record Detail screen.
+- [x] `US-09`: `POST /api/employees/{id}/exit` & HR Exit modal atomically setting `EXITED`, incrementing `sequence_version`, and queuing `employee.exited` (blocking duplicate exits).
 
 ### Group C & D — Outbox Worker, Real GitHub + Mock Workspace & Monitoring (`US-10` – `US-17`)
 - [ ] `US-10`: `GET /api/connectors` & IT Admin Configured Connectors view.
@@ -70,8 +71,8 @@
 
 | Module / Endpoint Group | Related Stories | Status | Notes for Sathushka (QA) |
 | :--- | :--- | :---: | :--- |
-| Auth & Password Flows (`/login`, `/forgot-password`, `/reset-password`, `/change-password`, `/api/auth/*`) | `US-01`..`US-05` | `READY_FOR_QA` | Test mode covers `TC-AUTH-01..15`. Live verification requires backend credentials, synthetic account seeding and the reset redirect allowlist. Setup is in the repository README. |
-| HR Employees API & UI (`/api/employees`, `/api/employees/{id}/exit`) | `US-06`..`US-09` | `NOT_BUILT_YET` | DB schema ready on Supabase |
+| Auth & Password Flows (`/login`, `/forgot-password`, `/reset-password`, `/change-password`, `/api/auth/*`) | `US-01`..`US-05` | `READY_FOR_QA` | Six confirmed roles seeded on hosted Supabase. Developer live verification passed using Supabase-generated reset links in the captured inbox. The local suite covers `TC-AUTH-01..15`. |
+| HR Employees API & UI (`/employees`, `/api/employees`, `/api/employees/{id}/exit`) | `US-06`..`US-09` | `READY_FOR_QA` | `TC-HR-01..10` passed against disposable PostgreSQL 17 databases using the repository migration. The hosted directory returned `200` for HR and `403` for IT Admin. |
 | Connectors & Outbox Worker (`Mock Workspace` + `Real GitHub Org`) | `US-10`..`US-15` | `NOT_BUILT_YET` | Seeded rules ready in `access_mapping_rules` |
 | IT Delivery Inspector & HR Progress Badges (`/api/deliveries`) | `US-16`..`US-17` | `NOT_BUILT_YET` | — |
 
@@ -80,3 +81,4 @@
 ## 5. Developer Activity Log
 - **`2026-12-08` (Thejana + Antigravity):** Created public GitHub repo `ThejanaHerath/employee-lifecycle-hub`, provisioned Supabase Postgres 17 (`ivxnivbhtqzfuzketlku`, `ap-south-1`), applied 9-table schema + RLS + immutable audit trigger, configured `.env.example` templates, Codex `AGENTS.md` hierarchy, and multi-role `team/` progress tracking system.
 - **`2026-12-08` (Thejana + Codex):** Built Milestone 1 (`US-01..05`) with local captured recovery mail and the hosted Supabase Auth adapter. Ran 24 pytest cases and the Vite production build. Browser-tested HR sign-in and sign-out, the change-password entry, and the reset request writing to the local inbox. Verified the seed helper in preview mode.
+- **`2026-12-08` (Thejana + Codex):** Seeded and verified all six hosted roles, fixed the Windows psycopg event loop for the backend and seed helper, and verified live sign-out, recovery and password change. Built Milestone 2 (`US-06..09`), including the HR directory, record details, hire and exit. Ran all 39 pytest cases and the frontend build. Rollback and concurrent submissions were verified on disposable PostgreSQL. The browser smoke test covered hire, record detail, exit and search by work email.

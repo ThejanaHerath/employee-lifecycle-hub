@@ -6,6 +6,7 @@ from uuid import uuid4
 
 import httpx
 import pytest
+import uvicorn
 
 from app.auth_models import ResetCompletion
 from app.auth_provider import AuthProblem
@@ -13,6 +14,16 @@ from app.config import Settings
 from app.mail_capture import CapturedInbox
 from app.profiles import Profile
 from app.supabase_auth import SupabaseAuth
+
+
+def test_uvicorn_can_start_a_psycopg_compatible_loop():
+    config = uvicorn.Config("app.main:app", loop="app.db:database_loop_factory")
+
+    async def running_loop():
+        return asyncio.get_running_loop()
+
+    with asyncio.Runner(loop_factory=config.get_loop_factory()) as runner:
+        assert isinstance(runner.run(running_loop()), asyncio.SelectorEventLoop)
 
 
 def provider_token(user_id, session_id, method):
