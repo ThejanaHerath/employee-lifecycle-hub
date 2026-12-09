@@ -1,6 +1,6 @@
 # Live Event Stream
 
-[Prototype · Live Event Stream](prototype/index.html#events) · [Design system](design-system.md)
+[Figma page](https://www.figma.com/design/jJh11GQJXFuzwnND2l5dUW?node-id=2-4) · [Prototype · Live Event Stream](prototype/index.html#events) · [Design system](design-system.md)
 
 **Purpose.** Let IT Admins identify an event and determine which connector deliveries need attention. Keep the event envelope, request dispatch and observed platform access independently readable.
 

@@ -1,6 +1,6 @@
 # Design System
 
-[Prototype · Design System](prototype/index.html#design-system) · [Cover](prototype/index.html#cover) · [Authoring access](assumptions.md#review-format)
+[Figma · Design System](https://www.figma.com/design/jJh11GQJXFuzwnND2l5dUW?node-id=2-2) · [Figma · Cover](https://www.figma.com/design/jJh11GQJXFuzwnND2l5dUW?node-id=0-1) · [Prototype · Design System](prototype/index.html#design-system) · [Cover](prototype/index.html#cover) · [Authoring access](assumptions.md#review-format)
 
 The browser prototype shares named [CSS tokens](prototype/design-system.css) and [component templates](prototype/design-system.js) across the six workspace pages. The catalog shows the components at their actual sizes.
 

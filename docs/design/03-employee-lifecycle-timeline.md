@@ -1,6 +1,6 @@
 # Employee Lifecycle Timeline
 
-[Prototype · Employee Lifecycle Timeline](prototype/index.html#timeline) · [Design system](design-system.md)
+[Figma page](https://www.figma.com/design/jJh11GQJXFuzwnND2l5dUW?node-id=2-5) · [Prototype · Employee Lifecycle Timeline](prototype/index.html#timeline) · [Design system](design-system.md)
 
 **Purpose.** Explain the sequence of changes for one employee and whether connector work finished. Use the current authoritative profile and preserve the historical order.
 

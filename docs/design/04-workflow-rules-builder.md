@@ -1,6 +1,6 @@
 # Workflow & Rules Builder
 
-[Prototype · Workflow & Rules Builder](prototype/index.html#rules) · [Design system](design-system.md)
+[Figma page](https://www.figma.com/design/jJh11GQJXFuzwnND2l5dUW?node-id=2-6) · [Prototype · Workflow & Rules Builder](prototype/index.html#rules) · [Design system](design-system.md)
 
 **Purpose.** Let IT Admin review or edit who receives managed access and dry-run a mapping against a sample employee event.
 

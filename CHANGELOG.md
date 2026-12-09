@@ -3,6 +3,7 @@
 ## 2026-12-10
 
 - Created the editable Employee Lifecycle Hub design file in Figma and linked it from the README.
+- Added the Cover, Design System and six named Figma pages, with direct links from the specifications.
 
 ## 2026-12-09
 
