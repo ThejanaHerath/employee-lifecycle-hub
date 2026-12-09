@@ -573,3 +573,12 @@ dialog::backdrop { background: #16282270; }
   .cover-hero h1 { font-size: var(--text-40); }
   .cover-flow { border-left: 0; padding-left: 0; }
 }
+
+.menu-title { padding: var(--space-8) var(--space-8) 0; }
+.menu-popup .ui-button { justify-content: flex-start; padding-inline: var(--space-8); }
+.menu-popup .ui-button[aria-pressed="true"] { background: var(--primary-50); }
+.topbar-divider { margin: 0 var(--space-8); height: 24px; border-left: 1px solid var(--neutral-100); }
+.topbar .profile-button { padding-inline: var(--space-8); }
+@media (max-width: 767px) {
+  .topbar-divider { display: none; }
+}
