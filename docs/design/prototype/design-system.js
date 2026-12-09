@@ -48,14 +48,14 @@ const UI = (() => {
   function input(label, options = {}) {
     const { icon: name, hiddenLabel, ...parameters } = options;
     return field(label,
-      `<span class="field-control"><input${attrs(parameters)}>${name ? icon(name, 17) : ""}</span>`,
+      `<span class="field-control"><input${attrs({ "aria-label": label, ...parameters })}>${name ? icon(name, 17) : ""}</span>`,
       hiddenLabel);
   }
 
   function select(label, choices, current, attributes = {}, hiddenLabel = false) {
     const options = choices.map(([value, text]) =>
       `<option${attrs({ value, selected: value === current })}>${escape(text)}</option>`).join("");
-    return field(label, `<span class="field-control select"><select${attrs(attributes)}>${options}</select>${icon("chevron-down", 16)}</span>`, hiddenLabel);
+    return field(label, `<span class="field-control select"><select${attrs({ "aria-label": label, ...attributes })}>${options}</select>${icon("chevron-down", 16)}</span>`, hiddenLabel);
   }
 
   function checkbox(label, name, checked) {

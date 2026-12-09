@@ -7,9 +7,9 @@ The browser prototype shares named [CSS tokens](prototype/design-system.css) and
 | Foundation | Values |
 | --- | --- |
 | Primary | `#E4F2EC` tint, `#5E9485` supporting chart series, `#167260` primary series, `#0B6255` controls, `#084C42` hover |
-| Neutral | `#FFFFFF`, `#F5F8F7`, `#EDF3F0`, `#E0E9E5`, `#CFDBD6`, `#82968F`, `#566A63`, `#344B44`, `#162822` |
+| Neutral | `#FFFFFF`, `#F5F8F7`, `#EDF3F0`, `#E0E9E5`, `#CFDBD6`, `#798D86`, `#566A63`, `#344B44`, `#162822` |
 | Status backgrounds and text | Success `#E8F5ED` / `#176344`, warning `#FFF2DA` / `#784A0B`, error `#FDEDEB` / `#9C302D`, info `#EAF2FF` / `#23558D` |
-| Typography | Inter variable, 12 / 14 / 16 / 18 / 20 / 24 / 32 / 40 / 48 px. Body 400, control labels 650, headings 680–700. Event IDs and envelopes use system monospace. |
+| Typography | Inter variable, 12 / 14 / 16 / 18 / 20 / 24 / 32 / 40 / 48 px. Body 400, control labels 650, headings 680–700. KPI figures 740 and brand text 750. Event IDs and envelopes use system monospace. |
 | Spacing | 8 / 16 / 24 / 32 / 40 / 48 / 56 / 64 px. Use 4 px in compact controls and 12 px for table-row vertical padding. |
 | Radius | Controls 8 px, notices 12 px, cards and dialogs 16 px, badge and avatar pills 999 px. |
 | Desktop 1440 px | 248 px rail, 64 px top bar, 32 px content inset, 12 columns, 24 px gutters. Main content is 1128 px wide. |
@@ -26,6 +26,14 @@ The browser prototype shares named [CSS tokens](prototype/design-system.css) and
 | Sidebar and top bar | Default and active nav, desktop label rail, tablet icon rail and mobile overlay. Breadcrumb points to current location. |
 | Tabs | Default and active state with text and underline. |
 | Modal, drawer and toast | Confirmation modal 528 px maximum. Inspector is 480 px on desktop, full width on mobile. Toast is announced with live status. |
-| Empty, loading, error and success | Illustrated empty message, reduced-motion-aware skeleton, retryable error and populated success. |
+| Empty, loading, error and success | Icon and recovery action for empty data, reduced-motion-aware skeleton, retryable error and populated success. |
 
 Use 4.5:1 minimum contrast for normal text. Input boundaries and the 2 px blue focus ring target 3:1. Status remains readable without color. The CSS Grid and Flexbox layouts define the browser equivalent of stack and fill behavior. Structural elements have inspectable names such as `Sidebar / Nav item / Active`, `Table / Live lifecycle events` and `Card / Connector`.
+
+## Review verification
+
+On 9 December 2026, Chromium rendered all 72 workspace page, width and state combinations plus Cover and Design System at each width. Layout checks found no horizontal overflow. Automated axe checks of populated desktop and mobile pages and the JSON drawer returned no violations in the selected WCAG A and AA rules.
+
+The primary button contrast is 7.26:1. Neutral body text on white is 15.43:1 and muted text on the workspace background is 5.40:1. Status text on its tint ranges from 6.43:1 to 6.81:1. The focus outline on the workspace background is 4.90:1.
+
+Keyboard and browser checks covered navigation, search and filters, event JSON and copy, focus return, employee history, targeted retry with the original audit entry preserved, rule tests and saving, alert preferences and role-specific navigation.

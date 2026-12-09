@@ -6,7 +6,7 @@
 
 The header selects an employee. A full-width identity card precedes an 8-column activity list and a 4-column platform access panel. At 390 px, profile fields wrap and platform access follows activity. Timeline cards use an icon, milestone name, time, event token and an optional outcome badge.
 
-- Follow the Amaya Bandara `EMP-1001` example from hire through verified onboarding, role change and exit. Onboarding completion is an observed milestone from hire deliveries, not a new lifecycle event.
+- Follow the Amaya Bandara `EMP-1001` example from hire through verified onboarding, role change and exit. Onboarding completion is a milestone derived from the hire deliveries and their observed grants.
 - IT Admin can open the source event or use Inspect failure on a delivery issue. HR sees setup progress. Team leads see timeline data only for direct reports. Auditors see read-only history.
 - Latest observed platform access and the dispatch result remain separate. A failed exit delivery may leave a grant active until reconciliation succeeds.
 

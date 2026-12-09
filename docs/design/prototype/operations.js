@@ -36,7 +36,11 @@ function renderRules(state) {
     UI.link("New rule", route("rules", { rule: "new" }), "plus", "ui-button primary"),
     () => `<div class="grid rules-grid" data-layer="Workflow & Rules / Layout">
       ${UI.card("Access mappings", `${UI.cardHead("Access mappings", `${state.rules.length} configured rules`)}
-        <nav class="rule-list" aria-label="Access mappings">${rules}</nav>`, "span-4")}
+        <nav class="rule-list" aria-label="Access mappings">${rules}</nav>
+        <div class="mobile-rule-picker">${UI.select("Saved rule", [
+          ...state.rules.map((rule) => [rule.id, `${rule.subject_value} · ${DATA.connector(rule.connector_id).label}`]),
+          ["new", "New access mapping"],
+        ], state.ruleId, { "data-change": "pick-rule" }, true)}</div>`, "rule-list-card span-4")}
       ${UI.card("Rule builder", `${UI.cardHead(creating ? "New access mapping" : "Edit access mapping", "Events use the selected connector’s subscriptions.")}
         <form id="rule-form">
           <div class="builder">
@@ -171,7 +175,7 @@ function renderAudit(state) {
       ${tab === "settings" ? renderAlertSettings(state) : UI.card("Audit results", `
         <form class="toolbar audit-toolbar" aria-label="Audit filters">
           ${UI.input(tab === "failed" ? "Search failures" : "Search audit history", { hiddenLabel: true, type: "search",
-            placeholder: tab === "failed" ? "Search employee or connector" : "Search action, actor, employee or connector",
+            placeholder: tab === "failed" ? "Search employee or connector" : "Search audit history",
             icon: "search", value: tab === "failed" ? failedQuery : query, "data-search": "audit" })}
           ${tab === "history" ? UI.select("Outcome", [["", "All outcomes"], ...["SUCCEEDED", "FAILED", "SUPERSEDED", "RETRY_REQUESTED"].map(
             (value) => [value, UI.statusLabel(value)],

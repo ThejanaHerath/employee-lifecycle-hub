@@ -14,7 +14,7 @@ const DATA = (() => {
   const minutesAfter = (time, minutes) => new Date(Date.parse(time) + minutes * 60_000).toISOString();
   const isPending = (status) => ["PENDING", "PROCESSING", "PAUSED", "RETRY_SCHEDULED"].includes(status);
   const today = "2026-12-09";
-  const asOf = at(9, "10:42");
+  const asOf = at(9, "10:45");
   const actor = { id: uuid(901), label: "Nadeesha Perera" };
   const manager = { id: uuid(902), label: "Roshan Jayawardena" };
   const pilot = uuid(1);

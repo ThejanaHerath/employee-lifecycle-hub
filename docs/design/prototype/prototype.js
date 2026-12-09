@@ -68,7 +68,7 @@ function renderTopbar() {
     </div>
   </details>` : "";
   const profileMenu = `<details class="menu" data-menu="roles">
-    <summary class="ui-button ghost profile-button" aria-label="Switch review role">${UI.avatar(profile.initials)}
+    <summary class="ui-button ghost profile-button" id="role-control" aria-label="${profile.initials} ${profile.label} · Switch review role">${UI.avatar(profile.initials)}
       <span class="profile-label">${profile.label}</span><span class="profile-caret">${UI.icon("chevron-down", 16)}</span></summary>
     <div class="card menu-popup stack">
       <span class="tiny muted strong menu-title">Preview as</span>
@@ -92,7 +92,7 @@ function render() {
   const page = currentPage();
   document.title = `${page.title} · Employee Lifecycle Hub`;
   app.innerHTML = `<div class="app-shell">${renderSidebar()}
-    ${state.navOpen ? '<button class="nav-backdrop" aria-label="Close navigation" data-action="close-nav" tabindex="-1"></button>' : ""}
+    ${state.navOpen ? '<div class="nav-backdrop" aria-hidden="true" data-action="close-nav"></div>' : ""}
     <div class="workspace"${state.navOpen ? " inert" : ""}>${renderTopbar()}
       <main id="content" class="main" tabindex="-1" data-layer="${esc(page.title)} / Content">${renderers[page.id](state)}</main>
     </div>
@@ -184,7 +184,10 @@ function publishSampleEvent() {
   const next = DATA.stagedEvent;
   if (state.events.some(({ event_id }) => event_id === next.event_id)) return;
   state.events.push(next);
-  state.deliveries.push(...DATA.makeDeliveries(next));
+  state.deliveries.push(...DATA.makeDeliveries(next).map((row) => ({
+    ...row, delivery_status: "PENDING", attempt_count: 0, http_status: null, sanitized_error: null,
+    last_attempted_at: null, observed_access: [],
+  })));
   state.audit.push(DATA.eventAudit(next));
   state.asOf = next.occurred_at;
   const results = document.querySelector("#stream-results");
@@ -254,7 +257,8 @@ function onRoute(initial = false) {
     window.scrollTo(0, 0);
     focus("#content");
   } else if (!initial) {
-    returnFocus(priorFocus);
+    if (priorFocus?.dataset.change === "pick-rule") focus('[data-change="pick-rule"]');
+    else returnFocus(priorFocus);
   }
   openFromRoute(params, priorFocus);
   if (id && id !== state.route) {
@@ -281,7 +285,7 @@ function switchRole(role) {
   state.employee = DATA.pilot;
   if (!canVisit(state.route)) history.replaceState(null, "", "#dashboard");
   onRoute(true);
-  focus('[aria-label="Switch review role"]');
+  focus("#role-control");
 }
 
 function toggleNavigation(open) {
@@ -320,6 +324,8 @@ function handleSelect(select) {
   } else if (change === "period") {
     state.period = select.value;
     redraw("#date-range");
+  } else if (change === "pick-rule") {
+    location.hash = route("rules", { rule: select.value });
   } else if (change === "employee") {
     state.employee = select.value;
     history.replaceState(null, "", route("timeline", { employee: state.employee }));

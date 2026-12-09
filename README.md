@@ -26,7 +26,18 @@ Make one employee record the Single Source of Truth, publish every lifecycle cha
 
 ## Design
 
-The six-page design review is tracked on `design/figma-6-pages`. See the [design system](docs/design/design-system.md) and [repository contracts and assumptions](docs/design/assumptions.md). The review format is a [browser prototype](docs/design/prototype/index.html) while Figma authoring access is unavailable.
+[Browser prototype source](docs/design/prototype/index.html) · [Design System](docs/design/design-system.md) · [Assumptions and Figma access](docs/design/assumptions.md#review-format)
+
+The prototype uses synthetic fixtures from the repository's event contracts. Each screen has Success, Loading, Empty and Error previews. The workspace layouts cover 1440 px desktop, 1024 px tablet and 390 px mobile.
+
+| Screen | Design specification |
+| --- | --- |
+| Dashboard | [KPIs, event volume and system health](docs/design/01-dashboard.md) |
+| Live Event Stream | [Filters, delivery outcomes and JSON inspector](docs/design/02-event-stream.md) |
+| Employee Lifecycle Timeline | [Employee changes and observed access](docs/design/03-employee-lifecycle-timeline.md) |
+| Workflow & Rules Builder | [Access mappings and dry runs](docs/design/04-workflow-rules-builder.md) |
+| Services & Integrations | [Event flow and connector details](docs/design/05-services-integrations.md) |
+| Audit Log & Notifications | [History, targeted retry and alerts](docs/design/06-audit-log.md) |
 
 ## Run Milestone 1 locally
 

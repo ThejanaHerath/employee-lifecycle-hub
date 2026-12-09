@@ -75,6 +75,7 @@
 | HR Employees API & UI (`/employees`, `/api/employees`, `/api/employees/{id}/exit`) | `US-06`..`US-09` | `READY_FOR_QA` | `TC-HR-01..10` passed against disposable PostgreSQL 17 databases using the repository migration. The hosted directory returned `200` for HR and `403` for IT Admin. |
 | Connectors & Outbox Worker (`Mock Workspace` + `Real GitHub Org`) | `US-10`..`US-15` | `READY_FOR_QA` | Verified seeded routing, Mock Workspace, duplicate suppression and mocked GitHub REST behavior. Live GitHub QA needs the sandbox org and token configured. |
 | IT Delivery Inspector & HR Progress Badges (`/api/deliveries`, `/api/employees/{id}/setup-progress`) | `US-16`..`US-17` | `READY_FOR_QA` | IT sees the event envelope, dispatch status and observed access. HR sees platform progress for the current employee transition. |
+| Six-page design prototype | Design review for lifecycle operations | Ready for design review | Fixtures, responsive views and interactions are browser-tested. [Design System](../../docs/design/design-system.md) · [Screen specs](../../README.md#design) |
 
 ---
 
@@ -83,3 +84,4 @@
 - **`2026-12-08` (Thejana + Codex):** Built Milestone 1 (`US-01..05`) with local captured recovery mail and the hosted Supabase Auth adapter. Ran 24 pytest cases and the Vite production build. Browser-tested HR sign-in and sign-out, the change-password entry, and the reset request writing to the local inbox. Verified the seed helper in preview mode.
 - **`2026-12-08` (Thejana + Codex):** Seeded and verified all six hosted roles, fixed the Windows psycopg event loop for the backend and seed helper, and verified live sign-out, recovery and password change. Built Milestone 2 (`US-06..09`), including the HR directory, record details, hire and exit. Ran all 39 pytest cases and the frontend build. Rollback and concurrent submissions were verified on disposable PostgreSQL. The browser smoke test covered hire, record detail, exit and search by work email.
 - **`2026-12-09` (Thejana + Codex):** Built Milestone 3 (`US-10..17`) and verified the four hosted connector definitions and six seeded mappings. All 49 pytest cases and the Vite production build passed. The browser smoke test proved hire, one Mock Workspace grant, duplicate suppression, exit revocation and both IT and HR status views. The smoke test used disposable PostgreSQL and mocked GitHub.
+- **`2026-12-09` (Codex):** Prepared a browser-based design review for the six operational screens. Checked 72 page, width and state combinations and the primary prototype flows.

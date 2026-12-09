@@ -79,7 +79,7 @@ function calendarPeriod(state) {
 
 function metric(label, value, detail, icon, tone = "") {
   return UI.card(label, `<div class="split"><h2>${esc(label)}</h2>${UI.tile(icon, tone)}</div>
-    <p class="metric-number">${value}</p><p class="muted">${esc(detail)}</p>`, "card-pad metric span-4");
+    <p class="metric-number">${value}</p><p class="muted">${esc(detail)}</p>`, "card-pad metric");
 }
 
 function volumeChart(events, period) {
@@ -281,7 +281,7 @@ function accessSummary(state, person) {
       <span class="muted tiny">Dispatch · ${UI.statusLabel(current.delivery_status)}</span></div>`];
   });
   return UI.card("Platform access", `${UI.cardHead("Platform access", "Latest observed grant and dispatch.")}
-    <div class="dividers">${access.length ? access.join("") : '<p class="card-pad muted">No connector activity for this employee.</p>'}</div>`, "span-4");
+    <div class="dividers">${access.length ? access.join("") : '<p class="card-pad muted">No connector activity for this employee.</p>'}</div>`, "access-card span-4");
 }
 
 function renderTimeline(state) {

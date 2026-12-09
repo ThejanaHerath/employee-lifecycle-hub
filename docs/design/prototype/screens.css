@@ -207,3 +207,13 @@
 .tab[aria-pressed="true"] { color: var(--primary-800); border-bottom-color: var(--primary-700); }
 .subscribed-events { padding-left: var(--space-24); }
 body:has(dialog[open]) { overflow: hidden; }
+
+.access-card, .rule-list-card { align-self: start; }
+.mobile-rule-picker { display: none; }
+.record-link { display: inline-flex; align-items: center; min-height: 24px; }
+@media (max-width: 767px) {
+  .chart-label { font-size: var(--text-12); }
+  .data-table tbody tr td:first-child, .data-table tbody tr td:last-child { padding: 0; }
+  .rule-list { display: none; }
+  .mobile-rule-picker { display: block; padding: 0 var(--space-16) var(--space-16); }
+}

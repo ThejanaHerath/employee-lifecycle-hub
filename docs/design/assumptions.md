@@ -14,7 +14,7 @@ Design baseline is `main` at `a5b5906` on 9 December 2026. The branch `design/fi
 
 ## Design scope
 
-The six screens are a design proposal for the operational workspace. The branch contains review materials and does not change the running portal or its API. Each page spec identifies the available contract and the additional work a production implementation would need.
+The six screens are a design proposal for the operational workspace. The branch contains the offline design review and its specifications. Each page spec identifies the available contract and the additional work a production implementation would need.
 
 ## Review format
 
@@ -23,13 +23,13 @@ The Figma connector was unavailable in this session, and the Figma workspace red
 ## Fixture and capability details
 
 - `EMP-1001` hires as a Software Engineer on 8 December. The later role change and exit in the same record are synthetic review data. Onboarding completion is derived from observed access for the hire.
-- The sample uses the seven schema event tokens, but only hires and exits have production writers at the baseline. The review uses both enabled connectors to illustrate the planned role and team reconciliation.
+- The event-type filter lists all seven schema tokens. Hires and exits have production writers at the baseline. The review uses both enabled connectors to illustrate the planned role and team reconciliation.
 - The dashboard calculates KPIs and chart buckets from the fixture. Pending tasks counts `PENDING`, `PROCESSING`, `PAUSED` and `RETRY_SCHEDULED` deliveries. An event-level status prioritizes `FAILED`, then pending states, then completed delivery. Events without matching deliveries show No deliveries.
 - IT Admin can explore the six views. Other roles use scoped sample routes. A team lead sees only their direct reports. Payroll Admin sees Mock Payroll activity. Auditor views are read-only. A production implementation needs server-side authorization for new views and data projections. The fixture runs locally without hosted HR data.
 - The dashboard chart and event timestamps use UTC so the event table and JSON envelope can be compared directly.
 
 ## Prototype interactions
 
-- A single additional synthetic hire appears when the sample stream is resumed or after a short wait while streaming. No events are read from a live system.
+- A single additional synthetic hire appears on resume or after 18 seconds of uninterrupted streaming. No events are read from a live system.
 - Rule changes, targeted retry, and alert preferences stay in the open review session. A queued retry changes only the selected sample delivery and adds a separate sample audit entry. No connector is contacted.
 - Use the header state control to switch any workspace screen among Success, Loading, Empty and Error. The profile menu switches among IT Admin, HR Manager, Team Lead, Payroll Admin and Auditor.

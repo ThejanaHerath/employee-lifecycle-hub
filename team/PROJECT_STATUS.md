@@ -14,6 +14,10 @@
 
 ---
 
+## Design review
+
+The [six-screen browser prototype](../README.md#design) is ready for design review. Its fixtures demonstrate the Sprint 1 contracts and the proposed Sprint 2 interactions.
+
 ## Role Snapshot Summary
 
 | Workstream | Owner | Completed | In Progress / Next Priority | Blockers |
