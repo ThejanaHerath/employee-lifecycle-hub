@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10
+
+- Created the editable Employee Lifecycle Hub design file in Figma and linked it from the README.
+
 ## 2026-12-09
 
 - Recorded the repository and sprint contracts for the six-page design review so it reflects the lifecycle event schema and connector rollout.

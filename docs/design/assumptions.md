@@ -18,7 +18,7 @@ The six screens are a design proposal for the operational workspace. The branch 
 
 ## Review format
 
-The Figma connector was unavailable in this session, and the Figma workspace redirected to sign-in. A standards-based browser prototype is the review copy. The page documents specify the layout, components, states and interaction behavior for a later native design file.
+The browser prototype was built first and checked against the repository fixtures. The editable Figma design uses it as the visual and interaction reference. Figma returned one authorized team for file creation. The design was created there using the default project.
 
 ## Fixture and capability details
 
