@@ -1,7 +1,7 @@
 # Business Analyst Progress Tracker (`team/ba/PROGRESS.md`)
 
 - **Owner:** **Pasindu Yatiwella** (`CB018860`) — **Business Analyst (BA) & Product Owner Proxy**
-- **Last Updated:** `2026-12-08`
+- **Last Updated:** `2026-12-10`
 
 > **How to Use:** Check off items (`- [x]`) as wireframes, diagrams, and User Story spec tables are completed, add links/files in `team/ba/diagrams/`, and update the **Product Owner Story Sign-Off** status once QA passes each feature.
 
@@ -14,6 +14,7 @@
 - [x] Documented formal scope refinement from in-hub salary/payslip math to **Mock Payroll Profile Sync** for the Change Management record.
 - [x] Created editable `draw.io` **Use Case Diagram** (`diagrams/01_Use_Case_Diagram.drawio`) and **27-Tab Master Activity Diagrams Workbook** (`diagrams/02_Activity_Diagrams_Lifecycle_Flows.drawio` — combining 2 End-to-End Swimlane + Fork/Join diagrams `AD-00A`/`AD-00B` with all 25 per-use-case diagrams `AD-01`–`AD-25` covering `US-01`–`US-47`).
 - [x] Froze canonical Employee fields, Event `v1.0` JSON envelope, Role-to-Grant mappings, and Field-Ownership rules (`DATA_AND_RULE_CONTRACTS.md`).
+- [x] Reviewed the Sprint 1 frontend from the BA and UX/UI perspectives and evaluated the proposed sign-in, HR, and IT layouts with sample data (`US-01`–`US-17`).
 
 ---
 
@@ -46,3 +47,4 @@
 
 ## 4. BA Activity Log
 - **`2026-12-08`:** Initialized `team/ba/` workspace, synced 47-story SMART spec, frozen data/rule contracts, and initial Use Case & Swimlane Activity `.drawio` files.
+- **`2026-12-10`** — Proposed keeping the role-scoped workspaces, using violet for primary actions and lavender for selection, keeping Record exit on the full employee record, and showing request dispatch beside the latest observed access in IT. Prioritized accurate per-platform progress in HR and an explicit Not observed state in IT. Reviewed the desktop and mobile concept using sample records. [Craxe design reference](https://www.craxe.org/index.html)
