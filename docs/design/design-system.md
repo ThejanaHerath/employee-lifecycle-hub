@@ -39,3 +39,9 @@ On 9 December 2026, Chromium rendered all 72 workspace page, width and state com
 The primary button contrast is 7.26:1. Neutral body text on white is 15.43:1 and muted text on the workspace background is 5.40:1. Status text on its tint ranges from 6.43:1 to 6.81:1. The focus outline on the workspace background is 4.90:1.
 
 Keyboard and browser checks covered navigation, search and filters, event JSON and copy, focus return, employee history, targeted retry with the original audit entry preserved, rule tests and saving, alert preferences and role-specific navigation.
+
+## Figma verification
+
+On 10 December 2026, all 45 native design frames were checked for their intended dimensions, component instances and Auto Layout. The check covered Success at 1440, 1024 and 390 px for each workspace page, Loading, Empty and Error at 1440 px, eight task examples, and Cover. The primary and status color pairs met 4.5:1 and the focus and field boundaries met 3:1. Visual review also verified the timeline and workflow sequence connectors.
+
+The desktop flow starts on Cover and reaches all six workspace pages and every task example. All 189 click reactions were verified on the saved nodes.

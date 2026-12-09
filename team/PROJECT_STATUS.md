@@ -2,7 +2,7 @@
 
 > **AI Agent Instruction:** Read this file first at the start of any coding, QA, BA, or PM session to see the live state of every Sprint 1 and Sprint 2 workstream. When you complete or verify a story, update both your role's `team/<role>/PROGRESS.md` and the story's row below.
 
-- **Last Updated:** `2026-12-09`
+- **Last Updated:** `2026-12-10`
 - **Active Phase:** **Sprint 1 — All 17 stories ready for QA** *(Target Submission: **Monday, 21 December 2026**)*
 - **Live Infrastructure Status:**
   - **GitHub Repository:** `https://github.com/ThejanaHerath/employee-lifecycle-hub` (`READY`)
@@ -16,7 +16,7 @@
 
 ## Design review
 
-The [six-screen browser prototype](../README.md#design) is ready for design review. Its fixtures demonstrate the Sprint 1 contracts and the proposed Sprint 2 interactions.
+The [six-screen Figma design and clickable desktop prototype](../README.md#design) are ready for design review. Their fixtures demonstrate the Sprint 1 contracts and the proposed Sprint 2 interactions.
 
 ## Role Snapshot Summary
 
