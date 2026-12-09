@@ -9,8 +9,8 @@
   - **Supabase PostgreSQL 17 & Auth (`ap-south-1`):** `https://ivxnivbhtqzfuzketlku.supabase.co` — All 9 tables, FK indexes, RLS policies, append-only audit trigger, and seeded rules (`READY`)
   - **FastAPI Backend (`backend/`):** Hosted auth, atomic HR writes, outbox delivery and monitoring endpoints verified (`READY_FOR_QA`). GitHub REST coverage uses a mocked transport.
   - **React JS Frontend (`frontend/`):** Auth, HR workflows and progress, and the IT connector registry, inspector and sandbox are built (`READY_FOR_QA`).
-  - **GitHub Test Organization (`GITHUB_TEST_ORG`):** Pending org creation & token in `backend/.env`
-  - **Jira Scrum Project (`t12thejana.atlassian.net`):** Pending team confirmation of fresh Scrum board key
+  - **GitHub Test Organization (`GITHUB_TEST_ORG`):** `surge-lifecycle-sandbox` (`https://github.com/surge-lifecycle-sandbox`) with teams `engineering`, `qa`, and `product` created & token configured in `backend/.env` (`READY`)
+  - **Jira Scrum Project (`t12thejana.atlassian.net`):** `ELH` (*Employee Lifecycle Hub*, Scrum Board `38`) — 9 Epics (`ELH-1..9`), 47 `"As a..."` User Stories (`ELH-10..56` with Story Points & 4-role assignees), 28 Sprint 1 Sub-tasks (`ELH-57..84`), and Active `ELH Sprint 1` (`21 Nov – 21 Dec 2026`) (`READY`)
 
 ---
 
@@ -18,10 +18,10 @@
 
 | Workstream | Owner | Completed | In Progress / Next Priority | Blockers |
 | :--- | :--- | :--- | :--- | :--- |
-| **Developer** | Thejana (`CB017303`) | Hosted auth, HR core, worker, connectors and monitoring (`US-01..17`) | Sprint 1 QA handoff and live GitHub demo verification | Live GitHub QA requires the dedicated test organization and token. |
-| **Business Analyst** | Pasindu (`CB018860`) | 6 Personas, 47-story SMART AC spec, initial Use Case & Activity `.drawio` diagrams | Draw 4 Sprint 1 UI wireframes, Sequence Diagram & DB ERD, Slide-11 tables for `US-01..17` | None |
-| **QA Engineer** | Sathushka (`CB017304`) | Test ID mapping (`TC-*`) defined for all 47 stories | Collect 2–3 test GitHub usernames, draft Manual Test Cases (`US-01..17`), set up Postman | None |
-| **Scrum Master** | Janith (`CB016392`) | Sprint 1 Team Roadmap PDF, Backlog Refinement record | Create/enable Jira Scrum board (with Sprints & Story Points), log Meeting Minutes #1, start Standups | Confirm new Jira Scrum project key with team |
+| **Developer** | Thejana (`CB017303`) | Hosted auth, HR core, worker, connectors and monitoring (`US-01..17`); `surge-lifecycle-sandbox` org & teams configured | Live end-to-end GitHub Org verification & Sprint 1 QA bug fixes | None |
+| **Business Analyst** | Pasindu (`CB018860`) | 6 Personas, 47-story SMART AC spec, Use Case + 27-tab Activity `.drawio` diagrams, Slide-11 tables in `Sprint_1_Documentation_ELH.docx` | Draw 4 Sprint 1 UI wireframes, Sequence Diagram & DB ERD, PO story acceptance | None |
+| **QA Engineer** | Sathushka (`CB017304`) | Test ID mapping (`TC-*`) defined for all 47 stories | Execute 35 Sprint 1 Manual & API tests (`US-01..17` all `READY_FOR_QA`!), log bugs in `BUGS_AND_DEFECTS.md` | None |
+| **Scrum Master** | Janith (`CB016392`) | Jira `ELH` Scrum board (`ELH-1..84`), Active Sprint 1 (`21 Nov – 21 Dec`), Story Points, Roadmap PDF, `Sprint_1_Documentation_ELH.docx` draft | Capture Before (`EDELP`) / After (`ELH`) screenshots, maintain Daily Standups & Meeting Minutes | None |
 
 ---
 
