@@ -12,7 +12,7 @@
 - [x] Defined all 6 End-User Personas (*Nadeesha* HR, *Kavindu* IT Admin, *Dilani* Auditor, *Roshan* Manager, *Amaya* Employee, *Chaminda* Payroll Admin).
 - [x] Finalized and decomposed the 47-story Master Product Backlog (`US-01` – `US-47`) with SMART Acceptance Criteria (`docs/PROJECT_SPEC_AND_BACKLOG.md`).
 - [x] Documented formal scope refinement from in-hub salary/payslip math to **Mock Payroll Profile Sync** for the Change Management record.
-- [x] Created editable `draw.io` **Use Case Diagram** (`diagrams/01_Use_Case_Diagram.drawio`) and **Swimlane Activity Diagrams** (`diagrams/02_Activity_Diagrams_Lifecycle_Flows.drawio`).
+- [x] Created editable `draw.io` **Use Case Diagram** (`diagrams/01_Use_Case_Diagram.drawio`) and **27-Tab Master Activity Diagrams Workbook** (`diagrams/02_Activity_Diagrams_Lifecycle_Flows.drawio` — combining 2 End-to-End Swimlane + Fork/Join diagrams `AD-00A`/`AD-00B` with all 25 per-use-case diagrams `AD-01`–`AD-25` covering `US-01`–`US-47`).
 - [x] Froze canonical Employee fields, Event `v1.0` JSON envelope, Role-to-Grant mappings, and Field-Ownership rules (`DATA_AND_RULE_CONTRACTS.md`).
 
 ---
