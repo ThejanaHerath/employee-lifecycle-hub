@@ -1,3 +1,4 @@
+import asyncio
 import logging
 from contextlib import asynccontextmanager
 
@@ -11,12 +12,16 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .auth_provider import AuthProblem
 from .config import Settings
+from .connectors.github_org import GitHubOrgConnector
 from .db import create_database_engine
 from .mail_capture import CapturedInbox
 from .routers.auth import RecoveryRateLimit, router as auth_router
+from .routers.connectors import router as connector_router
+from .routers.deliveries import router as delivery_router
 from .routers.employees import router as employee_router
 from .supabase_auth import SupabaseAuth
 from .test_auth import DemoAuth
+from .worker.outbox import OutboxWorker
 
 logger = logging.getLogger(__name__)
 LOOPBACK = {"localhost", "127.0.0.1", "::1"}
@@ -40,9 +45,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             try:
                 async with httpx.AsyncClient(
                     base_url=f"{settings.supabase_url.rstrip('/')}/auth/v1/", timeout=10.0
-                ) as client:
+                ) as client, httpx.AsyncClient(timeout=5.0, trust_env=False) as github_client:
                     app.state.auth_provider = SupabaseAuth(settings, client, engine, inbox)
-                    yield
+                    github = GitHubOrgConnector(
+                        github_client, settings.github_test_org, settings.github_org_token.get_secret_value(),
+                    )
+                    worker = asyncio.create_task(OutboxWorker(engine, github).run()) if settings.outbox_worker_enabled else None
+                    try:
+                        yield
+                    finally:
+                        if worker is not None:
+                            worker.cancel()
+                            await asyncio.gather(worker, return_exceptions=True)
             finally:
                 app.state.database = None
                 await engine.dispose()
@@ -56,6 +70,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.recovery_limit = RecoveryRateLimit()
     app.include_router(auth_router)
     app.include_router(employee_router)
+    app.include_router(connector_router)
+    app.include_router(delivery_router)
 
     @app.middleware("http")
     async def protect_private_responses(request: Request, call_next):
@@ -63,7 +79,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             if not request.client or request.client.host not in LOOPBACK:
                 return JSONResponse({"detail": "This mode is available on localhost only."}, status_code=403)
         response = await call_next(request)
-        if request.url.path.startswith(("/api/auth/", "/api/employees")):
+        if request.url.path.startswith(("/api/auth/", "/api/employees", "/api/connectors", "/api/deliveries", "/api/events")):
             response.headers["Cache-Control"] = "no-store"
             response.headers["Referrer-Policy"] = "no-referrer"
         return response
@@ -90,8 +106,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.exception_handler(SQLAlchemyError)
     async def database_error(request: Request, exc: SQLAlchemyError) -> JSONResponse:
-        logger.error("An employee database operation failed.")
-        return JSONResponse({"detail": "The employee database operation failed."}, status_code=500)
+        logger.error("A database operation failed.")
+        return JSONResponse({"detail": "The database operation failed."}, status_code=500)
 
     @app.get("/api/health")
     async def health() -> dict[str, str]:

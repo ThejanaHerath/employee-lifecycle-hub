@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Employees from './Employees.jsx'
+import ITConsole from './ITConsole.jsx'
 import {
   changePassword,
   clearBrowserSession,
@@ -13,6 +14,7 @@ import {
 
 const path = window.location.pathname.replace(/\/$/, '') || '/login'
 const employeeRoute = path === '/employees' || path.startsWith('/employees/')
+const itRoute = path === '/it' || path.startsWith('/it/')
 const recoveryProof = path === '/reset-password' ? readRecoveryLink() : null
 const roleLabels = {
   HR: 'HR',
@@ -101,7 +103,8 @@ function Login({ forPasswordChange }) {
       <ActionForm
         action={async (data) => {
           await signIn(data.get('email'), data.get('password'))
-          window.location.replace(forPasswordChange ? '/change-password' : employeeRoute ? path : '/workspace')
+          const destination = employeeRoute || itRoute ? path : '/workspace'
+          window.location.replace(forPasswordChange ? '/change-password' : destination)
         }}
         submitLabel={forPasswordChange ? 'Sign in and continue' : 'Sign in'}
       >
@@ -205,18 +208,20 @@ function Workspace({ profile }) {
       </header>
       <main className="workspace">
         {error && <p className="error" role="alert">{error}</p>}
-        {employeeRoute ? (
-          profile.role === 'HR' ? <Employees path={path} /> : (
-            <>
-              <h1>Access denied</h1>
-              <p className="description">Employee records are available to HR.</p>
-              <a href="/workspace">Back to workspace</a>
-            </>
-          )
-        ) : (
+        {employeeRoute && profile.role === 'HR' && <Employees path={path} />}
+        {itRoute && profile.role === 'IT_ADMIN' && <ITConsole path={path} />}
+        {((employeeRoute && profile.role !== 'HR') || (itRoute && profile.role !== 'IT_ADMIN')) && (
+          <>
+            <h1>Access denied</h1>
+            <p className="description">Your role does not have access to this page.</p>
+            <a href="/workspace">Back to workspace</a>
+          </>
+        )}
+        {!employeeRoute && !itRoute && (
           <>
             <h1>{role} workspace</h1>
             {profile.role === 'HR' && <a className="workspace-link primary-action" href="/employees">Employee directory</a>}
+            {profile.role === 'IT_ADMIN' && <a className="workspace-link primary-action" href="/it/connectors">IT console</a>}
             <section className="account-card" aria-labelledby="account-title">
               <h2 id="account-title">Your account</h2>
               <dl>

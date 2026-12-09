@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { employeeRequest } from './auth.js'
+import { usePolling } from './usePolling.js'
 import './employees.css'
 
 const directoryPath = '/employees'
@@ -227,6 +228,28 @@ function ExitDialog({ employee, onClose, onExit }) {
   )
 }
 
+function SetupProgress({ employeeId }) {
+  const { data, error } = usePolling(`/api/employees/${employeeId}/setup-progress`)
+  return (
+    <section className="account-card" aria-labelledby="setup-progress">
+      <h2 id="setup-progress">{data?.phase === 'OFFBOARDING' ? 'Offboarding progress' : 'Onboarding progress'}</h2>
+      {error && <p className="error" role="alert">Setup progress is unavailable.</p>}
+      {!data && !error && <p className="description" role="status">Loading setup progress…</p>}
+      {data?.platforms.length === 0 && <p className="description">No connector deliveries for this transition.</p>}
+      {data?.platforms.length > 0 && (
+        <dl>
+          {data.platforms.map((platform) => (
+            <div key={platform.connector_id}>
+              <dt>{platform.connector_name}</dt>
+              <dd><span className="state-label" data-state={platform.status}>{platform.status}</span></dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </section>
+  )
+}
+
 function EmployeeDetail({ id }) {
   const [employee, setEmployee] = useState(null)
   const [error, setError] = useState('')
@@ -275,6 +298,7 @@ function EmployeeDetail({ id }) {
             <h2 id="employment-details">Employment details</h2>
             <dl>{fields.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value ?? '—'}</dd></div>)}</dl>
           </section>
+          <SetupProgress key={employee.sequence_version} employeeId={employee.id} />
           {exitOpen && <ExitDialog employee={employee} onClose={() => setExitOpen(false)} onExit={(updated) => {
             setEmployee(updated)
             setExitOpen(false)

@@ -2,7 +2,7 @@
 
 - **Owner:** **Thejana Herath** (`CB017303`) — **Developer**
 - **Coding Assistants:** OpenAI Codex / Antigravity
-- **Last Updated:** `2026-12-08`
+- **Last Updated:** `2026-12-09`
 
 > **Agent Rule:** Whenever you implement, test, or fix code in `backend/` or `frontend/`, check off the completed items below, update the **API & UI Readiness Table** so QA (`team/qa/`) knows what is testable, and append an entry to the **Developer Activity Log**.
 
@@ -44,12 +44,12 @@
 - [x] `US-09`: `POST /api/employees/{id}/exit` & HR Exit modal atomically setting `EXITED`, incrementing `sequence_version`, and queuing `employee.exited` (blocking duplicate exits).
 
 ### Group C & D — Outbox Worker, Real GitHub + Mock Workspace & Monitoring (`US-10` – `US-17`)
-- [ ] `US-10`: `GET /api/connectors` & IT Admin Configured Connectors view.
-- [ ] `US-11` & `US-13`: Async Outbox Worker (`FOR UPDATE SKIP LOCKED`) + `MockWorkspaceConnector` granting on hire and revoking on exit, plus Mock Workspace Sandbox viewer tab.
-- [ ] `US-12` & `US-14`: `GitHubOrgConnector` calling live GitHub REST API against `GITHUB_TEST_ORG` to invite/assign team on hire and revoke membership/pending invite on exit.
-- [ ] `US-15`: Idempotent delivery enforcement (`(connector_id, event_id)` deduplication + `POST /api/events/{id}/simulate-duplicate` demo endpoint).
-- [ ] `US-16`: `GET /api/deliveries` & IT Admin Delivery Inspector (showing dispatch status vs. observed access & sanitized failure reasons).
-- [ ] `US-17`: HR Per-Employee Onboarding/Offboarding Progress summary badges (`PENDING` / `COMPLETE` / `FAILED`).
+- [x] `US-10`: `GET /api/connectors` & IT Admin Configured Connectors view.
+- [x] `US-11` & `US-13`: Async Outbox Worker (`FOR UPDATE SKIP LOCKED`) + `MockWorkspaceConnector` granting on hire and revoking on exit, plus Mock Workspace Sandbox viewer tab.
+- [x] `US-12` & `US-14`: `GitHubOrgConnector` scoped to `GITHUB_TEST_ORG` for team membership, invitations, observation and revocation.
+- [x] `US-15`: Idempotent delivery enforcement (`(connector_id, event_id)` deduplication + `POST /api/events/{id}/simulate-duplicate` demo endpoint).
+- [x] `US-16`: `GET /api/deliveries` & IT Admin Delivery Inspector (showing dispatch status vs. observed access & sanitized failure reasons).
+- [x] `US-17`: HR Per-Employee Onboarding/Offboarding Progress summary badges (`PENDING` / `COMPLETE` / `FAILED`).
   - GitHub onboarding stays `PENDING` while the grant is `PENDING_INVITE`, then moves to `COMPLETE` when the grant is `ACTIVE`. The IT inspector shows dispatch separately from observed membership.
 
 ---
@@ -73,8 +73,8 @@
 | :--- | :--- | :---: | :--- |
 | Auth & Password Flows (`/login`, `/forgot-password`, `/reset-password`, `/change-password`, `/api/auth/*`) | `US-01`..`US-05` | `READY_FOR_QA` | Six confirmed roles seeded on hosted Supabase. Developer live verification passed using Supabase-generated reset links in the captured inbox. The local suite covers `TC-AUTH-01..15`. |
 | HR Employees API & UI (`/employees`, `/api/employees`, `/api/employees/{id}/exit`) | `US-06`..`US-09` | `READY_FOR_QA` | `TC-HR-01..10` passed against disposable PostgreSQL 17 databases using the repository migration. The hosted directory returned `200` for HR and `403` for IT Admin. |
-| Connectors & Outbox Worker (`Mock Workspace` + `Real GitHub Org`) | `US-10`..`US-15` | `NOT_BUILT_YET` | Seeded rules ready in `access_mapping_rules` |
-| IT Delivery Inspector & HR Progress Badges (`/api/deliveries`) | `US-16`..`US-17` | `NOT_BUILT_YET` | — |
+| Connectors & Outbox Worker (`Mock Workspace` + `Real GitHub Org`) | `US-10`..`US-15` | `READY_FOR_QA` | Verified seeded routing, Mock Workspace, duplicate suppression and mocked GitHub REST behavior. Live GitHub QA needs the sandbox org and token configured. |
+| IT Delivery Inspector & HR Progress Badges (`/api/deliveries`, `/api/employees/{id}/setup-progress`) | `US-16`..`US-17` | `READY_FOR_QA` | IT sees the event envelope, dispatch status and observed access. HR sees platform progress for the current employee transition. |
 
 ---
 
@@ -82,3 +82,4 @@
 - **`2026-12-08` (Thejana + Antigravity):** Created public GitHub repo `ThejanaHerath/employee-lifecycle-hub`, provisioned Supabase Postgres 17 (`ivxnivbhtqzfuzketlku`, `ap-south-1`), applied 9-table schema + RLS + immutable audit trigger, configured `.env.example` templates, Codex `AGENTS.md` hierarchy, and multi-role `team/` progress tracking system.
 - **`2026-12-08` (Thejana + Codex):** Built Milestone 1 (`US-01..05`) with local captured recovery mail and the hosted Supabase Auth adapter. Ran 24 pytest cases and the Vite production build. Browser-tested HR sign-in and sign-out, the change-password entry, and the reset request writing to the local inbox. Verified the seed helper in preview mode.
 - **`2026-12-08` (Thejana + Codex):** Seeded and verified all six hosted roles, fixed the Windows psycopg event loop for the backend and seed helper, and verified live sign-out, recovery and password change. Built Milestone 2 (`US-06..09`), including the HR directory, record details, hire and exit. Ran all 39 pytest cases and the frontend build. Rollback and concurrent submissions were verified on disposable PostgreSQL. The browser smoke test covered hire, record detail, exit and search by work email.
+- **`2026-12-09` (Thejana + Codex):** Built Milestone 3 (`US-10..17`) and verified the four hosted connector definitions and six seeded mappings. All 49 pytest cases and the Vite production build passed. The browser smoke test proved hire, one Mock Workspace grant, duplicate suppression, exit revocation and both IT and HR status views. The smoke test used disposable PostgreSQL and mocked GitHub.

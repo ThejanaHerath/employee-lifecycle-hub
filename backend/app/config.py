@@ -23,6 +23,9 @@ class Settings(BaseSettings):
     dev_mail_capture: bool = False
     dev_mail_directory: Path = BACKEND_DIR / ".dev-mail"
     dev_test_password: SecretStr = SecretStr("")
+    github_test_org: str = ""
+    github_org_token: SecretStr = SecretStr("")
+    outbox_worker_enabled: bool = True
 
     @model_validator(mode="after")
     def validate_local_modes(self):

@@ -1,0 +1,19 @@
+.it-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 1.25rem; border-bottom: 1px solid #dce8e2; }
+.it-tabs a { padding: 0.6rem; border-bottom: 2px solid transparent; }
+.it-tabs a[aria-current] { border-color: #095e53; background: #e0f0e8; }
+.connector-grid { display: grid; gap: 1rem; }
+.connector-grid .account-card { margin-top: 0; }
+.connector-grid h3 { margin-top: 1rem; font-weight: 600; }
+.connector-grid ul { color: #455e61; }
+.connector-grid .state-label { margin-top: 0.45rem; }
+.state-label { display: inline-block; padding: 0.2rem 0.5rem; border-radius: 0.4rem; background: #e9eef0; color: #385057; font-size: 0.78rem; font-weight: 600; }
+.state-label[data-state="SUCCEEDED"], .state-label[data-state="COMPLETE"], .state-label[data-state="ENABLED"], .state-label[data-state="ACTIVE"] { background: #e5f5ed; color: #19563d; }
+.state-label[data-state="FAILED"] { background: #fff1ef; color: #8f2c24; }
+.state-label[data-state="PENDING"], .state-label[data-state="PENDING_INVITE"], .state-label[data-state="RETRY_SCHEDULED"], .state-label[data-state="PROCESSING"], .state-label[data-state="PAUSED"] { background: #fff2d9; color: #715411; }
+.observed-list li { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.25rem; }
+.delivery-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
+.delivery-heading .description { overflow-wrap: anywhere; }
+.delivery-card details { margin-bottom: 1rem; }
+.delivery-card summary { cursor: pointer; color: #095e53; font-weight: 600; font-size: 0.875rem; }
+.delivery-card pre { overflow: auto; max-height: 24rem; margin-top: 0.5rem; padding: 0.85rem; border-radius: 0.5rem; background: #edf4f1; font-size: 0.8rem; }
+@media (min-width: 640px) { .connector-grid { grid-template-columns: 1fr 1fr; } }

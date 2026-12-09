@@ -66,6 +66,16 @@ $env:HR_TEST_DATABASE_URL = 'postgresql://postgres:lifecycle-local-test@127.0.0.
 docker stop elhub-postgres-test
 ```
 
+## Run the Sprint 1 connector demo
+
+The backend processes due outbox deliveries automatically. Set `OUTBOX_WORKER_ENABLED=false` to keep queued deliveries from dispatching during inspection. To exercise live GitHub, set `GITHUB_TEST_ORG` to the dedicated sandbox organization with the `engineering`, `qa`, and `product` teams, and configure `GITHUB_ORG_TOKEN` with access to manage sandbox membership. Use a test GitHub username for the full invite, acceptance, and offboarding flow.
+
+1. As HR, hire a Software Engineer, QA Engineer, or Product Manager. Open the employee's onboarding progress.
+2. As IT Admin, open **Mock Workspace Sandbox** to check the active account and its grant. In **Delivery inspector**, compare **Request dispatch** with **Observed platform access** and select **Simulate duplicate delivery** on the hire event.
+3. As HR, record the exit. Check offboarding progress and verify the deactivated mock account and revoked grant in the IT console.
+
+The worker retries transient connector failures up to the delivery's attempt limit. It can cancel a pending email-only GitHub invitation by invitation ID. After an email-only invitation is accepted, the GitHub username is required to identify and revoke the member reliably.
+
 ## Team
 - **Thejana Herath (`CB017303`)** — Developer
 - **Pasindu Yatiwella (`CB018860`)** — Business Analyst (BA)

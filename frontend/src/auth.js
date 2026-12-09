@@ -60,10 +60,10 @@ function request(path, options) {
   return requestApi(`/api/auth/${path}`, options)
 }
 
-export async function employeeRequest(path = '', options) {
+export async function protectedRequest(path, options) {
   const token = await accessToken()
   try {
-    return await requestApi(`/api/employees${path}`, { method: 'GET', ...options, token })
+    return await requestApi(path, { method: 'GET', ...options, token })
   } catch (error) {
     if (error.status === 401) {
       clearBrowserSession()
@@ -71,6 +71,10 @@ export async function employeeRequest(path = '', options) {
     }
     throw error
   }
+}
+
+export function employeeRequest(path = '', options) {
+  return protectedRequest(`/api/employees${path}`, options)
 }
 
 async function accessToken() {

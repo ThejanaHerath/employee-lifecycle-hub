@@ -2,13 +2,13 @@
 
 > **AI Agent Instruction:** Read this file first at the start of any coding, QA, BA, or PM session to see the live state of every Sprint 1 and Sprint 2 workstream. When you complete or verify a story, update both your role's `team/<role>/PROGRESS.md` and the story's row below.
 
-- **Last Updated:** `2026-12-08`
-- **Active Phase:** **Sprint 1 — Milestones 1 and 2 ready for QA** *(Target Submission: **Monday, 21 December 2026**)*
+- **Last Updated:** `2026-12-09`
+- **Active Phase:** **Sprint 1 — All 17 stories ready for QA** *(Target Submission: **Monday, 21 December 2026**)*
 - **Live Infrastructure Status:**
   - **GitHub Repository:** `https://github.com/ThejanaHerath/employee-lifecycle-hub` (`READY`)
   - **Supabase PostgreSQL 17 & Auth (`ap-south-1`):** `https://ivxnivbhtqzfuzketlku.supabase.co` — All 9 tables, FK indexes, RLS policies, append-only audit trigger, and seeded rules (`READY`)
-  - **FastAPI Backend (`backend/`):** Auth verified on hosted Supabase with all six roles. HR routes and atomic outbox writes verified against PostgreSQL 17 (`READY_FOR_QA`).
-  - **React JS Frontend (`frontend/`):** Auth plus the HR directory, hire, record detail and exit screens are built (`READY_FOR_QA`).
+  - **FastAPI Backend (`backend/`):** Hosted auth, atomic HR writes, outbox delivery and monitoring endpoints verified (`READY_FOR_QA`). GitHub REST coverage uses a mocked transport.
+  - **React JS Frontend (`frontend/`):** Auth, HR workflows and progress, and the IT connector registry, inspector and sandbox are built (`READY_FOR_QA`).
   - **GitHub Test Organization (`GITHUB_TEST_ORG`):** Pending org creation & token in `backend/.env`
   - **Jira Scrum Project (`t12thejana.atlassian.net`):** Pending team confirmation of fresh Scrum board key
 
@@ -18,7 +18,7 @@
 
 | Workstream | Owner | Completed | In Progress / Next Priority | Blockers |
 | :--- | :--- | :--- | :--- | :--- |
-| **Developer** | Thejana (`CB017303`) | Supabase DB/RLS, six hosted test roles, live auth verification, HR core and atomic outbox (`US-01..09`) | QA handoff and Milestone 3 connectors, worker and monitoring | Live GitHub credentials are needed for Milestone 3. |
+| **Developer** | Thejana (`CB017303`) | Hosted auth, HR core, worker, connectors and monitoring (`US-01..17`) | Sprint 1 QA handoff and live GitHub demo verification | Live GitHub QA requires the dedicated test organization and token. |
 | **Business Analyst** | Pasindu (`CB018860`) | 6 Personas, 47-story SMART AC spec, initial Use Case & Activity `.drawio` diagrams | Draw 4 Sprint 1 UI wireframes, Sequence Diagram & DB ERD, Slide-11 tables for `US-01..17` | None |
 | **QA Engineer** | Sathushka (`CB017304`) | Test ID mapping (`TC-*`) defined for all 47 stories | Collect 2–3 test GitHub usernames, draft Manual Test Cases (`US-01..17`), set up Postman | None |
 | **Scrum Master** | Janith (`CB016392`) | Sprint 1 Team Roadmap PDF, Backlog Refinement record | Create/enable Jira Scrum board (with Sprints & Story Points), log Meeting Minutes #1, start Standups | Confirm new Jira Scrum project key with team |
@@ -40,14 +40,14 @@
 | `US-07` | HR Search & List Employee Directory | 2 | `READY` | `READY_FOR_QA` | `TODO` (`TC-HR-06..07`) | `PENDING` |
 | `US-08` | HR Open Authoritative Employee Detail View | 1 | `READY` | `READY_FOR_QA` | `TODO` (`TC-HR-08`) | `PENDING` |
 | `US-09` | HR Record Employee Exit & Atomic `employee.exited` | 2 | `READY` | `READY_FOR_QA` | `TODO` (`TC-HR-09..10`) | `PENDING` |
-| `US-10` | IT Admin View Configured Connectors & Health | 1 | `READY` | `TODO` | `TODO` (`TC-CFG-01`) | `PENDING` |
-| `US-11` | Mock Workspace Provision Mapped Access on Hire | 3 | `READY` | `TODO` | `TODO` (`TC-CON-01`) | `PENDING` |
-| `US-12` | **Real GitHub Org** Invite / Team Membership on Hire | 5 | `READY` | `TODO` | `TODO` (`TC-GH-01..02`) | `PENDING` |
-| `US-13` | Mock Workspace Revoke Managed Access on Exit | 2 | `READY` | `TODO` | `TODO` (`TC-CON-02`) | `PENDING` |
-| `US-14` | **Real GitHub Org** Revoke Org/Invite Access on Exit | 3 | `READY` | `TODO` | `TODO` (`TC-GH-03`) | `PENDING` |
-| `US-15` | Idempotent Event Delivery (Suppress Duplicates) | 3 | `READY` | `TODO` | `TODO` (`TC-IDEM-01..02`) | `PENDING` |
-| `US-16` | IT Admin Per-Event Connector Delivery Inspector | 2 | `READY` | `TODO` | `TODO` (`TC-MON-01..02`) | `PENDING` |
-| `US-17` | HR Per-Hire Onboarding Setup Progress Badges | 1 | `READY` | `TODO` | `TODO` (`TC-MON-03`) | `PENDING` |
+| `US-10` | IT Admin View Configured Connectors & Health | 1 | `READY` | `READY_FOR_QA` | `TODO` (`TC-CFG-01`) | `PENDING` |
+| `US-11` | Mock Workspace Provision Mapped Access on Hire | 3 | `READY` | `READY_FOR_QA` | `TODO` (`TC-CON-01`) | `PENDING` |
+| `US-12` | **Real GitHub Org** Invite / Team Membership on Hire | 5 | `READY` | `READY_FOR_QA` | `TODO` (`TC-GH-01..02`) | `PENDING` |
+| `US-13` | Mock Workspace Revoke Managed Access on Exit | 2 | `READY` | `READY_FOR_QA` | `TODO` (`TC-CON-02`) | `PENDING` |
+| `US-14` | **Real GitHub Org** Revoke Org/Invite Access on Exit | 3 | `READY` | `READY_FOR_QA` | `TODO` (`TC-GH-03`) | `PENDING` |
+| `US-15` | Idempotent Event Delivery (Suppress Duplicates) | 3 | `READY` | `READY_FOR_QA` | `TODO` (`TC-IDEM-01..02`) | `PENDING` |
+| `US-16` | IT Admin Per-Event Connector Delivery Inspector | 2 | `READY` | `READY_FOR_QA` | `TODO` (`TC-MON-01..02`) | `PENDING` |
+| `US-17` | HR Per-Hire Onboarding Setup Progress Badges | 1 | `READY` | `READY_FOR_QA` | `TODO` (`TC-MON-03`) | `PENDING` |
 
 ---
 
