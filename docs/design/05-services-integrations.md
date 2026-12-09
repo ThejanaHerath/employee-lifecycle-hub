@@ -1,6 +1,6 @@
 # Services & Integrations
 
-[Figma page](https://www.figma.com/design/jJh11GQJXFuzwnND2l5dUW?node-id=2-7) · [Prototype · Services & Integrations](prototype/index.html#integrations) · [Design system](design-system.md)
+[Desktop frame](https://www.figma.com/design/jJh11GQJXFuzwnND2l5dUW?node-id=9-8056) · [Figma page](https://www.figma.com/design/jJh11GQJXFuzwnND2l5dUW?node-id=2-7) · [Prototype · Services & Integrations](prototype/index.html#integrations) · [Design system](design-system.md)
 
 **Purpose.** Show who creates employee lifecycle events, what dispatches them and which configured integrations consume them.
 

@@ -1,6 +1,6 @@
 # Audit Log & Notifications
 
-[Figma page](https://www.figma.com/design/jJh11GQJXFuzwnND2l5dUW?node-id=2-8) · [Prototype · Audit Log & Notifications](prototype/index.html#audit) · [Design system](design-system.md)
+[Desktop frame](https://www.figma.com/design/jJh11GQJXFuzwnND2l5dUW?node-id=9-9852) · [Figma page](https://www.figma.com/design/jJh11GQJXFuzwnND2l5dUW?node-id=2-8) · [Prototype · Audit Log & Notifications](prototype/index.html#audit) · [Design system](design-system.md)
 
 **Purpose.** Trace immutable access history, triage terminal delivery failures and choose which alerts are shown.
 

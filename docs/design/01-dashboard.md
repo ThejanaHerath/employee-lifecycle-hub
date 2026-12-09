@@ -1,6 +1,6 @@
 # Dashboard
 
-[Figma page](https://www.figma.com/design/jJh11GQJXFuzwnND2l5dUW?node-id=2-3) · [Prototype · Dashboard](prototype/index.html#dashboard) · [Design system](design-system.md)
+[Desktop frame](https://www.figma.com/design/jJh11GQJXFuzwnND2l5dUW?node-id=7-131) · [Figma page](https://www.figma.com/design/jJh11GQJXFuzwnND2l5dUW?node-id=2-3) · [Prototype · Dashboard](prototype/index.html#dashboard) · [Design system](design-system.md)
 
 **Purpose.** Help HR and IT identify recent lifecycle changes, unfinished work and unhealthy delivery paths. Team leads see only direct reports. Payroll Admin sees Mock Payroll activity only.
 
