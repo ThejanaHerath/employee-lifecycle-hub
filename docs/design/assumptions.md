@@ -15,3 +15,7 @@ Design baseline is `main` at `a5b5906` on 9 December 2026. The branch `design/fi
 ## Design scope
 
 The six screens are a design proposal for the operational workspace. The branch contains review materials and does not change the running portal or its API. Each page spec identifies the available contract and the additional work a production implementation would need.
+
+## Review format
+
+The Figma connector was unavailable in this session, and the Figma workspace redirected to sign-in. A standards-based browser prototype is the review copy. The page documents specify the layout, components, states and interaction behavior for a later native design file.

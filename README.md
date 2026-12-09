@@ -26,7 +26,7 @@ Make one employee record the Single Source of Truth, publish every lifecycle cha
 
 ## Design
 
-The six-page design review is tracked on `design/figma-6-pages`. See the [repository contracts and assumptions](docs/design/assumptions.md).
+The six-page design review is tracked on `design/figma-6-pages`. See the [design system](docs/design/design-system.md) and [repository contracts and assumptions](docs/design/assumptions.md). The review format is a browser prototype while Figma authoring access is unavailable.
 
 ## Run Milestone 1 locally
 
