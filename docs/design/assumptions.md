@@ -27,3 +27,9 @@ The Figma connector was unavailable in this session, and the Figma workspace red
 - The dashboard calculates KPIs and chart buckets from the fixture. Pending tasks counts `PENDING`, `PROCESSING`, `PAUSED` and `RETRY_SCHEDULED` deliveries. An event-level status prioritizes `FAILED`, then pending states, then completed delivery. Events without matching deliveries show No deliveries.
 - IT Admin can explore the six views. Other roles use scoped sample routes. A team lead sees only their direct reports. Payroll Admin sees Mock Payroll activity. Auditor views are read-only. A production implementation needs server-side authorization for new views and data projections. The fixture runs locally without hosted HR data.
 - The dashboard chart and event timestamps use UTC so the event table and JSON envelope can be compared directly.
+
+## Prototype interactions
+
+- A single additional synthetic hire appears when the sample stream is resumed or after a short wait while streaming. No events are read from a live system.
+- Rule changes, targeted retry, and alert preferences stay in the open review session. A queued retry changes only the selected sample delivery and adds a separate sample audit entry. No connector is contacted.
+- Use the header state control to switch any workspace screen among Success, Loading, Empty and Error. The profile menu switches among IT Admin, HR Manager, Team Lead, Payroll Admin and Auditor.

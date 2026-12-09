@@ -85,7 +85,7 @@ function renderIntegrations(state) {
             <dd>${activity ? `${SHORT_DATE.format(new Date(activity))} · ${formatTime(activity)}` : "No recorded activity"}</dd></div>
             <div><dt class="muted tiny">Subscribed event types</dt><dd>${connector.subscribed_events.length}</dd></div>
           </dl>
-          ${UI.link("Connector details", route("integrations", { connector: connector.id }))}`, "card-pad stack gap-16 span-6");
+          ${UI.link("Connector details", route("integrations", { detail: connector.id }))}`, "card-pad stack gap-16 span-6");
       }).join("")}
     </div>`, ["No connectors available", "Configured integrations will appear here when they are available to your role."]);
 }

@@ -203,3 +203,7 @@
     border: 0;
   }
 }
+
+.tab[aria-pressed="true"] { color: var(--primary-800); border-bottom-color: var(--primary-700); }
+.subscribed-events { padding-left: var(--space-24); }
+body:has(dialog[open]) { overflow: hidden; }
