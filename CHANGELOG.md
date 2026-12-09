@@ -4,6 +4,7 @@
 
 - Created the editable Employee Lifecycle Hub design file in Figma and linked it from the README.
 - Added the Cover, Design System and six named Figma pages, with direct links from the specifications.
+- Built the native Figma variables, Inter styles, Lucide icons and component variants before composing the screens.
 
 ## 2026-12-09
 

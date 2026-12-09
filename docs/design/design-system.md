@@ -2,6 +2,8 @@
 
 [Figma · Design System](https://www.figma.com/design/jJh11GQJXFuzwnND2l5dUW?node-id=2-2) · [Figma · Cover](https://www.figma.com/design/jJh11GQJXFuzwnND2l5dUW?node-id=0-1) · [Prototype · Design System](prototype/index.html#design-system) · [Cover](prototype/index.html#cover) · [Authoring access](assumptions.md#review-format)
 
+Figma contains 80 local variables in four collections, 10 text styles, a 12-column desktop grid style, 35 variants in eight component sets and the Lucide icons used on the screens. Color variables alias the repository palette. Figma uses the closest named Inter weight for the variable weights in CSS.
+
 The browser prototype shares named [CSS tokens](prototype/design-system.css) and [component templates](prototype/design-system.js) across the six workspace pages. The catalog shows the components at their actual sizes.
 
 | Foundation | Values |
