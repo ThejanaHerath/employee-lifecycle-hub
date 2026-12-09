@@ -6,6 +6,7 @@
 - Added the Cover, Design System and six named Figma pages, with direct links from the specifications.
 - Built the native Figma variables, Inter styles, Lucide icons and component variants before composing the screens.
 - Built all six editable layouts in Figma with desktop, tablet and mobile views, desktop review states and task-specific detail frames.
+- Connected a native desktop prototype from Cover through all six pages, including inspection, rule testing and retry confirmation.
 
 ## 2026-12-09
 

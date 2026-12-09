@@ -26,7 +26,7 @@ Make one employee record the Single Source of Truth, publish every lifecycle cha
 
 ## Design
 
-[Figma design](https://www.figma.com/design/jJh11GQJXFuzwnND2l5dUW) · [Browser prototype source](docs/design/prototype/index.html) · [Design System](docs/design/design-system.md) · [Assumptions and Figma access](docs/design/assumptions.md#review-format)
+[Figma design](https://www.figma.com/design/jJh11GQJXFuzwnND2l5dUW) · [Figma prototype](https://www.figma.com/proto/jJh11GQJXFuzwnND2l5dUW/Employee-Lifecycle-Hub-UI?page-id=0%3A1&node-id=12-738&starting-point-node-id=12-738) · [Browser prototype source](docs/design/prototype/index.html) · [Design System](docs/design/design-system.md) · [Assumptions and Figma access](docs/design/assumptions.md#review-format)
 
 The prototype uses synthetic fixtures from the repository's event contracts. Each screen has Success, Loading, Empty and Error previews. The workspace layouts cover 1440 px desktop, 1024 px tablet and 390 px mobile.
 
