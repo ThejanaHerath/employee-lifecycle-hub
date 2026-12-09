@@ -24,6 +24,10 @@ Make one employee record the Single Source of Truth, publish every lifecycle cha
   - `team/qa/` — QA test execution matrix & `BUGS_AND_DEFECTS.md` (**Sathushka**)
   - `team/scrum-master/` — Sprint governance, risk register & standups/minutes (**Janith**)
 
+## Design
+
+The six-page design review is tracked on `design/figma-6-pages`. See the [repository contracts and assumptions](docs/design/assumptions.md).
+
 ## Run Milestone 1 locally
 
 From the repository root in PowerShell, install the backend dependencies and start the API.
