@@ -24,6 +24,21 @@ Make one employee record the Single Source of Truth, publish every lifecycle cha
   - `team/qa/` — QA test execution matrix & `BUGS_AND_DEFECTS.md` (**Sathushka**)
   - `team/scrum-master/` — Sprint governance, risk register & standups/minutes (**Janith**)
 
+## Design
+
+[Figma design](https://www.figma.com/design/jJh11GQJXFuzwnND2l5dUW) · [Figma prototype](https://www.figma.com/proto/jJh11GQJXFuzwnND2l5dUW/Employee-Lifecycle-Hub-UI?page-id=0%3A1&node-id=12-738&starting-point-node-id=12-738) · [Browser prototype source](docs/design/prototype/index.html) · [Design System](docs/design/design-system.md) · [Assumptions and Figma access](docs/design/assumptions.md#review-format)
+
+The prototype uses synthetic fixtures from the repository's event contracts. Each screen has Success, Loading, Empty and Error previews. The workspace layouts cover 1440 px desktop, 1024 px tablet and 390 px mobile.
+
+| Screen | Design specification |
+| --- | --- |
+| Dashboard | [KPIs, event volume and system health](docs/design/01-dashboard.md) |
+| Live Event Stream | [Filters, delivery outcomes and JSON inspector](docs/design/02-event-stream.md) |
+| Employee Lifecycle Timeline | [Employee changes and observed access](docs/design/03-employee-lifecycle-timeline.md) |
+| Workflow & Rules Builder | [Access mappings and dry runs](docs/design/04-workflow-rules-builder.md) |
+| Services & Integrations | [Event flow and connector details](docs/design/05-services-integrations.md) |
+| Audit Log & Notifications | [History, targeted retry and alerts](docs/design/06-audit-log.md) |
+
 ## Run Milestone 1 locally
 
 From the repository root in PowerShell, install the backend dependencies and start the API.

@@ -2,7 +2,7 @@
 
 > **AI Agent Instruction:** Read this file first at the start of any coding, QA, BA, or PM session to see the live state of every Sprint 1 and Sprint 2 workstream. When you complete or verify a story, update both your role's `team/<role>/PROGRESS.md` and the story's row below.
 
-- **Last Updated:** `2026-12-09`
+- **Last Updated:** `2026-12-10`
 - **Active Phase:** **Sprint 1 — All 17 stories ready for QA** *(Target Submission: **Monday, 21 December 2026**)*
 - **Live Infrastructure Status:**
   - **GitHub Repository:** `https://github.com/ThejanaHerath/employee-lifecycle-hub` (`READY`)
@@ -13,6 +13,10 @@
   - **Jira Scrum Project (`t12thejana.atlassian.net`):** `ELH` (*Employee Lifecycle Hub*, Scrum Board `38`) — 9 Epics (`ELH-1..9`), 47 `"As a..."` User Stories (`ELH-10..56` with Story Points & 4-role assignees), 28 Sprint 1 Sub-tasks (`ELH-57..84`), and Active `ELH Sprint 1` (`21 Nov – 21 Dec 2026`) (`READY`)
 
 ---
+
+## Design review
+
+The [six-screen Figma design and clickable desktop prototype](../README.md#design) are ready for design review. Their fixtures demonstrate the Sprint 1 contracts and the proposed Sprint 2 interactions.
 
 ## Role Snapshot Summary
 
