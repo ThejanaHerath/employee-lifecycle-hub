@@ -2,7 +2,7 @@
 
 > **AI Agent Instruction:** Read this file first at the start of any coding, QA, BA, or PM session to see the live state of every Sprint 1 and Sprint 2 workstream. When you complete or verify a story, update both your role's `team/<role>/PROGRESS.md` and the story's row below.
 
-- **Last Updated:** `2026-12-14`
+- **Last Updated:** `2026-12-15`
 - **Active Phase:** **Sprint 1 — All 17 stories ready for QA** *(Target Submission: **Monday, 21 December 2026**)*
 - **Live Infrastructure Status:**
   - **GitHub Repository:** `https://github.com/ThejanaHerath/employee-lifecycle-hub` (`READY`)
@@ -10,7 +10,7 @@
   - **FastAPI Backend (`backend/`):** Hosted auth, atomic HR writes, outbox delivery and monitoring endpoints verified (`READY_FOR_QA`). GitHub REST coverage uses a mocked transport.
   - **React JS Frontend (`frontend/`):** Redesigned BA × UX enterprise dashboard shell, split Auth flows, Master-Detail HR workspace & progress inspector, and Master-Detail IT delivery/connector console with `QA / Demo Mode` verified via `vite build` (`READY_FOR_QA`).
   - **GitHub Test Organization (`GITHUB_TEST_ORG`):** `surge-lifecycle-sandbox` (`https://github.com/surge-lifecycle-sandbox`) with teams `engineering`, `qa`, and `product` created & token configured in `backend/.env` (`READY`)
-  - **Jira Scrum Project (`t12thejana.atlassian.net`):** `ELH` (*Employee Lifecycle Hub*, Scrum Board `38`) — 9 Epics (`ELH-1..9`), 47 `"As a..."` User Stories (`ELH-10..56` with Story Points & 4-role assignees), 28 Sprint 1 Sub-tasks (`ELH-57..84`), and Active `ELH Sprint 1` (`21 Nov – 21 Dec 2026`) (`READY`)
+  - **Jira Scrum Project (`t12thejana.atlassian.net`):** `ELH` (*Employee Lifecycle Hub*, Scrum Board `38`) — 9 Epics (`ELH-1..9`), 47 `"As a..."` User Stories (`ELH-10..56` with Story Points & 4-role assignees), 28 Sprint 1 Sub-tasks (`ELH-57..84`), and Active `ELH Sprint 1` (`21 Nov – 21 Dec 2026`) — Day 1 step-by-step burndown applied (`11/17` Stories Done · `24/40` pts burned · `21/28` Sub-tasks Done) (`READY`)
 
 ---
 
@@ -23,8 +23,8 @@ The [six-screen Figma design and clickable desktop prototype](../README.md#desig
 | Workstream | Owner | Completed | In Progress / Next Priority | Blockers |
 | :--- | :--- | :--- | :--- | :--- |
 | **Developer** | Thejana (`CB017303`) | Hosted auth, HR core, worker, connectors and monitoring (`US-01..17`); `surge-lifecycle-sandbox` org & teams configured | Live end-to-end GitHub Org verification & Sprint 1 QA bug fixes | None |
-| **Business Analyst** | Pasindu (`CB018860`) | 6 Personas, 47-story SMART AC spec, Use Case + 27-tab Activity `.drawio` diagrams, Slide-11 tables in `Sprint_1_Documentation_ELH.docx` | Draw 4 Sprint 1 UI wireframes, Sequence Diagram & DB ERD, PO story acceptance | None |
-| **QA Engineer** | Sathushka (`CB017304`) | Test ID mapping (`TC-*`) defined for all 47 stories | Execute 35 Sprint 1 Manual & API tests (`US-01..17` all `READY_FOR_QA`!), log bugs in `BUGS_AND_DEFECTS.md` | None |
+| **Business Analyst** | Sathushka (`CB017304`) | 6 Personas, 47-story SMART AC spec, Use Case + 27-tab Activity `.drawio` diagrams, Surge Global interactive Sprint 1 UI mockup (`team/ba/mockups/surge-lifecycle-hub-mockup.html`), Slide-11 tables in `Sprint_1_Documentation_ELH.docx` | Draw 4 Sprint 1 UI wireframes, Sequence Diagram & DB ERD, PO story acceptance | None |
+| **QA Engineer** | Pasindu (`CB018860`) | Test ID mapping (`TC-*`) defined for all 47 stories; all 36 Sprint 1 manual cases pre-populated in `Template for Mannual Test Case.docx` & `team/qa/SPRINT_1_MANUAL_TEST_CASES.md` | Execute all 36 Sprint 1 Manual & API tests (`US-01..17` all `READY_FOR_QA`!), fill Actual Outcome/Pass-Fail, log bugs in `BUGS_AND_DEFECTS.md` | None |
 | **Scrum Master** | Janith (`CB016392`) | Jira `ELH` Scrum board (`ELH-1..84`), Active Sprint 1 (`21 Nov – 21 Dec`), Story Points, Roadmap PDF, `Sprint_1_Documentation_ELH.docx` draft | Capture Before (`EDELP`) / After (`ELH`) screenshots, maintain Daily Standups & Meeting Minutes | None |
 
 ---
@@ -35,23 +35,23 @@ The [six-screen Figma design and clickable desktop prototype](../README.md#desig
 
 | ID | Feature Summary | Pts | BA Spec & Design | Dev Build | QA Test (`TC-*`) | PO Sign-Off |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| `US-01` | Role-scoped Sign In & Server-Side RBAC. Browser sign-in verified for all six hosted demo roles. | 2 | `READY` | `READY_FOR_QA` | `TODO` (`TC-AUTH-01..03`) | `PENDING` |
-| `US-02` | Sign Out & Session Invalidation | 1 | `READY` | `READY_FOR_QA` | `TODO` (`TC-AUTH-04`) | `PENDING` |
-| `US-03` | Forgot Password Reset Request (Login Link) | 2 | `READY` | `READY_FOR_QA` | `TODO` (`TC-AUTH-05..07`) | `PENDING` |
-| `US-04` | Complete Password Reset via One-Time Email Link | 3 | `READY` | `READY_FOR_QA` | `TODO` (`TC-AUTH-08..11`) | `PENDING` |
-| `US-05` | Authenticated Change Password Flow | 2 | `READY` | `READY_FOR_QA` | `TODO` (`TC-AUTH-12..15`) | `PENDING` |
-| `US-06` | HR Register New Hire & Atomic `employee.hired` Outbox | 5 | `READY` | `READY_FOR_QA` | `TODO` (`TC-HR-01..05`) | `PENDING` |
-| `US-07` | HR Search & List Employee Directory | 2 | `READY` | `READY_FOR_QA` | `TODO` (`TC-HR-06..07`) | `PENDING` |
-| `US-08` | HR Open Authoritative Employee Detail View | 1 | `READY` | `READY_FOR_QA` | `TODO` (`TC-HR-08`) | `PENDING` |
-| `US-09` | HR Record Employee Exit & Atomic `employee.exited` | 2 | `READY` | `READY_FOR_QA` | `TODO` (`TC-HR-09..10`) | `PENDING` |
-| `US-10` | IT Admin View Configured Connectors & Health | 1 | `READY` | `READY_FOR_QA` | `TODO` (`TC-CFG-01`) | `PENDING` |
-| `US-11` | Mock Workspace Provision Mapped Access on Hire | 3 | `READY` | `READY_FOR_QA` | `TODO` (`TC-CON-01`) | `PENDING` |
-| `US-12` | **Real GitHub Org** Invite / Team Membership on Hire | 5 | `READY` | `READY_FOR_QA` | `TODO` (`TC-GH-01..02`) | `PENDING` |
-| `US-13` | Mock Workspace Revoke Managed Access on Exit | 2 | `READY` | `READY_FOR_QA` | `TODO` (`TC-CON-02`) | `PENDING` |
-| `US-14` | **Real GitHub Org** Revoke Org/Invite Access on Exit | 3 | `READY` | `READY_FOR_QA` | `TODO` (`TC-GH-03`) | `PENDING` |
-| `US-15` | Idempotent Event Delivery (Suppress Duplicates) | 3 | `READY` | `READY_FOR_QA` | `TODO` (`TC-IDEM-01..02`) | `PENDING` |
-| `US-16` | IT Admin Per-Event Connector Delivery Inspector | 2 | `READY` | `READY_FOR_QA` | `TODO` (`TC-MON-01..02`) | `PENDING` |
-| `US-17` | HR Per-Hire Onboarding Setup Progress Badges | 1 | `READY` | `READY_FOR_QA` | `TODO` (`TC-MON-03`) | `PENDING` |
+| `US-01` | Role-scoped Sign In & Server-Side RBAC. Browser sign-in verified for all six hosted demo roles. | 2 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-AUTH-01..03`) | `PENDING` |
+| `US-02` | Sign Out & Session Invalidation | 1 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-AUTH-04`) | `PENDING` |
+| `US-03` | Forgot Password Reset Request (Login Link) | 2 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-AUTH-05..07`) | `PENDING` |
+| `US-04` | Complete Password Reset via One-Time Email Link | 3 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-AUTH-08..11`) | `PENDING` |
+| `US-05` | Authenticated Change Password Flow | 2 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-AUTH-12..15`) | `PENDING` |
+| `US-06` | HR Register New Hire & Atomic `employee.hired` Outbox | 5 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-HR-01..05`) | `PENDING` |
+| `US-07` | HR Search & List Employee Directory | 2 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-HR-06..07`) | `PENDING` |
+| `US-08` | HR Open Authoritative Employee Detail View | 1 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-HR-08`) | `PENDING` |
+| `US-09` | HR Record Employee Exit & Atomic `employee.exited` | 2 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-HR-09..10`) | `PENDING` |
+| `US-10` | IT Admin View Configured Connectors & Health | 1 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-CFG-01`) | `PENDING` |
+| `US-11` | Mock Workspace Provision Mapped Access on Hire | 3 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-CON-01`) | `PENDING` |
+| `US-12` | **Real GitHub Org** Invite / Team Membership on Hire | 5 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-GH-01..02`) | `PENDING` |
+| `US-13` | Mock Workspace Revoke Managed Access on Exit | 2 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-CON-02`) | `PENDING` |
+| `US-14` | **Real GitHub Org** Revoke Org/Invite Access on Exit | 3 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-GH-03`) | `PENDING` |
+| `US-15` | Idempotent Event Delivery (Suppress Duplicates) | 3 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-IDEM-01..02`) | `PENDING` |
+| `US-16` | IT Admin Per-Event Connector Delivery Inspector | 2 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-MON-01..02`) | `PENDING` |
+| `US-17` | HR Per-Hire Onboarding Setup Progress Badges | 1 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-MON-03`) | `PENDING` |
 
 ---
 

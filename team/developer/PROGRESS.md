@@ -71,7 +71,7 @@
 
 ## 4. Live API & Screen Readiness Registry (For QA Handoff)
 
-| Module / Endpoint Group | Related Stories | Status | Notes for Sathushka (QA) |
+| Module / Endpoint Group | Related Stories | Status | Notes for Pasindu (QA) |
 | :--- | :--- | :---: | :--- |
 | Auth & Password Flows (`/login`, `/forgot-password`, `/reset-password`, `/change-password`, `/api/auth/*`) | `US-01`..`US-05` | `READY_FOR_QA` | Verified sign-in, role routing, and sign-out in the browser for all six hosted demo accounts. The dark-glass login was checked at 1440 × 810 and 390px with the local test provider. Hosted password recovery was verified with the captured inbox. The local suite covers TC-AUTH-01 through TC-AUTH-15 and a database timeout after accepted credentials. |
 | HR Employees API & UI (`/employees`, `/api/employees`, `/api/employees/{id}/exit`) | `US-06`..`US-09` | `READY_FOR_QA` | `TC-HR-01..10` passed against disposable PostgreSQL 17 databases using the repository migration. The hosted directory returned `200` for HR and `403` for IT Admin. |

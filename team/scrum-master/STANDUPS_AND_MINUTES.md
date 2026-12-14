@@ -8,9 +8,9 @@
 *(Keep full Word copies in `meeting minutes TEMPLATE(1).doc` for final submission; log summaries here so team & agents stay aligned.)*
 
 ### Meeting #1 — Sprint 1 Planning & Backlog Refinement (`2026-12-08`)
-- **Present:** Thejana Herath (`CB017303`), Pasindu Yatiwella (`CB018860`), Sathushka Weerakoon (`CB017304`), Janith Sathsara (`CB016392`).
+- **Present:** Thejana Herath (`CB017303`), Sathushka Weerakoon (`CB017304`), Pasindu Yatiwella (`CB018860`), Janith Sathsara (`CB016392`).
 - **Key Decisions:**
-  1. Confirmed Agile roles: Thejana (Developer), Pasindu (BA), Sathushka (QA), Janith (Scrum Master).
+  1. Confirmed Agile roles: Thejana (Developer), Sathushka (BA), Pasindu (QA), Janith (Scrum Master).
   2. Refined initial 17-story draft into **47 sequential micro-stories (`US-01` – `US-47`)**; replaced in-hub payroll math with **Mock Payroll Profile Sync** (logged for Change Management).
   3. Incorporated Dec 8 lecturer feedback adding **Forgot password?** and **Change password** (`US-03`–`US-05`) to Sprint 1.
   4. Committed **17 stories (`US-01` – `US-17` · 40 points)** for Sprint 1 (due **Monday, 21 Dec 2026**), including **Real GitHub Organization** and **Mock Workspace** connectors.
@@ -26,14 +26,14 @@
 
 ### Standup #1 — `2026-12-08`
 - **Thejana (Dev):** *Yesterday:* Project review. *Today:* Set up GitHub repo, Supabase Postgres 17 schema + RLS (9 tables), `.env` templates, and Codex `AGENTS.md` context. *Blockers:* Need test GitHub Org created & backend `.env` secrets filled.
-- **Pasindu (BA):** *Yesterday:* Reviewed scenario brief. *Today:* Finalized 6 personas, 47-story SMART AC spec, data contracts, and initial Use Case & Activity `.drawio` diagrams. *Blockers:* None.
-- **Sathushka (QA):** *Yesterday:* Reviewed AC slides. *Today:* Mapped 35 Sprint 1 test case IDs (`TC-*`) and initialized QA execution matrix & defect log. *Blockers:* Need 2–3 test GitHub usernames from team.
+- **Sathushka (BA):** *Yesterday:* Reviewed scenario brief. *Today:* Finalized 6 personas, 47-story SMART AC spec, data contracts, and initial Use Case & Activity `.drawio` diagrams. *Blockers:* None.
+- **Pasindu (QA):** *Yesterday:* Reviewed AC slides. *Today:* Mapped 35 Sprint 1 test case IDs (`TC-*`) and initialized QA execution matrix & defect log. *Blockers:* Need 2–3 test GitHub usernames from team.
 - **Janith (SM):** *Yesterday:* Coordinated planning. *Today:* Audited Jira site, distributed Sprint 1 Roadmap PDF, and initialized Scrum Master governance & risk register. *Blockers:* Confirm new Jira Scrum board key with team today.
 
 ### Standup #2 — `2026-12-09` *(Template — Copy for Each Day)*
 - **Thejana (Dev):** *Yesterday:* ... *Today:* ... *Blockers:* ...
-- **Pasindu (BA):** *Yesterday:* ... *Today:* ... *Blockers:* ...
-- **Sathushka (QA):** *Yesterday:* ... *Today:* ... *Blockers:* ...
+- **Sathushka (BA):** *Yesterday:* ... *Today:* ... *Blockers:* ...
+- **Pasindu (QA):** *Yesterday:* ... *Today:* ... *Blockers:* ...
 - **Janith (SM):** *Yesterday:* ... *Today:* ... *Blockers:* ...
 
 ---

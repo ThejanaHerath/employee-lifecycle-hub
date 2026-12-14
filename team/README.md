@@ -8,8 +8,8 @@ This folder gives each of the 4 team members **their own isolated Markdown works
 | :--- | :--- | :--- | :--- |
 | **Master Rollup** | All / AI Agents | [`team/PROJECT_STATUS.md`](./PROJECT_STATUS.md) | End-to-end story pipeline (`Spec -> Dev -> QA -> Accepted`) |
 | **Developer** | **Thejana Herath** (`CB017303`) | [`team/developer/PROGRESS.md`](./developer/PROGRESS.md) | [`ARCHITECTURE_DECISIONS.md`](./developer/ARCHITECTURE_DECISIONS.md) |
-| **Business Analyst** | **Pasindu Yatiwella** (`CB018860`) | [`team/ba/PROGRESS.md`](./ba/PROGRESS.md) | [`DATA_AND_RULE_CONTRACTS.md`](./ba/DATA_AND_RULE_CONTRACTS.md), [`diagrams/`](./ba/diagrams/) |
-| **Quality Assurance** | **Sathushka Weerakoon** (`CB017304`) | [`team/qa/PROGRESS.md`](./qa/PROGRESS.md) | [`BUGS_AND_DEFECTS.md`](./qa/BUGS_AND_DEFECTS.md) |
+| **Business Analyst** | **Sathushka Weerakoon** (`CB017304`) | [`team/ba/PROGRESS.md`](./ba/PROGRESS.md) | [`DATA_AND_RULE_CONTRACTS.md`](./ba/DATA_AND_RULE_CONTRACTS.md), [`diagrams/`](./ba/diagrams/) |
+| **Quality Assurance** | **Pasindu Yatiwella** (`CB018860`) | [`team/qa/PROGRESS.md`](./qa/PROGRESS.md) | [`BUGS_AND_DEFECTS.md`](./qa/BUGS_AND_DEFECTS.md) |
 | **Scrum Master** | **Janith Sathsara** (`CB016392`) | [`team/scrum-master/PROGRESS.md`](./scrum-master/PROGRESS.md) | [`STANDUPS_AND_MINUTES.md`](./scrum-master/STANDUPS_AND_MINUTES.md) |
 
 ## How Team Members Update Their Files (Even Without Installing Code Tools)

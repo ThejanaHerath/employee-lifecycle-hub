@@ -11,9 +11,9 @@ This file provides authoritative project context for OpenAI Codex and other AI c
 Each of the 4 group roles maintains an isolated Markdown workspace under `team/` to prevent merge conflicts and keep every human teammate and AI agent synchronized:
 - **Before starting ANY task, read:**
   1. `team/PROJECT_STATUS.md` — Live end-to-end story pipeline (`BA Spec -> Dev Build -> QA Test -> PO Sign-Off`) and infrastructure state.
-  2. `team/ba/DATA_AND_RULE_CONTRACTS.md` — Frozen employee fields, `v1.0` event JSON envelope, role-to-grant mappings, and field-ownership rules (**Pasindu — BA**).
+  2. `team/ba/DATA_AND_RULE_CONTRACTS.md` — Frozen employee fields, `v1.0` event JSON envelope, role-to-grant mappings, and field-ownership rules (**Sathushka — BA**).
   3. `team/developer/PROGRESS.md` & `team/developer/ARCHITECTURE_DECISIONS.md` — Completed dev tasks, API readiness for QA, and ADRs (**Thejana — Developer**).
-  4. `team/qa/BUGS_AND_DEFECTS.md` & `team/qa/PROGRESS.md` — Open QA defects (`OPEN` bugs to fix) and test case matrix (**Sathushka — QA**).
+  4. `team/qa/BUGS_AND_DEFECTS.md` & `team/qa/PROGRESS.md` — Open QA defects (`OPEN` bugs to fix) and test case matrix (**Pasindu — QA**).
   5. `team/scrum-master/PROGRESS.md` & `team/scrum-master/STANDUPS_AND_MINUTES.md` — Sprint deadlines, active risks, and standup blockers (**Janith — Scrum Master**).
 - **After completing ANY task, update in the same commit:**
   - Check off completed items (`- [x]`), update the **API & Screen Readiness Registry** and **Activity Log** in `team/developer/PROGRESS.md` (or the active role's `PROGRESS.md`).

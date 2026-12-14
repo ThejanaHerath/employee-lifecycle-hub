@@ -20,8 +20,8 @@ Make one employee record the Single Source of Truth, publish every lifecycle cha
 - `team/` — **Role-Isolated Progress & Multi-Agent Coordination Hub** (zero merge conflicts; read & updated by teammates and AI agents):
   - `team/PROJECT_STATUS.md` — Master story pipeline rollup (`BA Spec -> Dev Build -> QA Test -> PO Sign-Off`)
   - `team/developer/` — Developer progress, QA endpoint readiness & ADRs (**Thejana**)
-  - `team/ba/` — BA progress, frozen data/event contracts & `diagrams/` (**Pasindu**)
-  - `team/qa/` — QA test execution matrix & `BUGS_AND_DEFECTS.md` (**Sathushka**)
+  - `team/ba/` — BA progress, frozen data/event contracts & `diagrams/` (**Sathushka**)
+  - `team/qa/` — QA test execution matrix & `BUGS_AND_DEFECTS.md` (**Pasindu**)
   - `team/scrum-master/` — Sprint governance, risk register & standups/minutes (**Janith**)
 
 ## Design
@@ -93,6 +93,6 @@ The worker retries transient connector failures up to the delivery's attempt lim
 
 ## Team
 - **Thejana Herath (`CB017303`)** — Developer
-- **Pasindu Yatiwella (`CB018860`)** — Business Analyst (BA)
-- **Sathushka Weerakoon (`CB017304`)** — Quality Assurance (QA)
+- **Sathushka Weerakoon (`CB017304`)** — Business Analyst (BA)
+- **Pasindu Yatiwella (`CB018860`)** — Quality Assurance (QA)
 - **Janith Sathsara (`CB016392`)** — Scrum Master (SM)

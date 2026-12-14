@@ -1,0 +1,3718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surge Global · Employee Lifecycle Hub — Interactive Sprint 1 Mockup</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131212'/%3E%3Crect x='4' y='4' width='24' height='4' rx='2' fill='%23D91B25'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='15' fill='%23FFFFFF'%3Es%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       SURGE GLOBAL DESIGN SYSTEM TOKENS — HYBRID ARCHITECTURE
+       Dark Obsidian Crimson Glass (Auth) + Crisp Light Editorial (Workspaces)
+       ========================================================================= */
+    :root {
+      /* Surge Brand Core */
+      --surge-red: #D91B25;
+      --surge-red-hover: #BD1420;
+      --surge-red-active: #A3101B;
+      --surge-red-glow: #EF111A;
+      --surge-red-soft: #FEF2F3;
+      --surge-red-tint: #FDE7E9;
+      --surge-red-border: #F8C5CA;
+
+      /* Dark Obsidian Auth Palette */
+      --obsidian-950: #0C0B0B;
+      --obsidian-900: #131212;
+      --obsidian-850: #1A1718;
+      --obsidian-800: #211012;
+      --glass-border: rgba(255, 255, 255, 0.28);
+      --glass-pink-link: #FFBEC6;
+      --glass-focus: #FF9CA5;
+
+      /* Light Editorial Workspace Palette (aligned with Surge Scenario 04 Brief) */
+      --canvas: #F6F5F5;
+      --surface: #FFFFFF;
+      --surface-subtle: #FAFAFA;
+      --surface-muted: #F2F0F0;
+      --border: #E5E3E3;
+      --border-strong: #CECACB;
+      --row-selected: #FDF5F6;
+      --row-hover: #FAF8F8;
+
+      /* Typography Ink */
+      --ink-primary: #131212;
+      --ink-secondary: #48464A;
+      --ink-muted: #767378;
+      --ink-faint: #9B989D;
+
+      /* Semantic Status Palette */
+      --ok-bg: #ECFDF5;
+      --ok-text: #065F46;
+      --ok-border: #A7F3D0;
+      --ok-dot: #10B981;
+
+      --warn-bg: #FFFBEB;
+      --warn-text: #92400E;
+      --warn-border: #FDE68A;
+      --warn-dot: #F59E0B;
+
+      --err-bg: #FEF2F2;
+      --err-text: #991B1B;
+      --err-border: #FECACA;
+      --err-dot: #DC2626;
+
+      --info-bg: #EEF2FF;
+      --info-text: #3730A3;
+      --info-border: #C7D2FE;
+      --info-dot: #6366F1;
+
+      --neutral-bg: #F4F4F5;
+      --neutral-text: #3F3F46;
+      --neutral-border: #D4D4D8;
+      --neutral-dot: #71717A;
+
+      /* Dark Code Console */
+      --code-bg: #161415;
+      --code-border: #2D2627;
+
+      /* Font Stacks */
+      --font-display: 'Inter Tight', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Elevation & Radius */
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+      --shadow-card: 0 1px 2px rgba(19, 18, 18, 0.04), 0 8px 24px -14px rgba(19, 18, 18, 0.08);
+      --shadow-elevated: 0 24px 60px -16px rgba(19, 18, 18, 0.24);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      background: var(--canvas);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+      margin: 0;
+    }
+
+    code, pre, .font-mono {
+      font-family: var(--font-mono);
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--surge-red);
+      outline-offset: 2px;
+    }
+
+    /* =========================================================================
+       DARK OBSIDIAN GLASS AUTH SHELL (EXACT SURGE REFERENCE)
+       ========================================================================= */
+    .surge-auth {
+      position: relative;
+      isolation: isolate;
+      min-height: 100dvh;
+      background: var(--obsidian-900);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .surge-auth :is(a, button, input):focus-visible {
+      outline: 2px solid var(--glass-focus);
+      outline-offset: 2px;
+    }
+
+    .surge-auth-backdrop {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 35% 58% at 71% -11%, #751013 34%, #A0090E 82%, #EF111A 96%, #9D070D 97%, transparent 103%),
+        radial-gradient(ellipse at 99% 44%, #97070C 0%, #5B070B 48%, transparent 69%),
+        linear-gradient(110deg, #131212 36%, #280A0C 68%, #66070B);
+      -webkit-mask-image: linear-gradient(90deg, transparent 27%, rgba(0, 0, 0, 0.4) 50%, #000 70%);
+      mask-image: linear-gradient(90deg, transparent 27%, rgba(0, 0, 0, 0.4) 50%, #000 70%);
+    }
+
+    .surge-auth-backdrop::before,
+    .surge-auth-backdrop::after {
+      position: absolute;
+      content: "";
+    }
+
+    .surge-auth-backdrop::before {
+      inset: -8% 20% 5% -25%;
+      border-radius: 0 21% 62% 0 / 0 30% 70% 0;
+      background:
+        radial-gradient(ellipse at 99% 17%, #250304 4%, #48090B 22%, transparent 47%),
+        radial-gradient(ellipse at 86% 97%, #42070A 0%, transparent 40%),
+        linear-gradient(113deg, #131212 55%, #1B1112 73%, #41080A 94%);
+      -webkit-mask-image: linear-gradient(#000 48%, rgba(0, 0, 0, 0.85) 74%, transparent);
+      mask-image: linear-gradient(#000 48%, rgba(0, 0, 0, 0.85) 74%, transparent);
+    }
+
+    .surge-auth-backdrop::after {
+      top: 87%;
+      left: 31%;
+      width: 125%;
+      height: 95%;
+      border-radius: 37% 0 0 0 / 43% 0 0 0;
+      transform: rotate(-25deg);
+      transform-origin: top left;
+      background:
+        linear-gradient(90deg, #131212 0%, transparent 32%),
+        radial-gradient(ellipse at 61% 11%, #861014 0%, transparent 66%),
+        linear-gradient(180deg, #B10A13 0%, #75070C 10%, #43080B 35%, #520509 100%);
+    }
+
+    .auth-topbar {
+      height: 76px;
+      width: 100%;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .auth-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      cursor: pointer;
+    }
+
+    .auth-brand-divider {
+      width: 1px;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.32);
+    }
+
+    .auth-brand-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #F4F2F2;
+      letter-spacing: -0.01em;
+    }
+
+    .auth-main {
+      flex: 1;
+      width: 100%;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 20px 48px 88px;
+      display: grid;
+      grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+      align-items: center;
+      gap: 40px;
+    }
+
+    .auth-hero {
+      padding-left: 36px;
+      max-width: 560px;
+    }
+
+    .auth-hero h2 {
+      font-size: clamp(2.75rem, 4.8vw, 4.15rem);
+      font-weight: 700;
+      line-height: 0.99;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+    }
+
+    .auth-hero p {
+      margin: 18px 0 0;
+      font-size: 19px;
+      line-height: 1.48;
+      color: #D8D4D5;
+      max-width: 440px;
+    }
+
+    .auth-card-column {
+      width: 100%;
+      max-width: 492px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .surge-glass-card {
+      border-radius: 18px;
+      border: 1px solid var(--glass-border);
+      padding: 40px;
+      background: linear-gradient(155deg, rgba(57, 30, 34, 0.80), rgba(52, 23, 26, 0.79) 55%, rgba(37, 18, 22, 0.91));
+      -webkit-backdrop-filter: blur(24px) saturate(125%);
+      backdrop-filter: blur(24px) saturate(125%);
+      box-shadow: 0 24px 60px rgba(8, 2, 3, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .surge-glass-card h1 {
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+    }
+
+    .surge-glass-sub {
+      margin: 6px 0 0;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #EFE0E2;
+    }
+
+    .glass-alert-error {
+      margin-top: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #AA515B;
+      background: rgba(120, 31, 45, 0.52);
+      color: #FFD4D9;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .glass-alert-ok {
+      margin-top: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(167, 243, 208, 0.45);
+      background: rgba(6, 95, 70, 0.38);
+      color: #D1FAE5;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .glass-form {
+      margin-top: 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .glass-field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .glass-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .glass-label {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .glass-link {
+      color: var(--glass-pink-link);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .glass-link:hover { color: #FFFFFF; }
+
+    .glass-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .glass-input-icon {
+      position: absolute;
+      left: 14px;
+      color: #E4CBD0;
+      pointer-events: none;
+      display: flex;
+    }
+
+    .glass-input {
+      width: 100%;
+      height: 48px;
+      border-radius: 9px;
+      border: 1px solid rgba(167, 138, 144, 0.85);
+      background: rgba(33, 16, 18, 0.88);
+      color: #FFFFFF;
+      font-size: 15px;
+      padding: 0 44px 0 42px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .glass-input::placeholder { color: #9F858A; }
+    .glass-input:hover { border-color: #CFB6BB; }
+    .glass-input:focus { border-color: #FF9CA5; background: rgba(24, 11, 13, 0.96); }
+
+    .glass-eye-btn {
+      position: absolute;
+      right: 4px;
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      color: #E4CBD0;
+      border-radius: 7px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .glass-eye-btn:hover { color: #FFFFFF; }
+
+    .glass-cta {
+      position: relative;
+      height: 48px;
+      width: 100%;
+      border: none;
+      border-radius: 9px;
+      background: var(--surge-red);
+      color: #FFFFFF;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, transform 0.1s ease;
+      box-shadow: 0 6px 20px rgba(217, 27, 37, 0.28);
+    }
+
+    .glass-cta:hover { background: var(--surge-red-hover); }
+    .glass-cta:active { transform: translateY(1px); }
+
+    .glass-cta-arrow {
+      position: absolute;
+      right: 16px;
+      display: flex;
+    }
+
+    .glass-footer-link {
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .glass-quick-roles {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .glass-role-chip {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: #F4E6E8;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .glass-role-chip:hover {
+      border-color: rgba(255, 190, 198, 0.55);
+      background: rgba(217, 27, 37, 0.22);
+      color: #FFFFFF;
+    }
+
+    .pw-rules {
+      display: grid;
+      gap: 5px;
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: #D7C2C6;
+    }
+
+    .pw-rule.met { color: #86EFAC; }
+
+    /* =========================================================================
+       LIGHT EDITORIAL WORKSPACE SHELL (SURGE GLOBAL SCENARIO 04 LANGUAGE)
+       ========================================================================= */
+    .workspace-shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--canvas);
+      color: var(--ink-primary);
+      padding-bottom: 84px;
+    }
+
+    .surge-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-top: 3px solid var(--surge-red);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .surge-topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .ws-brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .ws-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--ink-primary);
+    }
+
+    .ws-brand-sep {
+      width: 1px;
+      height: 22px;
+      background: var(--border-strong);
+    }
+
+    .ws-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .ws-brand-name {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .ws-brand-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .ws-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ws-nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .ws-nav-btn:hover {
+      background: var(--surface-muted);
+      color: var(--ink-primary);
+    }
+
+    .ws-nav-btn.active {
+      background: var(--surge-red-soft);
+      color: var(--surge-red);
+    }
+
+    .ws-right-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .demo-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.14s ease;
+    }
+
+    .demo-toggle.on {
+      border-color: #F59E0B;
+      background: #FFFBEB;
+      color: #92400E;
+    }
+
+    .demo-toggle input {
+      accent-color: var(--surge-red);
+      width: 14px;
+      height: 14px;
+      margin: 0;
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      border-radius: 10px;
+      padding: 5px 12px 5px 7px;
+    }
+
+    .avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      background: #131212;
+      color: #FFFFFF;
+      flex-shrink: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .avatar.sm { width: 32px; height: 32px; font-size: 12px; }
+    .avatar.md { width: 38px; height: 38px; font-size: 13px; }
+    .avatar.lg { width: 48px; height: 48px; font-size: 16px; border-radius: 12px; }
+    .avatar.red { background: var(--surge-red); }
+
+    .user-chip-meta {
+      line-height: 1.25;
+    }
+
+    .user-chip-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .user-chip-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .role-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #131212;
+      color: #FFFFFF;
+    }
+
+    .role-tag.it { background: var(--surge-red); }
+
+    .user-chip-sub {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .inline-link-btn {
+      border: none;
+      background: none;
+      padding: 0;
+      color: var(--surge-red);
+      font-size: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .inline-link-btn:hover { text-decoration: underline; }
+
+    /* =========================================================================
+       WORKSPACE CONTAINER & EDITORIAL TYPOGRAPHY
+       ========================================================================= */
+    .ws-main {
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 28px 40px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--surge-red);
+      margin-bottom: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .page-title {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.1;
+    }
+
+    .page-desc {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      max-width: 680px;
+      line-height: 1.5;
+    }
+
+    /* Surge Signature Left-Bar Callout (directly from surge-scenario-04.pdf) */
+    .surge-callout {
+      border-left: 3px solid var(--surge-red);
+      padding: 10px 14px;
+      background: var(--surface-subtle);
+      border-radius: 0 8px 8px 0;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
+    .btn-xs { padding: 4px 9px; font-size: 11.5px; border-radius: 7px; }
+
+    .btn-primary {
+      background: var(--surge-red);
+      color: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(217, 27, 37, 0.25);
+    }
+
+    .btn-primary:hover { background: var(--surge-red-hover); }
+
+    .btn-dark {
+      background: #131212;
+      color: #FFFFFF;
+    }
+
+    .btn-dark:hover { background: #2A2829; }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-muted);
+      border-color: #B4B0B1;
+    }
+
+    .btn-danger-outline {
+      background: #FFF5F5;
+      border-color: var(--surge-red-border);
+      color: #991B1B;
+    }
+
+    .btn-danger-outline:hover {
+      background: #FEE2E2;
+      border-color: #F87171;
+    }
+
+    .btn-danger-solid {
+      background: #B91C1C;
+      color: #FFFFFF;
+    }
+
+    .btn-danger-solid:hover { background: #991B1B; }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-pad { padding: 20px 22px; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card.accent::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--surge-red);
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      margin-top: 4px;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-primary);
+    }
+
+    .kpi-value.ok { color: var(--ok-text); }
+    .kpi-value.warn { color: var(--warn-text); }
+    .kpi-value.err { color: var(--err-text); }
+
+    .kpi-hint {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Filter Bar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+      max-width: 420px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .input, .select {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      font-size: 13.5px;
+      padding: 9px 12px;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .search-box .input { padding-left: 36px; }
+
+    .input:focus, .select:focus {
+      outline: none;
+      border-color: var(--surge-red);
+      box-shadow: 0 0 0 3px rgba(217, 27, 37, 0.12);
+    }
+
+    .pill-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink-secondary);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .filter-pill:hover {
+      background: var(--surface-muted);
+      color: var(--ink-primary);
+    }
+
+    .filter-pill.active {
+      background: #131212;
+      border-color: #131212;
+      color: #FFFFFF;
+    }
+
+    .filter-pill.active-red {
+      background: var(--surge-red);
+      border-color: var(--surge-red);
+      color: #FFFFFF;
+    }
+
+    /* Master-Detail Split Grid */
+    .split-12 {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .split-8-4 {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Editorial Data Tables */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .table-scroll { overflow-x: auto; }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+    }
+
+    table.data-table.compact { font-size: 12.5px; }
+
+    table.data-table th {
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    table.data-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid #EFEFEF;
+      vertical-align: middle;
+    }
+
+    table.data-table.compact td {
+      padding: 12px 14px;
+      vertical-align: top;
+    }
+
+    table.data-table tbody tr:last-child td { border-bottom: none; }
+
+    table.data-table tbody tr.clickable {
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    table.data-table tbody tr.clickable:hover { background: var(--row-hover); }
+
+    table.data-table tbody tr.clickable.selected {
+      background: var(--row-selected);
+      box-shadow: inset 3px 0 0 var(--surge-red);
+    }
+
+    /* Status Badges & Chips */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .badge.ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+    .badge.ok .badge-dot { background: var(--ok-dot); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    .badge.warn .badge-dot { background: var(--warn-dot); }
+    .badge.err { background: var(--err-bg); color: var(--err-text); border-color: var(--err-border); }
+    .badge.err .badge-dot { background: var(--err-dot); }
+    .badge.info { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
+    .badge.info .badge-dot { background: var(--info-dot); }
+    .badge.neutral { background: var(--neutral-bg); color: var(--neutral-text); border-color: var(--neutral-border); }
+    .badge.neutral .badge-dot { background: var(--neutral-dot); }
+
+    .seq-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .code-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--surface-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .kind-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border: 1px solid transparent;
+    }
+
+    .kind-pill.real {
+      background: var(--surge-red-soft);
+      color: var(--surge-red);
+      border-color: var(--surge-red-border);
+    }
+
+    .kind-pill.mock {
+      background: var(--neutral-bg);
+      color: var(--neutral-text);
+      border-color: var(--neutral-border);
+    }
+
+    .copy-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .copy-chip:hover {
+      border-color: var(--surge-red);
+      color: var(--surge-red);
+      background: var(--surge-red-soft);
+    }
+
+    .live-pulse {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .pulse-dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--ok-dot);
+    }
+
+    .pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 999px;
+      border: 2px solid var(--ok-dot);
+      opacity: 0.45;
+      animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes ping {
+      75%, 100% { transform: scale(1.8); opacity: 0; }
+    }
+
+    /* Sticky Inspector */
+    .inspector-sticky {
+      position: sticky;
+      top: 76px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 16px;
+    }
+
+    .kv-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .kv-value {
+      margin-top: 3px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      word-break: break-word;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #EAE8E8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #131212;
+      transition: width 0.35s ease;
+    }
+
+    .progress-fill.complete { background: var(--ok-dot); }
+    .progress-fill.failed { background: var(--surge-red); }
+
+    .platform-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    /* Subtabs (IT Console) */
+    .subtabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      overflow-x: auto;
+    }
+
+    .subtab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .subtab:hover {
+      background: var(--surface-muted);
+      color: var(--ink-primary);
+    }
+
+    .subtab.active {
+      background: #131212;
+      color: #FFFFFF;
+    }
+
+    /* Connector Health Ribbon */
+    .ribbon-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .ribbon-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Dark JSON Envelope Block (Bridges Light Editorial to Dark Surge) */
+    .json-box {
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-radius: 11px;
+      padding: 14px 16px;
+      color: #ECE7E8;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      max-height: 290px;
+      overflow: auto;
+      margin: 0;
+    }
+
+    .json-key { color: #FF9CA5; }
+    .json-str { color: #A7F3D0; }
+    .json-num { color: #FCD34D; }
+    .json-null { color: #9CA3AF; }
+
+    /* Form Controls */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .field-help {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .notice-banner {
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .notice-banner.ok {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .notice-banner.err {
+      background: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: var(--err-text);
+    }
+
+    .notice-banner.warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    /* Modal Backdrop & Dialog */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(19, 18, 18, 0.58);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 470px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--surge-red);
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow-elevated);
+      display: grid;
+      gap: 16px;
+    }
+
+    /* =========================================================================
+       SURGE DESIGN SYSTEM SPEC DRAWER
+       ========================================================================= */
+    .spec-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(19, 18, 18, 0.45);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .spec-drawer {
+      width: 100%;
+      max-width: 460px;
+      height: 100%;
+      background: #FFFFFF;
+      border-left: 1px solid var(--border);
+      box-shadow: -20px 0 50px rgba(0, 0, 0, 0.16);
+      overflow-y: auto;
+      padding: 24px;
+      display: grid;
+      gap: 20px;
+      align-content: start;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .swatch {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 11.5px;
+    }
+
+    .swatch-color { height: 42px; }
+    .swatch-meta { padding: 8px 10px; background: #FFFFFF; }
+    .swatch-name { font-weight: 700; color: var(--ink-primary); }
+    .swatch-hex { font-family: var(--font-mono); color: var(--ink-muted); font-size: 11px; }
+
+    /* =========================================================================
+       FLOATING PROTOTYPE SWITCHER BAR (HIDEABLE FOR CLEAN SCREENSHOTS)
+       ========================================================================= */
+    .proto-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      z-index: 80;
+      max-width: calc(100vw - 24px);
+      background: rgba(19, 18, 18, 0.93);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36);
+      overflow-x: auto;
+    }
+
+    .proto-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #FF9CA5;
+      padding: 0 8px 0 4px;
+      border-right: 1px solid rgba(255, 255, 255, 0.15);
+      white-space: nowrap;
+    }
+
+    .proto-btn {
+      border: none;
+      background: transparent;
+      color: #D4D0D1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .proto-btn:hover { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; }
+    .proto-btn.active { background: var(--surge-red); color: #FFFFFF; }
+
+    .proto-sep {
+      width: 1px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.15);
+      flex-shrink: 0;
+    }
+
+    .proto-reveal {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 80;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(19, 18, 18, 0.88);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================= */
+    @media (max-width: 1080px) {
+      .split-12, .split-8-4 { grid-template-columns: 1fr; }
+      .ribbon-4, .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .inspector-sticky { position: static; }
+    }
+
+    @media (max-width: 900px) {
+      .auth-topbar { padding: 0 22px; }
+      .auth-main {
+        grid-template-columns: 1fr;
+        padding: 16px 22px 96px;
+        gap: 28px;
+      }
+      .auth-card-column { order: 1; }
+      .auth-hero { order: 2; padding-left: 0; max-width: 492px; margin: 0 auto; }
+      .surge-glass-card { padding: 28px 22px; }
+    }
+
+    @media (max-width: 640px) {
+      .surge-topbar-inner, .ws-main { padding-left: 16px; padding-right: 16px; }
+      .form-grid-2, .kv-grid, .kpi-grid, .ribbon-4 { grid-template-columns: 1fr; }
+      .page-title { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="modal-root"></div>
+  <div id="spec-root"></div>
+  <div id="dock-root"></div>
+
+  <script>
+    // =========================================================================
+    // OFFICIAL SURGE WORDMARK SVG (from frontend/public/surge-wordmark.svg)
+    // =========================================================================
+    function surgeLogoSvg(fill = '#FFFFFF', width = 94) {
+      const height = Math.round((width * 23) / 76);
+      return `<svg width="${width}" height="${height}" viewBox="0 0 76 23" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Surge">
+        <path d="M49.9684 22.9923C48.0897 23.0679 46.2315 22.5884 44.6389 21.6172C43.9813 21.1909 43.4188 20.6404 42.9849 19.9983C42.5681 19.3598 42.2927 18.644 42.1762 17.8964H46.0356C46.1475 18.1804 46.3179 18.4393 46.5364 18.657C46.755 18.8747 47.017 19.0468 47.3064 19.1625C48.115 19.4928 48.9881 19.6473 49.8646 19.6153C51.0777 19.7107 52.2835 19.3602 53.2434 18.633C53.6309 18.2375 53.9286 17.7672 54.1172 17.2526C54.3057 16.7381 54.3808 16.1908 54.3378 15.6463V13.1497C53.979 13.9299 53.3985 14.5944 52.6645 15.065C51.5183 15.789 50.1715 16.1548 48.8051 16.1132C47.462 16.1424 46.1387 15.7949 44.9936 15.1123C43.8972 14.4295 43.0216 13.4598 42.4675 12.3148C41.8422 10.9976 41.5339 9.55937 41.5661 8.10916C41.5322 6.6405 41.8519 5.18446 42.4997 3.8571L42.5052 3.84728C42.3677 3.80632 42.2253 3.7832 42.0816 3.77853C41.885 3.76781 41.647 3.76246 41.374 3.76246C40.1185 3.6704 38.8715 4.02627 37.8666 4.76341C37.4501 5.18388 37.1312 5.6862 36.9313 6.23653C36.7314 6.78687 36.6553 7.37244 36.7079 7.95379V16.2704H32.6574V10.3825L34.8444 12.9657L34.8619 12.9854L35.5712 13.8229L35.5988 13.8167H35.608H35.6181H35.6356C35.6356 13.7693 35.6356 13.7202 35.6356 13.6801C35.6435 13.5842 35.6411 13.4879 35.6282 13.3925C35.415 12.2166 35.1899 11.0067 34.9905 9.93874L34.8517 9.19137C34.7145 8.45442 34.5773 7.71777 34.4401 6.98141C34.3004 6.23434 34.1614 5.48697 34.0229 4.7393C33.7684 3.36868 33.5414 2.14539 33.331 0.999779C33.3034 0.850663 33.2795 0.702439 33.2547 0.546179V0.526535L33.2455 0.458673L33.2235 0.324736H36.6151V3.25707C36.9599 2.40483 37.5248 1.65326 38.2553 1.07478C39.2015 0.360783 40.3721 -0.0144807 41.5698 0.0122164C41.8969 -0.00578952 42.2245 0.0363183 42.5355 0.136332V3.79728C43.1185 2.65932 44.0153 1.70104 45.1259 1.02925C46.3156 0.336585 47.6822 -0.0159222 49.0689 0.0122164C50.4266 -0.0406171 51.765 0.338058 52.8813 1.09086C53.6089 1.61017 54.1623 2.32683 54.4719 3.15081V0.324736H58.4305V15.6132C58.4473 16.6567 58.2547 17.6933 57.8636 18.6652C57.4863 19.5611 56.9043 20.362 56.1618 21.0073C55.384 21.6795 54.4705 22.1864 53.4795 22.4958C52.3436 22.841 51.1585 23.0086 49.9684 22.9923ZM50.0971 3.13742C49.5103 3.11764 48.9262 3.22363 48.3862 3.44785C47.8463 3.67207 47.3637 4.00903 46.9729 4.43482C46.123 5.46296 45.6972 6.76155 45.7783 8.07791C45.6952 9.38959 46.1215 10.6838 46.9729 11.7049C47.3707 12.1287 47.859 12.4629 48.4035 12.6844C48.948 12.9059 49.5357 13.0092 50.1256 12.9872C50.7149 13.0097 51.302 12.9049 51.8446 12.6804C52.3872 12.4559 52.8719 12.1173 53.2636 11.6889C54.1025 10.6569 54.5214 9.36117 54.4407 8.04844C54.5236 6.73678 54.0973 5.4426 53.2461 4.42143C52.8489 3.99779 52.3613 3.66343 51.8175 3.44167C51.2736 3.21991 50.6865 3.11608 50.0971 3.13742ZM68.0155 16.582C66.429 16.616 64.8606 16.2495 63.4633 15.5186C62.1916 14.8337 61.1435 13.8155 60.4383 12.58C59.7028 11.2563 59.3315 9.7704 59.3604 8.26631C59.3301 6.76634 59.7015 5.28445 60.4383 3.96604C61.1423 2.7431 62.1844 1.73601 63.4468 1.05871C64.8315 0.339063 66.3839 -0.0213759 67.9539 0.0122164C69.4332 -0.0225742 70.8965 0.315833 72.201 0.994422C73.3868 1.63861 74.358 2.59911 75 3.76246C75.687 5.04502 76.0302 6.47518 75.9979 7.92076C75.9979 8.21095 75.9869 8.48419 75.9657 8.73242C75.9446 8.98065 75.9125 9.23602 75.8739 9.48425H63.4863C63.5739 10.4963 63.9699 11.46 64.6239 12.2523C65.0547 12.7126 65.586 13.0735 66.1788 13.3087C66.7717 13.5438 67.4111 13.6472 68.0504 13.6113C68.8284 13.6282 69.5997 13.4679 70.3026 13.1434C70.934 12.8411 71.4355 12.332 71.7186 11.7058H75.5477C75.0547 13.1446 74.1022 14.393 72.8287 15.2694C71.4052 16.1844 69.7229 16.6437 68.0173 16.5829L68.0155 16.582ZM67.8896 2.98205C67.2736 2.95705 66.6597 3.06785 66.0939 3.30615C65.5282 3.54444 65.0253 3.90405 64.6229 4.35803C64.0537 5.04289 63.6835 5.86327 63.5506 6.73407H71.8785C71.8427 5.77141 71.4799 4.84736 70.8466 4.10623C70.465 3.72436 70.0037 3.42642 69.4936 3.2325C68.9835 3.03858 68.4365 2.95317 67.8896 2.98205ZM20.6236 16.5829C19.5964 16.6074 18.5812 16.3645 17.6832 15.8793C16.8752 15.4264 16.2167 14.7593 15.7847 13.956C15.3363 13.1056 15.1098 12.1612 15.125 11.2058V0.324736H19.1791V10.3923C19.1193 11.2003 19.3912 11.9985 19.9354 12.6121C20.2207 12.8722 20.5577 13.0729 20.9257 13.2019C21.2937 13.3309 21.685 13.3854 22.0755 13.3622C22.8402 13.3833 23.5954 13.1931 24.2533 12.8138C24.9113 12.4344 25.445 11.8815 25.7924 11.2192C26.1743 10.5107 26.368 9.72059 26.3557 8.92082V0.324736H30.442V5.42774L28.6336 3.15795L27.3756 1.57571L27.1183 1.25247L27.077 1.27033L27.0357 1.28819C27.5484 3.57852 28.0143 5.82598 28.4654 8.00023V8.01094C29.0168 10.6727 29.5883 13.4256 30.2463 16.2686H26.4788V13.3006C25.9676 14.1961 25.2452 14.9611 24.3709 15.5328C23.2604 16.2443 21.9534 16.6106 20.6236 16.5829ZM7.65713 16.5829C6.62514 16.5941 5.59592 16.4771 4.59446 16.2347C3.74514 16.0279 2.94092 15.6747 2.22004 15.1918C1.57519 14.76 1.039 14.1922 0.651495 13.5309C0.271835 12.8518 0.0494834 12.1003 0 11.329H3.70038C3.73832 11.7057 3.86603 12.0685 4.07338 12.3889C4.28072 12.7093 4.56201 12.9783 4.89494 13.1747C5.73961 13.6285 6.69764 13.845 7.66172 13.7997C8.48096 13.8503 9.29885 13.6824 10.027 13.314C10.2747 13.1723 10.4786 12.9685 10.6173 12.7238C10.756 12.4792 10.8244 12.2028 10.8154 11.9237C10.8216 11.7232 10.7848 11.5237 10.7073 11.3378C10.6298 11.1519 10.5132 10.9838 10.3651 10.8442C9.86552 10.4757 9.27941 10.2339 8.65964 10.1405L6.0215 9.54675C4.54508 9.32023 3.15918 8.70997 2.01054 7.78057C1.58705 7.3951 1.25208 6.9271 1.02755 6.40717C0.80301 5.88724 0.693966 5.32711 0.707547 4.76341C0.695428 4.07846 0.845388 3.39996 1.14586 2.78025C1.45359 2.18395 1.90502 1.66871 2.46171 1.27837C3.89411 0.362724 5.59151 -0.0811665 7.30336 0.0122164C9.03427 -0.0680222 10.7483 0.374264 12.2102 1.27837C12.7972 1.66982 13.2877 2.18273 13.6465 2.78025C13.9952 3.38944 14.2025 4.06542 14.2539 4.76073H10.5535C10.5104 4.45763 10.3971 4.168 10.222 3.9137C10.0469 3.65941 9.8146 3.44709 9.5427 3.29278C8.82538 2.92628 8.01998 2.75359 7.21055 2.79275C6.48683 2.74969 5.76443 2.89552 5.11823 3.2151C4.89528 3.33875 4.71146 3.5194 4.58672 3.73742C4.46198 3.95544 4.4011 4.20251 4.41068 4.45179C4.41078 4.65617 4.46082 4.85762 4.55666 5.03955C4.65251 5.22148 4.79144 5.3787 4.96202 5.49828C5.51784 5.86027 6.14278 6.11016 6.7998 6.23315L9.63183 6.85819C11.0139 7.09806 12.2879 7.74194 13.2835 8.70384C14.0879 9.54315 14.5277 10.6519 14.5111 11.7987C14.5242 12.4982 14.3701 13.1911 14.0609 13.8229C13.746 14.427 13.2815 14.9456 12.7092 15.3319C11.1983 16.2453 9.43363 16.6823 7.65713 16.5829Z" fill="${fill}"/>
+      </svg>`;
+    }
+
+    const icons = {
+      mail: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
+      lock: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>`,
+      eye: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>`,
+      eyeOff: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>`,
+      arrowRight: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
+      alert: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>`,
+      checkCircle: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>`,
+      search: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+      plus: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>`,
+      copy: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`,
+    };
+
+    // =========================================================================
+    // SEED DATA (100% ALIGNED WITH DATA_AND_RULE_CONTRACTS.md & US-01..US-17)
+    // =========================================================================
+    const ROLE_MAPPINGS = [
+      { subject: 'Software Engineer', github: 'engineering', workspace: 'workspace:engineering', jira: 'jira-developers (Sprint 2)' },
+      { subject: 'QA Engineer', github: 'qa', workspace: 'workspace:qa', jira: 'jira-qa (Sprint 2)' },
+      { subject: 'Product Manager', github: 'product', workspace: 'workspace:product', jira: 'jira-product (Sprint 2)' },
+    ];
+
+    const CONNECTORS = [
+      {
+        id: 'github_org',
+        display_name: 'Real GitHub Organization',
+        connector_kind: 'REAL_API',
+        status: 'ENABLED',
+        target: 'github.com/surge-lifecycle-sandbox',
+        sprint: 'Sprint 1 · Live REST API',
+        subscribed_events: ['employee.hired', 'employee.role_changed', 'employee.team_moved', 'employee.exited'],
+      },
+      {
+        id: 'mock_workspace',
+        display_name: 'Mock Workspace Sandbox',
+        connector_kind: 'MOCK',
+        status: 'ENABLED',
+        target: 'Internal Deterministic Adapter',
+        sprint: 'Sprint 1 · Active Sandbox',
+        subscribed_events: ['employee.hired', 'employee.role_changed', 'employee.team_moved', 'employee.exited'],
+      },
+      {
+        id: 'jira_cloud',
+        display_name: 'Real Jira Cloud Groups',
+        connector_kind: 'REAL_API',
+        status: 'DISABLED',
+        target: 't12thejana.atlassian.net · REST v3',
+        sprint: 'Sprint 2 · Planned',
+        subscribed_events: ['employee.hired', 'employee.role_changed', 'employee.team_moved', 'employee.exited'],
+      },
+      {
+        id: 'mock_payroll',
+        display_name: 'Mock Payroll Profile Sync',
+        connector_kind: 'MOCK',
+        status: 'DISABLED',
+        target: 'Eligibility Profile Only (No Salary Math)',
+        sprint: 'Sprint 2 · Planned',
+        subscribed_events: ['employee.hired', 'employee.exited'],
+      },
+    ];
+
+    const state = {
+      screen: 'login', // login | forgot | reset | change-pw | hr-directory | hr-hire | hr-detail | it-deliveries | it-connectors | it-sandbox
+      persona: 'HR', // HR | IT_ADMIN
+      loginError: true, // Defaults to matching the uploaded Surge error reference!
+      loginEmail: 'nimali.perera@example.com',
+      loginPassword: '••••••••••••••',
+      showPassword: false,
+      passwordUpdatedBanner: false,
+      forPasswordChange: false,
+      forgotSentEmail: '',
+
+      // HR state
+      hrSearch: '',
+      hrStatusFilter: 'ALL',
+      selectedEmployeeId: 'e1a84b10-9c22-4a61-8f01-92d10a11b001',
+      hrNotice: '',
+      exitModalOpen: false,
+
+      // IT state
+      itStatusFilter: 'ALL',
+      itConnectorFilter: 'ALL',
+      itQuery: '',
+      selectedDeliveryId: 'del-9002',
+      demoMode: false,
+      dupFeedback: {},
+      sandboxQuery: '',
+
+      // Prototype UI controls
+      dockHidden: false,
+      specDrawerOpen: false,
+      copiedValue: '',
+
+      // Live in-memory records
+      employees: [
+        {
+          id: 'e1a84b10-9c22-4a61-8f01-92d10a11b001',
+          employee_code: 'EMP-1001',
+          full_name: 'Amaya Bandara',
+          work_email: 'amaya.bandara@surge-demo.test',
+          job_role: 'Software Engineer',
+          department_team: 'Engineering',
+          github_username: 'amaya-bandara-dev',
+          manager_id: 'e1a84b10-9c22-4a61-8f01-92d10a11b004',
+          manager_name: 'Roshan Jayawardena',
+          employment_status: 'ACTIVE',
+          start_date: '2026-12-08',
+          leave_start_date: null,
+          exit_date: null,
+          sequence_version: 1,
+          phase: 'ONBOARDING',
+          platforms: [
+            { connector_id: 'github_org', connector_name: 'Real GitHub Organization', status: 'COMPLETE', hint: 'Day-one account and mapped team (engineering) confirmed.' },
+            { connector_id: 'mock_workspace', connector_name: 'Mock Workspace Sandbox', status: 'COMPLETE', hint: 'Day-one account and mapped grant (workspace:engineering) confirmed.' },
+          ],
+        },
+        {
+          id: 'e1a84b10-9c22-4a61-8f01-92d10a11b002',
+          employee_code: 'EMP-1002',
+          full_name: 'Kasun Wickramasinghe',
+          work_email: 'kasun.w@surge-demo.test',
+          job_role: 'QA Engineer',
+          department_team: 'QA',
+          github_username: 'kasun-qa-surge',
+          manager_id: 'e1a84b10-9c22-4a61-8f01-92d10a11b004',
+          manager_name: 'Roshan Jayawardena',
+          employment_status: 'ACTIVE',
+          start_date: '2026-12-12',
+          leave_start_date: null,
+          exit_date: null,
+          sequence_version: 1,
+          phase: 'ONBOARDING',
+          platforms: [
+            { connector_id: 'github_org', connector_name: 'Real GitHub Organization', status: 'PENDING', hint: 'Invitation queued — awaiting GitHub organization acceptance (PENDING_INVITE).' },
+            { connector_id: 'mock_workspace', connector_name: 'Mock Workspace Sandbox', status: 'COMPLETE', hint: 'Day-one account and mapped grant (workspace:qa) confirmed.' },
+          ],
+        },
+        {
+          id: 'e1a84b10-9c22-4a61-8f01-92d10a11b003',
+          employee_code: 'EMP-1003',
+          full_name: 'Tharindu Senanayake',
+          work_email: 'tharindu.s@surge-demo.test',
+          job_role: 'Product Manager',
+          department_team: 'Product',
+          github_username: 'tharindu-unverified-handle',
+          manager_id: 'e1a84b10-9c22-4a61-8f01-92d10a11b004',
+          manager_name: 'Roshan Jayawardena',
+          employment_status: 'ACTIVE',
+          start_date: '2026-12-13',
+          leave_start_date: null,
+          exit_date: null,
+          sequence_version: 1,
+          phase: 'ONBOARDING',
+          platforms: [
+            { connector_id: 'github_org', connector_name: 'Real GitHub Organization', status: 'FAILED', hint: 'Sync failed — refer EMP-1003 to IT Admin Delivery Inspector.' },
+            { connector_id: 'mock_workspace', connector_name: 'Mock Workspace Sandbox', status: 'COMPLETE', hint: 'Day-one account and mapped grant (workspace:product) confirmed.' },
+          ],
+        },
+        {
+          id: 'e1a84b10-9c22-4a61-8f01-92d10a11b004',
+          employee_code: 'EMP-1004',
+          full_name: 'Roshan Jayawardena',
+          work_email: 'roshan.j@surge-demo.test',
+          job_role: 'Engineering Manager',
+          department_team: 'Engineering',
+          github_username: 'roshan-surge',
+          manager_id: null,
+          manager_name: null,
+          employment_status: 'ACTIVE',
+          start_date: '2026-11-24',
+          leave_start_date: null,
+          exit_date: null,
+          sequence_version: 1,
+          phase: 'ONBOARDING',
+          platforms: [
+            { connector_id: 'github_org', connector_name: 'Real GitHub Organization', status: 'COMPLETE', hint: 'Day-one account and mapped team (engineering) confirmed.' },
+            { connector_id: 'mock_workspace', connector_name: 'Mock Workspace Sandbox', status: 'COMPLETE', hint: 'Day-one account and mapped grant (workspace:engineering) confirmed.' },
+          ],
+        },
+        {
+          id: 'e1a84b10-9c22-4a61-8f01-92d10a11b005',
+          employee_code: 'EMP-1005',
+          full_name: 'Nimali Perera',
+          work_email: 'nimali.perera@surge-demo.test',
+          job_role: 'Software Engineer',
+          department_team: 'Engineering',
+          github_username: 'nimali-dev',
+          manager_id: 'e1a84b10-9c22-4a61-8f01-92d10a11b004',
+          manager_name: 'Roshan Jayawardena',
+          employment_status: 'EXITED',
+          start_date: '2026-11-21',
+          leave_start_date: null,
+          exit_date: '2026-12-10',
+          sequence_version: 2,
+          phase: 'OFFBOARDING',
+          platforms: [
+            { connector_id: 'github_org', connector_name: 'Real GitHub Organization', status: 'COMPLETE', hint: 'Managed org/team access revoked and verified.' },
+            { connector_id: 'mock_workspace', connector_name: 'Mock Workspace Sandbox', status: 'COMPLETE', hint: 'Mock Workspace account deactivated and grants revoked.' },
+          ],
+        },
+      ],
+
+      deliveries: [
+        {
+          id: 'del-9001',
+          event_id: '7f41e820-6b4d-4d02-a319-c5a1892e4103',
+          connector_id: 'github_org',
+          connector_name: 'Real GitHub Organization',
+          operation_action: 'INVITE_TO_TEAM',
+          delivery_status: 'FAILED',
+          http_status: 404,
+          attempt_count: 1,
+          timestamp: '2026-12-14T09:42:18Z',
+          sanitized_error: 'GitHub username "tharindu-unverified-handle" could not be resolved in surge-lifecycle-sandbox (HTTP 404). Verify handle in HR record.',
+          observed_access: [],
+          event: {
+            event_id: '7f41e820-6b4d-4d02-a319-c5a1892e4103',
+            event_type: 'employee.hired',
+            schema_version: '1.0',
+            sequence_version: 1,
+            occurred_at: '2026-12-14T09:42:14Z',
+            employee_id: 'e1a84b10-9c22-4a61-8f01-92d10a11b003',
+            idempotency_key: 'emp:e1a84b10-9c22-4a61-8f01-92d10a11b003:seq:1:employee.hired',
+            payload: {
+              employee_code: 'EMP-1003',
+              full_name: 'Tharindu Senanayake',
+              work_email: 'tharindu.s@surge-demo.test',
+              github_username: 'tharindu-unverified-handle',
+              job_role: 'Product Manager',
+              department_team: 'Product',
+            },
+          },
+        },
+        {
+          id: 'del-9002',
+          event_id: '92c1b410-18ae-490c-b6e2-814d02af9012',
+          connector_id: 'github_org',
+          connector_name: 'Real GitHub Organization',
+          operation_action: 'INVITE_TO_TEAM',
+          delivery_status: 'SUCCEEDED',
+          http_status: 201,
+          attempt_count: 1,
+          timestamp: '2026-12-14T09:15:04Z',
+          sanitized_error: null,
+          observed_access: [{ grant_name: 'github:qa', observed_state: 'PENDING_INVITE' }],
+          event: {
+            event_id: '92c1b410-18ae-490c-b6e2-814d02af9012',
+            event_type: 'employee.hired',
+            schema_version: '1.0',
+            sequence_version: 1,
+            occurred_at: '2026-12-14T09:15:01Z',
+            employee_id: 'e1a84b10-9c22-4a61-8f01-92d10a11b002',
+            idempotency_key: 'emp:e1a84b10-9c22-4a61-8f01-92d10a11b002:seq:1:employee.hired',
+            payload: {
+              employee_code: 'EMP-1002',
+              full_name: 'Kasun Wickramasinghe',
+              work_email: 'kasun.w@surge-demo.test',
+              github_username: 'kasun-qa-surge',
+              job_role: 'QA Engineer',
+              department_team: 'QA',
+            },
+          },
+        },
+        {
+          id: 'del-9003',
+          event_id: '92c1b410-18ae-490c-b6e2-814d02af9012',
+          connector_id: 'mock_workspace',
+          connector_name: 'Mock Workspace Sandbox',
+          operation_action: 'PROVISION_GRANT',
+          delivery_status: 'SUCCEEDED',
+          http_status: 200,
+          attempt_count: 1,
+          timestamp: '2026-12-14T09:15:02Z',
+          sanitized_error: null,
+          observed_access: [{ grant_name: 'workspace:qa', observed_state: 'ACTIVE' }],
+          event: {
+            event_id: '92c1b410-18ae-490c-b6e2-814d02af9012',
+            event_type: 'employee.hired',
+            schema_version: '1.0',
+            sequence_version: 1,
+            occurred_at: '2026-12-14T09:15:01Z',
+            employee_id: 'e1a84b10-9c22-4a61-8f01-92d10a11b002',
+            idempotency_key: 'emp:e1a84b10-9c22-4a61-8f01-92d10a11b002:seq:1:employee.hired',
+            payload: {
+              employee_code: 'EMP-1002',
+              full_name: 'Kasun Wickramasinghe',
+              work_email: 'kasun.w@surge-demo.test',
+              github_username: 'kasun-qa-surge',
+              job_role: 'QA Engineer',
+              department_team: 'QA',
+            },
+          },
+        },
+        {
+          id: 'del-9004',
+          event_id: '33a70f19-0e94-41bf-9b7a-6120c994a805',
+          connector_id: 'github_org',
+          connector_name: 'Real GitHub Organization',
+          operation_action: 'REVOKE_MEMBERSHIP',
+          delivery_status: 'SUCCEEDED',
+          http_status: 204,
+          attempt_count: 1,
+          timestamp: '2026-12-10T16:28:11Z',
+          sanitized_error: null,
+          observed_access: [{ grant_name: 'github:engineering', observed_state: 'REVOKED' }],
+          event: {
+            event_id: '33a70f19-0e94-41bf-9b7a-6120c994a805',
+            event_type: 'employee.exited',
+            schema_version: '1.0',
+            sequence_version: 2,
+            occurred_at: '2026-12-10T16:28:09Z',
+            employee_id: 'e1a84b10-9c22-4a61-8f01-92d10a11b005',
+            idempotency_key: 'emp:e1a84b10-9c22-4a61-8f01-92d10a11b005:seq:2:employee.exited',
+            payload: {
+              employee_code: 'EMP-1005',
+              full_name: 'Nimali Perera',
+              work_email: 'nimali.perera@surge-demo.test',
+              github_username: 'nimali-dev',
+              exit_date: '2026-12-10',
+            },
+          },
+        },
+        {
+          id: 'del-9005',
+          event_id: '11d49c88-44b1-4b23-85f0-08e4a71c2201',
+          connector_id: 'github_org',
+          connector_name: 'Real GitHub Organization',
+          operation_action: 'INVITE_TO_TEAM',
+          delivery_status: 'SUCCEEDED',
+          http_status: 200,
+          attempt_count: 1,
+          timestamp: '2026-12-08T08:30:19Z',
+          sanitized_error: null,
+          observed_access: [{ grant_name: 'github:engineering', observed_state: 'ACTIVE' }],
+          event: {
+            event_id: '11d49c88-44b1-4b23-85f0-08e4a71c2201',
+            event_type: 'employee.hired',
+            schema_version: '1.0',
+            sequence_version: 1,
+            occurred_at: '2026-12-08T08:30:15Z',
+            employee_id: 'e1a84b10-9c22-4a61-8f01-92d10a11b001',
+            idempotency_key: 'emp:e1a84b10-9c22-4a61-8f01-92d10a11b001:seq:1:employee.hired',
+            payload: {
+              employee_code: 'EMP-1001',
+              full_name: 'Amaya Bandara',
+              work_email: 'amaya.bandara@surge-demo.test',
+              github_username: 'amaya-bandara-dev',
+              job_role: 'Software Engineer',
+              department_team: 'Engineering',
+            },
+          },
+        },
+      ],
+
+      sandboxAccounts: [
+        { employee_id: 'e1a84b10-9c22-4a61-8f01-92d10a11b001', employee_code: 'EMP-1001', full_name: 'Amaya Bandara', work_email: 'amaya.bandara@surge-demo.test', account_status: 'ACTIVE', grants: [{ grant_name: 'workspace:engineering', grant_status: 'ACTIVE' }] },
+        { employee_id: 'e1a84b10-9c22-4a61-8f01-92d10a11b002', employee_code: 'EMP-1002', full_name: 'Kasun Wickramasinghe', work_email: 'kasun.w@surge-demo.test', account_status: 'ACTIVE', grants: [{ grant_name: 'workspace:qa', grant_status: 'ACTIVE' }] },
+        { employee_id: 'e1a84b10-9c22-4a61-8f01-92d10a11b003', employee_code: 'EMP-1003', full_name: 'Tharindu Senanayake', work_email: 'tharindu.s@surge-demo.test', account_status: 'ACTIVE', grants: [{ grant_name: 'workspace:product', grant_status: 'ACTIVE' }] },
+        { employee_id: 'e1a84b10-9c22-4a61-8f01-92d10a11b004', employee_code: 'EMP-1004', full_name: 'Roshan Jayawardena', work_email: 'roshan.j@surge-demo.test', account_status: 'ACTIVE', grants: [{ grant_name: 'workspace:engineering', grant_status: 'ACTIVE' }] },
+        { employee_id: 'e1a84b10-9c22-4a61-8f01-92d10a11b005', employee_code: 'EMP-1005', full_name: 'Nimali Perera', work_email: 'nimali.perera@surge-demo.test', account_status: 'DEACTIVATED', grants: [{ grant_name: 'workspace:engineering', grant_status: 'REVOKED' }] },
+      ],
+    };
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    const STATUS_MAP = {
+      ACTIVE: ['Active', 'ok'],
+      COMPLETE: ['Complete', 'ok'],
+      SUCCEEDED: ['Succeeded', 'ok'],
+      ENABLED: ['Enabled', 'ok'],
+      PENDING: ['Pending', 'warn'],
+      PENDING_INVITE: ['Pending invite', 'warn'],
+      ON_LEAVE: ['On leave', 'warn'],
+      PROCESSING: ['Processing', 'warn'],
+      FAILED: ['Failed', 'err'],
+      SUPERSEDED: ['Superseded', 'info'],
+      EXITED: ['Exited', 'neutral'],
+      REVOKED: ['Revoked', 'neutral'],
+      DEACTIVATED: ['Deactivated', 'neutral'],
+      DISABLED: ['Sprint 2 · Disabled', 'neutral'],
+    };
+
+    function badgeHtml(status) {
+      const [label, tone] = STATUS_MAP[status] || [status, 'neutral'];
+      return `<span class="badge ${tone}"><span class="badge-dot"></span>${esc(label)}</span>`;
+    }
+
+    function initials(name) {
+      return String(name || 'EL').trim().split(/\s+/).slice(0, 2).map((p) => p[0]?.toUpperCase() || '').join('');
+    }
+
+    function shortUuid(val) {
+      if (!val || val.length <= 16) return val || '—';
+      return `${val.slice(0, 8)}…${val.slice(-4)}`;
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function copyChipHtml(val) {
+      const copied = state.copiedValue === val;
+      return `<button type="button" class="copy-chip" data-copy="${esc(val)}" title="Copy ${esc(val)}">
+        <span>${esc(shortUuid(val))}</span>
+        <span>${copied ? 'Copied' : icons.copy}</span>
+      </button>`;
+    }
+
+    function syntaxHighlightJson(obj) {
+      const raw = JSON.stringify(obj, null, 2);
+      return esc(raw).replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, (match) => {
+        if (/^"/.test(match)) {
+          if (/:$/.test(match)) return `<span class="json-key">${match}</span>`;
+          return `<span class="json-str">${match}</span>`;
+        }
+        if (/null/.test(match)) return `<span class="json-null">${match}</span>`;
+        return `<span class="json-num">${match}</span>`;
+      });
+    }
+
+    function makeUuid() {
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+        const r = Math.random() * 16 | 0;
+        const v = c === 'x' ? r : (r & 0x3 | 0x8);
+        return v.toString(16);
+      });
+    }
+
+    function roleToTeamSlug(role) {
+      const r = String(role || '').toLowerCase();
+      if (r.includes('qa')) return 'qa';
+      if (r.includes('product')) return 'product';
+      return 'engineering';
+    }
+
+    // =========================================================================
+    // AUTH SCREENS (DARK OBSIDIAN + FOLDED CRIMSON GLASS)
+    // =========================================================================
+    function renderAuthShell(cardHtml, footerLinkHtml) {
+      return `
+        <div class="surge-auth">
+          <div class="surge-auth-backdrop" aria-hidden="true"></div>
+          <header class="auth-topbar">
+            <div class="auth-brand" data-nav="login">
+              ${surgeLogoSvg('#FFFFFF', 92)}
+              <span class="auth-brand-divider" aria-hidden="true"></span>
+              <span class="auth-brand-title">Employee Lifecycle Hub</span>
+            </div>
+          </header>
+
+          <main class="auth-main">
+            <aside class="auth-hero">
+              <h2>
+                <span style="display:block;">Employee</span>
+                Lifecycle Hub
+              </h2>
+              <p>Manage employee records and automate platform access as people join, move, and leave.</p>
+            </aside>
+
+            <div class="auth-card-column">
+              <section class="surge-glass-card">
+                ${cardHtml}
+              </section>
+              ${footerLinkHtml ? `<div class="glass-footer-link">${footerLinkHtml}</div>` : ''}
+            </div>
+          </main>
+        </div>
+      `;
+    }
+
+    function renderLoginScreen() {
+      const card = `
+        <h1>Sign in</h1>
+        <p class="surge-glass-sub">${
+          state.forPasswordChange
+            ? 'Sign in to verify your identity before changing your password.'
+            : 'Use your work account to access the hub.'
+        }</p>
+
+        ${state.passwordUpdatedBanner ? `
+          <div class="glass-alert-ok" role="status">
+            <span style="flex-shrink:0;margin-top:1px;">${icons.checkCircle}</span>
+            <span>Password updated. Prior sessions were invalidated — sign in with your new password.</span>
+          </div>
+        ` : ''}
+
+        ${state.loginError ? `
+          <div class="glass-alert-error" role="alert">
+            <span style="flex-shrink:0;margin-top:1px;">${icons.alert}</span>
+            <span>We couldn't sign you in. Check your email and password and try again.</span>
+          </div>
+        ` : ''}
+
+        <form id="login-form" class="glass-form">
+          <div class="glass-field">
+            <label class="glass-label" for="login-email">Work email</label>
+            <div class="glass-input-wrap">
+              <span class="glass-input-icon">${icons.mail}</span>
+              <input id="login-email" name="email" type="email" class="glass-input" value="${esc(state.loginEmail)}" placeholder="name@surge-demo.test" required />
+            </div>
+          </div>
+
+          <div class="glass-field">
+            <div class="glass-label-row">
+              <label class="glass-label" for="login-password">Password</label>
+              <button type="button" class="glass-link" data-nav="forgot">Forgot password?</button>
+            </div>
+            <div class="glass-input-wrap">
+              <span class="glass-input-icon">${icons.lock}</span>
+              <input id="login-password" name="password" type="${state.showPassword ? 'text' : 'password'}" class="glass-input" value="${esc(state.loginPassword)}" required />
+              <button type="button" class="glass-eye-btn" id="toggle-pw" aria-label="Toggle password visibility">
+                ${state.showPassword ? icons.eyeOff : icons.eye}
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="glass-cta">
+            <span>${state.forPasswordChange ? 'Sign in and continue' : 'Sign in'}</span>
+            <span class="glass-cta-arrow">${icons.arrowRight}</span>
+          </button>
+        </form>
+
+        <div class="glass-quick-roles">
+          <span style="font-size:11.5px;color:#CFB6BB;font-weight:600;">Quick demo entry:</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="glass-role-chip" data-quick-login="HR">HR · Nadeesha →</button>
+            <button type="button" class="glass-role-chip" data-quick-login="IT_ADMIN">IT Admin · Kavindu →</button>
+          </div>
+        </div>
+      `;
+
+      const footer = state.forPasswordChange
+        ? `<button type="button" class="glass-link" id="back-normal-login">Back to sign in</button>`
+        : `<button type="button" class="glass-link" id="open-change-pw-entry">Change password</button>`;
+
+      return renderAuthShell(card, footer);
+    }
+
+    function renderForgotScreen() {
+      const card = `
+        <h1>Forgot password?</h1>
+        <p class="surge-glass-sub">Enter your work email and we'll send a one-time recovery link if the account is registered.</p>
+
+        ${state.forgotSentEmail ? `
+          <div class="glass-alert-ok" role="status">
+            <span style="flex-shrink:0;margin-top:1px;">${icons.checkCircle}</span>
+            <div>
+              <div>If <strong>${esc(state.forgotSentEmail)}</strong> matches a hub account, a one-time reset link has been dispatched (identical neutral response · US-03).</div>
+              <div style="margin-top:10px;">
+                <button type="button" class="glass-role-chip" data-nav="reset">Open simulated email reset link (US-04) →</button>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+
+        <form id="forgot-form" class="glass-form">
+          <div class="glass-field">
+            <label class="glass-label" for="forgot-email">Work email</label>
+            <div class="glass-input-wrap">
+              <span class="glass-input-icon">${icons.mail}</span>
+              <input id="forgot-email" name="email" type="email" class="glass-input" value="${esc(state.forgotSentEmail || 'nadeesha.perera@surge-demo.test')}" required />
+            </div>
+          </div>
+          <button type="submit" class="glass-cta">
+            <span>Send reset link</span>
+            <span class="glass-cta-arrow">${icons.arrowRight}</span>
+          </button>
+        </form>
+      `;
+      return renderAuthShell(card, `<button type="button" class="glass-link" data-nav="login">Back to sign in</button>`);
+    }
+
+    function renderResetScreen(isChange = false) {
+      const title = isChange ? 'Change password' : 'Reset password';
+      const sub = isChange
+        ? 'Verify your current credentials before setting a new hub password (US-05).'
+        : 'Choose a strong new password. Submitting invalidates this single-use link and prior sessions (US-04).';
+
+      const card = `
+        <h1>${title}</h1>
+        <p class="surge-glass-sub">${sub}</p>
+
+        <form id="pw-update-form" class="glass-form">
+          ${isChange ? `
+            <div class="glass-field">
+              <label class="glass-label" for="cur-pw">Current password</label>
+              <div class="glass-input-wrap">
+                <span class="glass-input-icon">${icons.lock}</span>
+                <input id="cur-pw" name="current" type="password" class="glass-input" value="SurgeDemo2026!" required />
+              </div>
+            </div>
+          ` : ''}
+          <div class="glass-field">
+            <label class="glass-label" for="new-pw">New password</label>
+            <div class="glass-input-wrap">
+              <span class="glass-input-icon">${icons.lock}</span>
+              <input id="new-pw" name="newPw" type="password" class="glass-input" placeholder="At least 12 characters" value="SurgeHub#2026Secure" minlength="12" required />
+            </div>
+            <div class="pw-rules">
+              <span class="pw-rule met">✓ Minimum 12 characters (max 72 UTF-8 bytes)</span>
+              <span class="pw-rule met">✓ Single-use token bound to work email · prior sessions revoked</span>
+            </div>
+          </div>
+          <div class="glass-field">
+            <label class="glass-label" for="conf-pw">Confirm new password</label>
+            <div class="glass-input-wrap">
+              <span class="glass-input-icon">${icons.lock}</span>
+              <input id="conf-pw" name="confirm" type="password" class="glass-input" value="SurgeHub#2026Secure" minlength="12" required />
+            </div>
+          </div>
+          <button type="submit" class="glass-cta">
+            <span>${isChange ? 'Update password' : 'Save new password'}</span>
+            <span class="glass-cta-arrow">${icons.arrowRight}</span>
+          </button>
+        </form>
+      `;
+
+      const footer = isChange
+        ? `<button type="button" class="glass-link" data-nav="${state.persona === 'IT_ADMIN' ? 'it-deliveries' : 'hr-directory'}">Back to workspace</button>`
+        : `<button type="button" class="glass-link" data-nav="login">Back to sign in</button>`;
+      return renderAuthShell(card, footer);
+    }
+
+    // =========================================================================
+    // LIGHT EDITORIAL WORKSPACE TOPBAR
+    // =========================================================================
+    function renderWorkspaceShell(contentHtml) {
+      const isHR = state.persona === 'HR';
+      const user = isHR
+        ? { name: 'Nadeesha Perera', email: 'nadeesha.perera@surge-demo.test', role: 'HR Officer', home: 'hr-directory' }
+        : { name: 'Kavindu Silva', email: 'kavindu.silva@surge-demo.test', role: 'IT Admin', home: 'it-deliveries' };
+
+      const navItems = isHR
+        ? [
+            ['hr-directory', 'Employee directory', state.screen === 'hr-directory' || state.screen === 'hr-detail'],
+            ['hr-hire', '+ Register new hire', state.screen === 'hr-hire'],
+          ]
+        : [
+            ['it-deliveries', 'Delivery inspector', state.screen === 'it-deliveries'],
+            ['it-connectors', 'Configured connectors', state.screen === 'it-connectors'],
+            ['it-sandbox', 'Mock Workspace Sandbox', state.screen === 'it-sandbox'],
+          ];
+
+      return `
+        <div class="workspace-shell">
+          <header class="surge-topbar">
+            <div class="surge-topbar-inner">
+              <div class="ws-brand-cluster">
+                <a class="ws-brand" data-nav="${user.home}">
+                  ${surgeLogoSvg('#D91B25', 78)}
+                  <span class="ws-brand-sep"></span>
+                  <div class="ws-brand-text">
+                    <span class="ws-brand-name">Employee Lifecycle Hub</span>
+                    <span class="ws-brand-sub">Surge Global · Event-Driven Outbox</span>
+                  </div>
+                </a>
+                <nav class="ws-nav" aria-label="Workspace navigation">
+                  ${navItems.map(([target, label, active]) => `
+                    <button type="button" class="ws-nav-btn ${active ? 'active' : ''}" data-nav="${target}">${label}</button>
+                  `).join('')}
+                </nav>
+              </div>
+
+              <div class="ws-right-cluster">
+                ${!isHR ? `
+                  <label class="demo-toggle ${state.demoMode ? 'on' : ''}" title="Reveal row-level US-15 duplicate delivery triggers">
+                    <input type="checkbox" id="qa-demo-toggle" ${state.demoMode ? 'checked' : ''} />
+                    <span>QA / Demo Mode</span>
+                  </label>
+                ` : ''}
+
+                <div class="user-chip">
+                  <span class="avatar sm ${isHR ? '' : 'red'}">${initials(user.name)}</span>
+                  <div class="user-chip-meta">
+                    <div class="user-chip-top">
+                      <span class="user-chip-name">${user.name}</span>
+                      <span class="role-tag ${isHR ? '' : 'it'}">${user.role}</span>
+                    </div>
+                    <div class="user-chip-sub">
+                      <span>${user.email}</span>
+                      <span>·</span>
+                      <button type="button" class="inline-link-btn" data-nav="change-pw">Change password</button>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="button" class="btn btn-secondary btn-sm" id="sign-out-btn">Sign out</button>
+              </div>
+            </div>
+          </header>
+
+          <main class="ws-main">
+            ${contentHtml}
+          </main>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SETUP PROGRESS COMPONENT (US-17)
+    // =========================================================================
+    function renderSetupProgress(emp, compact = false) {
+      const completed = emp.platforms.filter((p) => p.status === 'COMPLETE').length;
+      const failed = emp.platforms.filter((p) => p.status === 'FAILED').length;
+      const pct = Math.round((completed / emp.platforms.length) * 100);
+      const title = emp.phase === 'OFFBOARDING' ? 'Offboarding progress' : 'Onboarding progress';
+      const fillClass = failed > 0 ? 'failed' : pct === 100 ? 'complete' : '';
+
+      return `
+        <div style="display:grid;gap:12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div style="${compact ? 'font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);' : 'font-family:var(--font-display);font-size:18px;font-weight:700;'}">${title}</div>
+              ${!compact ? `<div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">Role-safe platform sync summary (US-17)</div>` : ''}
+            </div>
+            <span class="live-pulse"><span class="pulse-dot"></span>Live · 3s</span>
+          </div>
+
+          <div style="display:grid;gap:6px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;">
+              <span style="color:var(--ink-secondary);">${completed} of ${emp.platforms.length} platforms complete</span>
+              <span style="color:${failed > 0 ? 'var(--surge-red)' : pct === 100 ? 'var(--ok-text)' : 'var(--warn-text)'};">
+                ${failed > 0 ? `${failed} needs IT follow-up` : `${pct}%`}
+              </span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill ${fillClass}" style="width:${Math.max(pct, failed > 0 ? 100 : 12)}%;"></div>
+            </div>
+          </div>
+
+          <div style="display:grid;gap:8px;">
+            ${emp.platforms.map((p) => `
+              <div class="platform-row">
+                <div style="min-width:0;">
+                  <div style="font-size:13px;font-weight:700;color:var(--ink-primary);">${esc(p.connector_name)}</div>
+                  <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;line-height:1.4;">${esc(p.hint)}</div>
+                </div>
+                ${badgeHtml(p.status)}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // HR SCREEN 1: EMPLOYEE DIRECTORY + MASTER-DETAIL INSPECTOR (US-07, US-17)
+    // =========================================================================
+    function renderHrDirectory() {
+      const all = state.employees;
+      const activeCount = all.filter((e) => e.employment_status === 'ACTIVE').length;
+      const leaveCount = all.filter((e) => e.employment_status === 'ON_LEAVE').length;
+      const exitedCount = all.filter((e) => e.employment_status === 'EXITED').length;
+
+      const filtered = all.filter((e) => {
+        if (state.hrStatusFilter !== 'ALL' && e.employment_status !== state.hrStatusFilter) return false;
+        if (state.hrSearch.trim()) {
+          const q = state.hrSearch.trim().toLowerCase();
+          return [e.full_name, e.work_email, e.employee_code, e.job_role, e.department_team].join(' ').toLowerCase().includes(q);
+        }
+        return true;
+      });
+
+      const selected = filtered.find((e) => e.id === state.selectedEmployeeId) || filtered[0] || null;
+      if (selected) state.selectedEmployeeId = selected.id;
+
+      const html = `
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">HR System of Record · Single Source of Truth</div>
+            <h1 class="page-title">Employee directory</h1>
+            <p class="page-desc">Search authoritative employee records, register new hires, and monitor real-time platform provisioning across GitHub and Workspace.</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-nav="hr-hire">${icons.plus} Register new hire</button>
+        </div>
+
+        ${state.hrNotice ? `
+          <div class="notice-banner ok" role="status">
+            <span>${esc(state.hrNotice)}</span>
+            <button type="button" class="inline-link-btn" style="color:var(--ok-text);" id="dismiss-hr-notice">Dismiss</button>
+          </div>
+        ` : ''}
+
+        <div class="kpi-grid">
+          <div class="kpi-card accent">
+            <div class="kpi-label">Authoritative Records</div>
+            <div class="kpi-value">${all.length}</div>
+            <div class="kpi-hint">PostgreSQL source of truth</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Active Staff</div>
+            <div class="kpi-value ok">${activeCount}</div>
+            <div class="kpi-hint">Provisioned &amp; onboarding</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">On Leave</div>
+            <div class="kpi-value warn">${leaveCount}</div>
+            <div class="kpi-hint">Active leave transitions</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Exited Staff</div>
+            <div class="kpi-value">${exitedCount}</div>
+            <div class="kpi-hint">Managed access revoked</div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            ${icons.search}
+            <input type="search" id="hr-search-input" class="input" placeholder="Search by name, email, or EMP code…" value="${esc(state.hrSearch)}" />
+          </div>
+          <div class="pill-group" role="group" aria-label="Filter by status">
+            ${[
+              ['ALL', `All (${all.length})`],
+              ['ACTIVE', `Active (${activeCount})`],
+              ['ON_LEAVE', `On leave (${leaveCount})`],
+              ['EXITED', `Exited (${exitedCount})`],
+            ].map(([k, lbl]) => `
+              <button type="button" class="filter-pill ${state.hrStatusFilter === k ? 'active' : ''}" data-hr-filter="${k}">${lbl}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="split-12">
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="data-table" aria-label="Employee directory">
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+                    <th>Role &amp; department</th>
+                    <th>Version</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filtered.length === 0 ? `
+                    <tr><td colspan="4" style="text-align:center;padding:36px;color:var(--ink-muted);">No employee records match your filter.</td></tr>
+                  ` : filtered.map((emp) => `
+                    <tr class="clickable ${selected?.id === emp.id ? 'selected' : ''}" data-select-emp="${emp.id}">
+                      <td>
+                        <div style="display:flex;align-items:center;gap:12px;">
+                          <span class="avatar sm ${emp.employment_status === 'EXITED' ? '' : ''}" style="${emp.employment_status === 'EXITED' ? 'background:#71717A;' : ''}">${initials(emp.full_name)}</span>
+                          <div style="min-width:0;">
+                            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                              <button type="button" class="inline-link-btn" style="color:var(--ink-primary);font-weight:700;font-size:13.5px;" data-open-emp="${emp.id}">${esc(emp.full_name)}</button>
+                              <span class="code-tag">${esc(emp.employee_code)}</span>
+                            </div>
+                            <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">${esc(emp.work_email)}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <div style="font-weight:600;color:var(--ink-primary);">${esc(emp.job_role)}</div>
+                        <div style="font-size:12px;color:var(--ink-muted);">${esc(emp.department_team)}</div>
+                      </td>
+                      <td><span class="seq-pill">Seq v${emp.sequence_version}</span></td>
+                      <td>${badgeHtml(emp.employment_status)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="inspector-sticky">
+            ${selected ? `
+              <div class="card card-pad" style="display:grid;gap:18px;">
+                <div style="display:flex;align-items:flex-start;gap:13px;padding-bottom:16px;border-bottom:1px solid var(--border);">
+                  <span class="avatar lg ${selected.employment_status === 'EXITED' ? '' : 'red'}" style="${selected.employment_status === 'EXITED' ? 'background:#52525B;' : ''}">${initials(selected.full_name)}</span>
+                  <div style="min-width:0;flex:1;">
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                      <h2 style="font-size:19px;font-weight:700;">${esc(selected.full_name)}</h2>
+                      ${badgeHtml(selected.employment_status)}
+                      <span class="seq-pill">Seq v${selected.sequence_version}</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap;">
+                      <span class="code-tag">${esc(selected.employee_code)}</span>
+                      ${copyChipHtml(selected.id)}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="kv-grid">
+                  <div>
+                    <div class="kv-label">Work email</div>
+                    <div class="kv-value">${esc(selected.work_email)}</div>
+                  </div>
+                  <div>
+                    <div class="kv-label">Job role</div>
+                    <div class="kv-value">${esc(selected.job_role)}</div>
+                  </div>
+                  <div>
+                    <div class="kv-label">Department / team</div>
+                    <div class="kv-value">${esc(selected.department_team)}</div>
+                  </div>
+                  <div>
+                    <div class="kv-label">GitHub handle</div>
+                    <div class="kv-value font-mono" style="font-size:12.5px;">${selected.github_username ? `@${esc(selected.github_username)}` : '<span style="color:var(--ink-faint);">Not linked</span>'}</div>
+                  </div>
+                  <div>
+                    <div class="kv-label">Manager</div>
+                    <div class="kv-value">${selected.manager_name ? esc(selected.manager_name) : '<span style="color:var(--ink-faint);">None assigned</span>'}</div>
+                  </div>
+                  <div>
+                    <div class="kv-label">${selected.exit_date ? 'Effective exit date' : 'Start date'}</div>
+                    <div class="kv-value" style="${selected.exit_date ? 'color:var(--err-text);' : ''}">${esc(selected.exit_date || selected.start_date)}</div>
+                  </div>
+                </div>
+
+                <div style="border-top:1px solid var(--border);padding-top:16px;">
+                  ${renderSetupProgress(selected, true)}
+                </div>
+
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--border);padding-top:16px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-dark btn-sm" data-open-emp="${selected.id}">Open full record →</button>
+                  ${selected.employment_status !== 'EXITED'
+                    ? `<button type="button" class="btn btn-danger-outline btn-sm" data-trigger-exit="${selected.id}">Record exit</button>`
+                    : `<span style="font-size:11.5px;color:var(--ink-muted);font-weight:600;">Offboarded · Duplicate exits blocked</span>`}
+                </div>
+              </div>
+            ` : ''}
+          </aside>
+        </div>
+      `;
+
+      return renderWorkspaceShell(html);
+    }
+
+    // =========================================================================
+    // HR SCREEN 2: REGISTER NEW HIRE (US-06)
+    // =========================================================================
+    function renderHrHire() {
+      const nextNum = 1001 + state.employees.length;
+      const html = `
+        <div class="page-header">
+          <div>
+            <button type="button" class="inline-link-btn" data-nav="hr-directory" style="margin-bottom:8px;display:inline-block;">← Back to employee directory</button>
+            <div class="eyebrow">Atomic Outbox Creation · US-06</div>
+            <h1 class="page-title">Register new hire</h1>
+            <p class="page-desc">Creates the authoritative employee record and commits an atomic <code class="code-tag">employee.hired</code> v1.0 outbox event at <span class="seq-pill">Seq v1</span> in one PostgreSQL transaction.</p>
+          </div>
+        </div>
+
+        <div class="split-8-4">
+          <form id="hire-form" class="card card-pad" style="display:grid;gap:22px;">
+            <div style="display:grid;gap:14px;">
+              <h2 style="font-size:17px;font-weight:700;padding-bottom:10px;border-bottom:1px solid var(--border);">1. Core Identity &amp; Role Assignment</h2>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="h-code">Employee code</label>
+                  <input id="h-code" name="employee_code" class="input font-mono" value="EMP-${nextNum}" required />
+                </div>
+                <div class="field">
+                  <label for="h-name">Full name</label>
+                  <input id="h-name" name="full_name" class="input" placeholder="e.g. Dinithi Jayaweera" value="Dinithi Jayaweera" required />
+                </div>
+                <div class="field">
+                  <label for="h-email">Work email (unique)</label>
+                  <input id="h-email" name="work_email" type="email" class="input" value="dinithi.j@surge-demo.test" required />
+                </div>
+                <div class="field">
+                  <label for="h-date">Start date</label>
+                  <input id="h-date" name="start_date" type="date" class="input" value="2026-12-15" required />
+                </div>
+                <div class="field">
+                  <label for="h-role">Job role</label>
+                  <select id="h-role" name="job_role" class="select">
+                    <option value="Software Engineer">Software Engineer</option>
+                    <option value="QA Engineer">QA Engineer</option>
+                    <option value="Product Manager">Product Manager</option>
+                  </select>
+                  <span class="field-help">Maps automatically to GitHub team &amp; Workspace group rules.</span>
+                </div>
+                <div class="field">
+                  <label for="h-dept">Department or team</label>
+                  <select id="h-dept" name="department_team" class="select">
+                    <option value="Engineering">Engineering</option>
+                    <option value="QA">QA</option>
+                    <option value="Product">Product</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:grid;gap:14px;">
+              <h2 style="font-size:17px;font-weight:700;padding-bottom:10px;border-bottom:1px solid var(--border);">2. Platform Identifiers &amp; Reporting Line</h2>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="h-gh">GitHub username (optional)</label>
+                  <input id="h-gh" name="github_username" class="input font-mono" value="dinithi-surge-dev" placeholder="e.g. octocat" />
+                  <span class="field-help">Used by Real GitHub Org connector (US-12) to dispatch team invite.</span>
+                </div>
+                <div class="field">
+                  <label for="h-mgr">Reporting manager (optional)</label>
+                  <select id="h-mgr" name="manager_name" class="select">
+                    <option value="Roshan Jayawardena" selected>Roshan Jayawardena (EMP-1004)</option>
+                    <option value="">No manager assigned</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--border);padding-top:16px;">
+              <button type="button" class="btn btn-secondary" data-nav="hr-directory">Cancel</button>
+              <button type="submit" class="btn btn-primary">Register hire &amp; emit event →</button>
+            </div>
+          </form>
+
+          <aside class="card card-pad" style="display:grid;gap:16px;">
+            <div>
+              <div class="eyebrow">Transactional Outbox Guarantee</div>
+              <h2 style="font-size:18px;font-weight:700;">What happens on submit</h2>
+            </div>
+            <div class="surge-callout">
+              If any step fails (duplicate email HTTP 409, validation error, or simulated outbox failure), the entire database transaction rolls back with zero partial writes.
+            </div>
+            <ol style="margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:12.5px;color:var(--ink-secondary);line-height:1.5;">
+              <li style="display:flex;gap:10px;">
+                <span style="width:22px;height:22px;border-radius:999px;background:#131212;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;flex-shrink:0;">1</span>
+                <span>Inserts authoritative row into <code class="code-tag">public.employees</code> at <span class="seq-pill">Seq v1</span>.</span>
+              </li>
+              <li style="display:flex;gap:10px;">
+                <span style="width:22px;height:22px;border-radius:999px;background:#131212;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;flex-shrink:0;">2</span>
+                <span>Commits <code class="code-tag">v1.0</code> <code class="code-tag">employee.hired</code> envelope + delivery rows + immutable audit entry atomically.</span>
+              </li>
+              <li style="display:flex;gap:10px;">
+                <span style="width:22px;height:22px;border-radius:999px;background:var(--surge-red);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;flex-shrink:0;">3</span>
+                <span>Async Outbox Worker provisions mapped <strong>Real GitHub Org</strong> team invite &amp; <strong>Mock Workspace</strong> grant idempotently.</span>
+              </li>
+            </ol>
+          </aside>
+        </div>
+      `;
+
+      return renderWorkspaceShell(html);
+    }
+
+    // =========================================================================
+    // HR SCREEN 3: FULL EMPLOYEE RECORD DETAIL + RECORD EXIT (US-08, US-09, US-17)
+    // =========================================================================
+    function renderHrDetail() {
+      const emp = state.employees.find((e) => e.id === state.selectedEmployeeId) || state.employees[0];
+      const html = `
+        <div>
+          <button type="button" class="inline-link-btn" data-nav="hr-directory">← Back to employee directory</button>
+        </div>
+
+        <section class="card card-pad" style="display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;border-left:4px solid ${emp.employment_status === 'EXITED' ? '#52525B' : 'var(--surge-red)'};">
+          <div style="display:flex;align-items:center;gap:16px;min-width:0;">
+            <span class="avatar lg ${emp.employment_status === 'EXITED' ? '' : 'red'}" style="${emp.employment_status === 'EXITED' ? 'background:#52525B;' : ''}">${initials(emp.full_name)}</span>
+            <div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <h1 class="page-title" style="font-size:26px;">${esc(emp.full_name)}</h1>
+                ${badgeHtml(emp.employment_status)}
+                <span class="seq-pill">Seq v${emp.sequence_version}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:9px;margin-top:6px;flex-wrap:wrap;font-size:13px;color:var(--ink-secondary);">
+                <span class="code-tag">${esc(emp.employee_code)}</span>
+                <span>·</span>
+                <span>${esc(emp.job_role)}</span>
+                <span>·</span>
+                <span>${esc(emp.department_team)}</span>
+                <span>·</span>
+                ${copyChipHtml(emp.id)}
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:10px;">
+            ${emp.employment_status !== 'EXITED'
+              ? `<button type="button" class="btn btn-danger-outline" data-trigger-exit="${emp.id}">Record exit (US-09)</button>`
+              : `<span class="badge neutral"><span class="badge-dot"></span>Offboarded · Duplicate exits blocked</span>`}
+          </div>
+        </section>
+
+        ${state.hrNotice ? `
+          <div class="notice-banner ok" role="status">
+            <span>${esc(state.hrNotice)}</span>
+            <button type="button" class="inline-link-btn" style="color:var(--ok-text);" id="dismiss-hr-notice">Dismiss</button>
+          </div>
+        ` : ''}
+
+        <div class="split-12">
+          <section class="card card-pad" style="display:grid;gap:20px;">
+            <div>
+              <div class="eyebrow">Authoritative HR Record · US-08</div>
+              <h2 style="font-size:19px;font-weight:700;">Employment details &amp; correlation IDs</h2>
+            </div>
+
+            <div class="kv-grid">
+              <div>
+                <div class="kv-label">Employee code</div>
+                <div class="kv-value font-mono">${esc(emp.employee_code)}</div>
+              </div>
+              <div>
+                <div class="kv-label">Employment status</div>
+                <div class="kv-value">${badgeHtml(emp.employment_status)}</div>
+              </div>
+              <div>
+                <div class="kv-label">Work email</div>
+                <div class="kv-value">${esc(emp.work_email)}</div>
+              </div>
+              <div>
+                <div class="kv-label">Job role</div>
+                <div class="kv-value">${esc(emp.job_role)}</div>
+              </div>
+              <div>
+                <div class="kv-label">Department / team</div>
+                <div class="kv-value">${esc(emp.department_team)}</div>
+              </div>
+              <div>
+                <div class="kv-label">Manager</div>
+                <div class="kv-value">${emp.manager_name ? esc(emp.manager_name) : '<span style="color:var(--ink-faint);">None assigned</span>'}</div>
+              </div>
+              <div>
+                <div class="kv-label">Start date</div>
+                <div class="kv-value">${esc(emp.start_date)}</div>
+              </div>
+              <div>
+                <div class="kv-label">GitHub username</div>
+                <div class="kv-value font-mono">${emp.github_username ? `@${esc(emp.github_username)}` : '<span style="color:var(--ink-faint);">Not linked</span>'}</div>
+              </div>
+              ${emp.exit_date ? `
+                <div>
+                  <div class="kv-label">Effective exit date</div>
+                  <div class="kv-value" style="color:var(--err-text);">${esc(emp.exit_date)}</div>
+                </div>
+              ` : ''}
+            </div>
+
+            <div style="border-radius:11px;border:1px solid var(--border);background:var(--surface-subtle);padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;">
+              <div>
+                <div class="kv-label">Authoritative Employee UUID</div>
+                <div style="margin-top:4px;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-primary);word-break:break-all;">${esc(emp.id)}</div>
+              </div>
+              <div>
+                <div class="kv-label">Monotonic Lifecycle Sequence</div>
+                <div style="margin-top:4px;display:flex;align-items:center;gap:8px;">
+                  <span class="seq-pill">Seq v${emp.sequence_version}</span>
+                  <span style="font-size:12px;color:var(--ink-muted);">Outbox version guard</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card card-pad">
+            ${renderSetupProgress(emp, false)}
+          </section>
+        </div>
+      `;
+      return renderWorkspaceShell(html);
+    }
+
+    // =========================================================================
+    // IT HEADER + CONNECTOR RIBBON + SUBTABS
+    // =========================================================================
+    function renderItChrome(activeTab, title, bodyHtml) {
+      const html = `
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">IT Platform Operations · Outbox &amp; Connectors</div>
+            <h1 class="page-title">${title}</h1>
+            <p class="page-desc">Monitor connector health, compare outbound request dispatch against observed external grants, and prove idempotent delivery.</p>
+          </div>
+          <span class="live-pulse"><span class="pulse-dot"></span>Live outbox sync · 3s</span>
+        </div>
+
+        <div class="ribbon-4" aria-label="Connector health summary">
+          ${CONNECTORS.map((c) => `
+            <div class="ribbon-item">
+              <div style="min-width:0;">
+                <div style="font-size:13px;font-weight:700;color:var(--ink-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(c.display_name)}</div>
+                <div style="display:flex;align-items:center;gap:6px;margin-top:5px;flex-wrap:wrap;">
+                  <span class="font-mono" style="font-size:11px;color:var(--ink-muted);">${esc(c.id)}</span>
+                  <span class="kind-pill ${c.connector_kind === 'REAL_API' ? 'real' : 'mock'}">${c.connector_kind === 'REAL_API' ? 'Real API' : 'Mock'}</span>
+                </div>
+              </div>
+              ${badgeHtml(c.status)}
+            </div>
+          `).join('')}
+        </div>
+
+        <nav class="subtabs" aria-label="IT console sections">
+          <button type="button" class="subtab ${activeTab === 'it-deliveries' ? 'active' : ''}" data-nav="it-deliveries">Delivery inspector (US-15, US-16)</button>
+          <button type="button" class="subtab ${activeTab === 'it-connectors' ? 'active' : ''}" data-nav="it-connectors">Configured connectors (US-10)</button>
+          <button type="button" class="subtab ${activeTab === 'it-sandbox' ? 'active' : ''}" data-nav="it-sandbox">Mock Workspace Sandbox (US-11, US-13)</button>
+        </nav>
+
+        ${bodyHtml}
+      `;
+      return renderWorkspaceShell(html);
+    }
+
+    // =========================================================================
+    // IT SCREEN 1: DELIVERY INSPECTOR + TWO-COLUMN TRUTH TABLE (US-15, US-16)
+    // =========================================================================
+    function renderItDeliveries() {
+      const all = state.deliveries;
+      const failedCount = all.filter((d) => d.delivery_status === 'FAILED').length;
+      const okCount = all.filter((d) => d.delivery_status === 'SUCCEEDED').length;
+
+      const filtered = all.filter((d) => {
+        if (state.itStatusFilter !== 'ALL' && d.delivery_status !== state.itStatusFilter) return false;
+        if (state.itConnectorFilter !== 'ALL' && d.connector_id !== state.itConnectorFilter) return false;
+        if (state.itQuery.trim()) {
+          const q = state.itQuery.trim().toLowerCase();
+          const p = d.event.payload || {};
+          return [d.event_id, d.event.event_type, d.connector_name, p.employee_code, p.work_email, p.full_name, p.github_username].join(' ').toLowerCase().includes(q);
+        }
+        return true;
+      });
+
+      const selected = filtered.find((d) => d.id === state.selectedDeliveryId) || filtered[0] || null;
+      if (selected) state.selectedDeliveryId = selected.id;
+
+      const body = `
+        <div class="toolbar">
+          <div class="pill-group">
+            ${[
+              ['ALL', `All (${all.length})`],
+              ['FAILED', `Failed (${failedCount})`],
+              ['SUCCEEDED', `Succeeded (${okCount})`],
+            ].map(([k, lbl]) => `
+              <button type="button" class="filter-pill ${state.itStatusFilter === k ? (k === 'FAILED' ? 'active-red' : 'active') : ''}" data-it-filter="${k}">${lbl}</button>
+            `).join('')}
+          </div>
+
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <select id="it-conn-select" class="select" style="width:auto;min-width:190px;padding:7px 11px;font-size:12.5px;">
+              <option value="ALL" ${state.itConnectorFilter === 'ALL' ? 'selected' : ''}>All connectors</option>
+              <option value="github_org" ${state.itConnectorFilter === 'github_org' ? 'selected' : ''}>Real GitHub Organization</option>
+              <option value="mock_workspace" ${state.itConnectorFilter === 'mock_workspace' ? 'selected' : ''}>Mock Workspace Sandbox</option>
+            </select>
+            <div class="search-box" style="min-width:210px;max-width:260px;">
+              ${icons.search}
+              <input type="search" id="it-search-input" class="input" style="padding-top:7px;padding-bottom:7px;font-size:12.5px;" placeholder="Filter event, email, EMP…" value="${esc(state.itQuery)}" />
+            </div>
+          </div>
+        </div>
+
+        ${state.demoMode ? `
+          <div class="notice-banner warn">
+            <span><strong>QA / Examiner Demo Mode ON:</strong> Row-level <code class="code-tag">US-15</code> duplicate delivery triggers are exposed in the table below.</span>
+            <button type="button" class="inline-link-btn" style="color:#92400E;" id="turn-off-demo">Hide row triggers</button>
+          </div>
+        ` : ''}
+
+        <div class="split-12">
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="data-table compact" aria-label="Connector deliveries">
+                <thead>
+                  <tr>
+                    <th>Event &amp; target</th>
+                    <th>Destination</th>
+                    <th>1. Request dispatch</th>
+                    <th>2. Observed access</th>
+                    ${state.demoMode ? '<th>QA proof (US-15)</th>' : ''}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filtered.map((d) => {
+                    const p = d.event.payload || {};
+                    const fb = state.dupFeedback[d.event_id];
+                    return `
+                      <tr class="clickable ${selected?.id === d.id ? 'selected' : ''}" data-select-del="${d.id}">
+                        <td>
+                          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                            <span class="font-mono" style="font-weight:700;color:var(--ink-primary);">${esc(d.event.event_type)}</span>
+                            <span class="seq-pill">Seq #${d.event.sequence_version}</span>
+                          </div>
+                          <div style="margin-top:4px;font-size:11.5px;color:var(--ink-secondary);">
+                            <strong>${esc(p.employee_code || '')}</strong> · ${esc(p.work_email || '')}
+                          </div>
+                          <div style="margin-top:5px;">${copyChipHtml(d.event_id)}</div>
+                        </td>
+                        <td>
+                          <div style="font-weight:700;color:var(--ink-primary);">${esc(d.connector_name)}</div>
+                          <div class="font-mono" style="font-size:11px;color:var(--ink-muted);margin-top:2px;">${esc(d.operation_action)}</div>
+                        </td>
+                        <td style="white-space:nowrap;">
+                          ${badgeHtml(d.delivery_status)}
+                          <div class="font-mono" style="font-size:11px;color:var(--ink-muted);margin-top:4px;">HTTP ${d.http_status} · Att ${d.attempt_count}</div>
+                          ${d.sanitized_error ? `<div style="font-size:11px;color:var(--err-text);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px;">${esc(d.sanitized_error)}</div>` : ''}
+                        </td>
+                        <td>
+                          ${d.observed_access.length === 0
+                            ? `<span style="font-size:11.5px;font-style:italic;color:var(--ink-faint);">Not observed</span>`
+                            : d.observed_access.map((g) => `
+                                <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                                  <span class="code-tag">${esc(g.grant_name)}</span>
+                                  ${badgeHtml(g.observed_state)}
+                                </div>
+                              `).join('')}
+                        </td>
+                        ${state.demoMode ? `
+                          <td>
+                            <button type="button" class="btn btn-secondary btn-xs" data-sim-dup="${esc(d.event_id)}">Simulate duplicate</button>
+                            ${fb ? `<div style="font-size:11px;color:var(--ok-text);font-weight:600;margin-top:4px;">Ignored ✓</div>` : ''}
+                          </td>
+                        ` : ''}
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="inspector-sticky">
+            ${selected ? `
+              <div class="card card-pad" style="display:grid;gap:16px;">
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border);padding-bottom:14px;">
+                  <div>
+                    <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                      <span class="font-mono" style="font-size:14.5px;font-weight:700;">${esc(selected.event.event_type)}</span>
+                      <span class="seq-pill">Seq #${selected.event.sequence_version}</span>
+                    </div>
+                    <div style="font-size:12.5px;color:var(--ink-secondary);margin-top:3px;">
+                      ${esc(selected.connector_name)} · <span class="font-mono">${esc(selected.operation_action)}</span>
+                    </div>
+                  </div>
+                  ${badgeHtml(selected.delivery_status)}
+                </div>
+
+                <!-- Two-Column Truth Proof (US-16) -->
+                <div class="form-grid-2" style="gap:10px;">
+                  <div style="border:1px solid var(--border);background:var(--surface-subtle);border-radius:10px;padding:11px 12px;display:grid;gap:7px;">
+                    <div class="kv-label">1. Request Dispatch</div>
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      ${badgeHtml(selected.delivery_status)}
+                      <span class="code-tag">HTTP ${selected.http_status}</span>
+                    </div>
+                    <div style="font-size:11.5px;color:var(--ink-muted);">Attempts: <strong>${selected.attempt_count}</strong> · ${esc(selected.timestamp.slice(11, 19))} UTC</div>
+                  </div>
+                  <div style="border:1px solid var(--border);background:var(--surface-subtle);border-radius:10px;padding:11px 12px;display:grid;gap:7px;">
+                    <div class="kv-label">2. Observed Platform Access</div>
+                    ${selected.observed_access.length === 0
+                      ? `<div style="font-size:12px;font-style:italic;color:var(--ink-muted);">Not observed on target platform</div>`
+                      : selected.observed_access.map((g) => `
+                          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                            <span class="code-tag">${esc(g.grant_name)}</span>
+                            ${badgeHtml(g.observed_state)}
+                          </div>
+                        `).join('')}
+                  </div>
+                </div>
+
+                ${selected.sanitized_error ? `
+                  <div class="notice-banner err" style="display:block;">
+                    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;">Sanitized Connector Diagnostic (OWASP Safe)</div>
+                    <div style="font-size:12.5px;font-weight:500;">${esc(selected.sanitized_error)}</div>
+                  </div>
+                ` : ''}
+
+                <!-- US-15 Idempotency Proof Card -->
+                <div style="border:1px solid var(--surge-red-border);background:var(--surge-red-soft);border-radius:11px;padding:13px 14px;display:grid;gap:10px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                    <div>
+                      <div style="font-size:12.5px;font-weight:700;color:var(--ink-primary);">Idempotency Verification (US-15)</div>
+                      <div style="font-size:11.5px;color:var(--ink-secondary);">Re-submits event key to prove zero duplicate accounts/grants.</div>
+                    </div>
+                    <button type="button" class="btn btn-dark btn-xs" data-sim-dup="${esc(selected.event_id)}">Simulate duplicate delivery</button>
+                  </div>
+                  ${state.dupFeedback[selected.event_id] ? `
+                    <div class="notice-banner ok" style="padding:8px 11px;font-size:12px;">
+                      <span>${esc(state.dupFeedback[selected.event_id])}</span>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <!-- Event v1.0 JSON Envelope -->
+                <div style="display:grid;gap:7px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <span style="font-size:12px;font-weight:700;color:var(--ink-primary);">Event JSON envelope (<code class="font-mono">v1.0</code>)</span>
+                    <button type="button" class="inline-link-btn" style="font-size:12px;" data-copy="${esc(JSON.stringify(selected.event, null, 2))}">
+                      ${state.copiedValue === JSON.stringify(selected.event, null, 2) ? 'Copied JSON ✓' : 'Copy JSON'}
+                    </button>
+                  </div>
+                  <pre class="json-box">${syntaxHighlightJson(selected.event)}</pre>
+                </div>
+              </div>
+            ` : ''}
+          </aside>
+        </div>
+      `;
+
+      return renderItChrome('it-deliveries', 'Delivery inspector', body);
+    }
+
+    // =========================================================================
+    // IT SCREEN 2: CONFIGURED CONNECTORS & SEEDED RULES (US-10)
+    // =========================================================================
+    function renderItConnectors() {
+      const body = `
+        <div class="form-grid-2">
+          ${CONNECTORS.map((c) => `
+            <section class="card card-pad" style="display:grid;gap:16px;${c.status === 'ENABLED' ? 'border-top:3px solid #131212;' : 'opacity:0.86;'}">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <h2 style="font-size:18px;font-weight:700;">${esc(c.display_name)}</h2>
+                    <span class="kind-pill ${c.connector_kind === 'REAL_API' ? 'real' : 'mock'}">${c.connector_kind === 'REAL_API' ? 'Real Cloud API' : 'Sandbox Mock'}</span>
+                  </div>
+                  <div class="font-mono" style="font-size:11.5px;color:var(--ink-muted);margin-top:4px;">${esc(c.id)} · ${esc(c.target)}</div>
+                </div>
+                ${badgeHtml(c.status)}
+              </div>
+
+              <div style="border-top:1px solid var(--border);padding-top:12px;">
+                <div class="kv-label" style="margin-bottom:8px;">Subscribed lifecycle events</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                  ${c.subscribed_events.map((ev) => `<span class="code-tag" style="border:1px solid var(--border);background:#FFFFFF;">${esc(ev)}</span>`).join('')}
+                </div>
+              </div>
+            </section>
+          `).join('')}
+        </div>
+
+        <section class="table-card">
+          <div style="padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <div>
+              <div class="eyebrow">Frozen Baseline Contract</div>
+              <h2 style="font-size:18px;font-weight:700;">Seeded role-to-access mapping rules</h2>
+            </div>
+            <span class="code-tag">Dynamic rule editor launches in Sprint 2 (US-22)</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Job role (Subject)</th>
+                  <th>Real GitHub Org team</th>
+                  <th>Mock Workspace grant</th>
+                  <th>Real Jira Cloud group</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${ROLE_MAPPINGS.map((m) => `
+                  <tr>
+                    <td style="font-weight:700;">${esc(m.subject)}</td>
+                    <td><span class="code-tag" style="background:var(--surge-red-soft);color:var(--surge-red);">github:${esc(m.github)}</span></td>
+                    <td><span class="code-tag">${esc(m.workspace)}</span></td>
+                    <td style="color:var(--ink-muted);font-size:12.5px;">${esc(m.jira)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+      return renderItChrome('it-connectors', 'Configured connectors', body);
+    }
+
+    // =========================================================================
+    // IT SCREEN 3: MOCK WORKSPACE SANDBOX (US-11, US-13)
+    // =========================================================================
+    function renderItSandbox() {
+      const accounts = state.sandboxAccounts;
+      const active = accounts.filter((a) => a.account_status === 'ACTIVE').length;
+      const deactivated = accounts.length - active;
+      const visible = state.sandboxQuery.trim()
+        ? accounts.filter((a) => [a.full_name, a.work_email, a.employee_code].join(' ').toLowerCase().includes(state.sandboxQuery.trim().toLowerCase()))
+        : accounts;
+
+      const body = `
+        <div class="toolbar">
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:13px;">
+            <span>Total Sandbox Accounts: <strong>${accounts.length}</strong></span>
+            <span>Active: <strong style="color:var(--ok-text);">${active}</strong></span>
+            <span>Deactivated / Revoked: <strong style="color:var(--ink-secondary);">${deactivated}</strong></span>
+          </div>
+          <div class="search-box" style="max-width:280px;">
+            ${icons.search}
+            <input type="search" id="sandbox-search" class="input" style="padding-top:7px;padding-bottom:7px;font-size:12.5px;" placeholder="Filter sandbox accounts…" value="${esc(state.sandboxQuery)}" />
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Account</th>
+                  <th>Account status</th>
+                  <th>Hub-managed grants</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${visible.map((acc) => `
+                  <tr>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:11px;">
+                        <span class="avatar sm" style="${acc.account_status !== 'ACTIVE' ? 'background:#71717A;' : ''}">${initials(acc.full_name)}</span>
+                        <div>
+                          <div style="display:flex;align-items:center;gap:7px;">
+                            <strong style="color:var(--ink-primary);">${esc(acc.full_name)}</strong>
+                            <span class="code-tag">${esc(acc.employee_code)}</span>
+                          </div>
+                          <div style="font-size:12px;color:var(--ink-muted);">${esc(acc.work_email)}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>${badgeHtml(acc.account_status)}</td>
+                    <td>
+                      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                        ${acc.grants.map((g) => `
+                          <span style="display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--surface-subtle);border-radius:8px;padding:4px 9px;">
+                            <span class="font-mono" style="font-size:12px;font-weight:600;">${esc(g.grant_name)}</span>
+                            ${badgeHtml(g.grant_status)}
+                          </span>
+                        `).join('')}
+                      </div>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      return renderItChrome('it-sandbox', 'Mock Workspace Sandbox', body);
+    }
+
+    // =========================================================================
+    // EXIT CONFIRMATION MODAL (US-09)
+    // =========================================================================
+    function renderExitModal() {
+      if (!state.exitModalOpen) return '';
+      const emp = state.employees.find((e) => e.id === state.selectedEmployeeId);
+      if (!emp) return '';
+      return `
+        <div class="modal-backdrop" id="exit-modal-backdrop">
+          <form class="modal-card" id="exit-confirm-form">
+            <div>
+              <div class="eyebrow">Offboarding Transition · US-09</div>
+              <h2 style="font-size:22px;font-weight:700;">Record employee exit</h2>
+              <p style="margin:8px 0 0;font-size:13.5px;color:var(--ink-secondary);line-height:1.55;">
+                <strong>${esc(emp.full_name)}</strong> (<code class="code-tag">${esc(emp.employee_code)}</code>) will be marked <code class="code-tag">EXITED</code>, incrementing <span class="seq-pill">Seq v${emp.sequence_version} → v${emp.sequence_version + 1}</span> and atomically queuing access revocation across Real GitHub Org and Mock Workspace.
+              </p>
+            </div>
+
+            <div class="field">
+              <label for="exit-date-input">Effective exit date</label>
+              <input id="exit-date-input" name="exit_date" type="date" class="input" value="2026-12-14" required />
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--border);padding-top:14px;">
+              <button type="button" class="btn btn-secondary" id="cancel-exit-btn">Cancel</button>
+              <button type="submit" class="btn btn-danger-solid">Confirm exit &amp; revoke access</button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SURGE DESIGN SYSTEM SPEC DRAWER
+    // =========================================================================
+    function renderSpecDrawer() {
+      if (!state.specDrawerOpen) return '';
+      const swatches = [
+        ['Surge Brand Red', '#D91B25', '#D91B25'],
+        ['Surge Red Hover', '#BD1420', '#BD1420'],
+        ['Obsidian Canvas', '#131212', '#131212'],
+        ['Crimson Silk Glow', '#EF111A', 'linear-gradient(135deg,#751013,#EF111A)'],
+        ['Editorial Canvas', '#F6F5F5', '#F6F5F5'],
+        ['Gallery Card', '#FFFFFF', '#FFFFFF'],
+        ['Primary Ink', '#131212', '#131212'],
+        ['Hairline Border', '#E5E3E3', '#E5E3E3'],
+      ];
+
+      return `
+        <div class="spec-overlay" id="spec-overlay">
+          <aside class="spec-drawer">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div class="eyebrow">Surge Global Design Criteria</div>
+                <h2 style="font-size:21px;font-weight:700;">Hybrid UI Design System</h2>
+              </div>
+              <button type="button" class="btn btn-secondary btn-xs" id="close-spec-btn">Close</button>
+            </div>
+
+            <div class="surge-callout">
+              <strong>Architecture:</strong> High-impact <strong>Obsidian Dark Glass</strong> for authentication &amp; account security (matching your Surge Sign-In reference), transitioning into crisp <strong>Light Editorial Workspaces</strong> (aligned with Surge's Scenario 04 brand typography, white surfaces, charcoal ink, and disciplined Surge Red accents).
+            </div>
+
+            <div>
+              <div class="kv-label" style="margin-bottom:10px;">1. Core Color Tokens</div>
+              <div class="swatch-grid">
+                ${swatches.map(([name, hex, bg]) => `
+                  <div class="swatch">
+                    <div class="swatch-color" style="background:${bg};${hex === '#FFFFFF' ? 'border-bottom:1px solid #E5E3E3;' : ''}"></div>
+                    <div class="swatch-meta">
+                      <div class="swatch-name">${name}</div>
+                      <div class="swatch-hex">${hex}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div class="kv-label" style="margin-bottom:8px;">2. Typography Scale</div>
+              <div style="border:1px solid var(--border);border-radius:10px;padding:12px 14px;display:grid;gap:10px;font-size:12.5px;">
+                <div>
+                  <div style="font-family:var(--font-display);font-size:22px;font-weight:700;letter-spacing:-0.03em;">Inter Tight · Display &amp; Headings</div>
+                  <div style="color:var(--ink-muted);">Weights 600–800 · Tracking -0.025em to -0.03em</div>
+                </div>
+                <div style="border-top:1px solid var(--border);padding-top:9px;">
+                  <div style="font-size:14px;font-weight:500;">Instrument Sans · Workspace UI &amp; Body</div>
+                  <div style="color:var(--ink-muted);">Weights 400–700 · Clean scannability across tables</div>
+                </div>
+                <div style="border-top:1px solid var(--border);padding-top:9px;">
+                  <div class="font-mono" style="font-size:12.5px;font-weight:600;">JetBrains Mono · EMP-1001 · Seq v1 · v1.0 JSON</div>
+                  <div style="color:var(--ink-muted);">UUIDs, HTTP codes, event types, idempotency keys</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="kv-label" style="margin-bottom:8px;">3. Sprint 1 Story Coverage (US-01 – US-17)</div>
+              <div style="display:grid;gap:6px;font-size:12px;color:var(--ink-secondary);">
+                <div><strong>US-01..05:</strong> Sign In (default + error), Sign Out, Forgot Password, One-Time Reset Link, Change Password</div>
+                <div><strong>US-06..09 &amp; 17:</strong> HR Directory search/filter, Register New Hire (live atomic emit), Employee Detail, Record Exit modal, Per-Platform Setup Progress</div>
+                <div><strong>US-10..16:</strong> Configured Connectors, Real GitHub Org &amp; Mock Workspace Sandbox, Two-Column Dispatch vs Observed Delivery Inspector, US-15 Duplicate Simulation</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // FLOATING PROTOTYPE SWITCHER BAR
+    // =========================================================================
+    function renderDock() {
+      if (state.dockHidden) {
+        return `<button type="button" class="proto-reveal" id="show-dock-btn">Show Mockup Bar (H)</button>`;
+      }
+
+      const items = [
+        ['login-err', 'Sign In (Error)', state.screen === 'login' && state.loginError],
+        ['login-clean', 'Sign In', state.screen === 'login' && !state.loginError],
+        ['forgot', 'Forgot / Reset', state.screen === 'forgot' || state.screen === 'reset' || state.screen === 'change-pw'],
+        ['hr-directory', 'HR Directory', state.screen === 'hr-directory'],
+        ['hr-hire', 'Register Hire', state.screen === 'hr-hire'],
+        ['hr-detail', 'HR Detail + Exit', state.screen === 'hr-detail'],
+        ['it-deliveries', 'IT Inspector', state.screen === 'it-deliveries'],
+        ['it-connectors', 'Connectors', state.screen === 'it-connectors'],
+        ['it-sandbox', 'Mock Workspace', state.screen === 'it-sandbox'],
+      ];
+
+      return `
+        <div class="proto-dock" role="toolbar" aria-label="Mockup screen switcher">
+          <span class="proto-label">Surge Mockup</span>
+          ${items.map(([id, label, active]) => `
+            <button type="button" class="proto-btn ${active ? 'active' : ''}" data-dock="${id}">${label}</button>
+          `).join('')}
+          <span class="proto-sep"></span>
+          <button type="button" class="proto-btn" id="open-spec-btn" style="color:#FFBEC6;">Design Tokens</button>
+          <button type="button" class="proto-btn" id="hide-dock-btn" title="Hide bar for clean report screenshots (Shortcut: H)">Hide (H)</button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // MASTER RENDER & EVENT BINDINGS
+    // =========================================================================
+    function render() {
+      const app = document.getElementById('app');
+      if (state.screen === 'login') app.innerHTML = renderLoginScreen();
+      else if (state.screen === 'forgot') app.innerHTML = renderForgotScreen();
+      else if (state.screen === 'reset') app.innerHTML = renderResetScreen(false);
+      else if (state.screen === 'change-pw') app.innerHTML = renderResetScreen(true);
+      else if (state.screen === 'hr-directory') app.innerHTML = renderHrDirectory();
+      else if (state.screen === 'hr-hire') app.innerHTML = renderHrHire();
+      else if (state.screen === 'hr-detail') app.innerHTML = renderHrDetail();
+      else if (state.screen === 'it-deliveries') app.innerHTML = renderItDeliveries();
+      else if (state.screen === 'it-connectors') app.innerHTML = renderItConnectors();
+      else if (state.screen === 'it-sandbox') app.innerHTML = renderItSandbox();
+
+      document.getElementById('modal-root').innerHTML = renderExitModal();
+      document.getElementById('spec-root').innerHTML = renderSpecDrawer();
+      document.getElementById('dock-root').innerHTML = renderDock();
+
+      bindEvents();
+    }
+
+    function bindEvents() {
+      // Navigation buttons
+      document.querySelectorAll('[data-nav]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const target = el.getAttribute('data-nav');
+          state.hrNotice = '';
+          if (target.startsWith('hr-')) state.persona = 'HR';
+          if (target.startsWith('it-')) state.persona = 'IT_ADMIN';
+          if (target === 'login') {
+            state.forPasswordChange = false;
+            state.loginError = false;
+          }
+          state.screen = target;
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          render();
+        });
+      });
+
+      // Dock navigation
+      document.querySelectorAll('[data-dock]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const target = el.getAttribute('data-dock');
+          state.hrNotice = '';
+          state.forPasswordChange = false;
+          if (target === 'login-err') {
+            state.screen = 'login';
+            state.loginError = true;
+            state.loginEmail = 'nimali.perera@example.com';
+            state.loginPassword = '••••••••••••••';
+            state.passwordUpdatedBanner = false;
+          } else if (target === 'login-clean') {
+            state.screen = 'login';
+            state.loginError = false;
+            state.loginEmail = 'nadeesha.perera@surge-demo.test';
+            state.loginPassword = '••••••••••••••';
+          } else {
+            if (target.startsWith('hr-')) state.persona = 'HR';
+            if (target.startsWith('it-')) state.persona = 'IT_ADMIN';
+            state.screen = target;
+          }
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          render();
+        });
+      });
+
+      // Quick persona login buttons
+      document.querySelectorAll('[data-quick-login]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const role = el.getAttribute('data-quick-login');
+          state.persona = role;
+          state.loginError = false;
+          state.passwordUpdatedBanner = false;
+          if (state.forPasswordChange) {
+            state.forPasswordChange = false;
+            state.screen = 'change-pw';
+          } else {
+            state.screen = role === 'IT_ADMIN' ? 'it-deliveries' : 'hr-directory';
+          }
+          render();
+        });
+      });
+
+      // Login form
+      const loginForm = document.getElementById('login-form');
+      if (loginForm) {
+        loginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const email = new FormData(loginForm).get('email').toString().trim().toLowerCase();
+          state.loginEmail = email;
+          if (email.includes('nimali') || email.includes('wrong')) {
+            state.loginError = true;
+            render();
+            return;
+          }
+          state.loginError = false;
+          state.passwordUpdatedBanner = false;
+          if (state.forPasswordChange) {
+            state.forPasswordChange = false;
+            state.screen = 'change-pw';
+          } else if (email.includes('kavindu') || email.includes('it')) {
+            state.persona = 'IT_ADMIN';
+            state.screen = 'it-deliveries';
+          } else {
+            state.persona = 'HR';
+            state.screen = 'hr-directory';
+          }
+          render();
+        });
+      }
+
+      document.getElementById('toggle-pw')?.addEventListener('click', () => {
+        state.showPassword = !state.showPassword;
+        render();
+      });
+
+      document.getElementById('open-change-pw-entry')?.addEventListener('click', () => {
+        state.forPasswordChange = true;
+        state.loginError = false;
+        state.loginEmail = 'nadeesha.perera@surge-demo.test';
+        render();
+      });
+
+      document.getElementById('back-normal-login')?.addEventListener('click', () => {
+        state.forPasswordChange = false;
+        render();
+      });
+
+      // Forgot & Reset / Change password forms
+      const forgotForm = document.getElementById('forgot-form');
+      if (forgotForm) {
+        forgotForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.forgotSentEmail = new FormData(forgotForm).get('email').toString().trim();
+          render();
+        });
+      }
+
+      const pwForm = document.getElementById('pw-update-form');
+      if (pwForm) {
+        pwForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.passwordUpdatedBanner = true;
+          state.loginError = false;
+          state.forPasswordChange = false;
+          state.loginEmail = 'nadeesha.perera@surge-demo.test';
+          state.screen = 'login';
+          render();
+        });
+      }
+
+      // Sign out
+      document.getElementById('sign-out-btn')?.addEventListener('click', () => {
+        state.loginError = false;
+        state.passwordUpdatedBanner = false;
+        state.forPasswordChange = false;
+        state.screen = 'login';
+        render();
+      });
+
+      // HR Directory controls
+      document.getElementById('hr-search-input')?.addEventListener('input', (e) => {
+        state.hrSearch = e.target.value;
+        const pos = e.target.selectionStart;
+        render();
+        const inp = document.getElementById('hr-search-input');
+        if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+      });
+
+      document.querySelectorAll('[data-hr-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.hrStatusFilter = btn.getAttribute('data-hr-filter');
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-select-emp]').forEach((row) => {
+        row.addEventListener('click', () => {
+          state.selectedEmployeeId = row.getAttribute('data-select-emp');
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-open-emp]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.selectedEmployeeId = btn.getAttribute('data-open-emp');
+          state.screen = 'hr-detail';
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          render();
+        });
+      });
+
+      document.getElementById('dismiss-hr-notice')?.addEventListener('click', () => {
+        state.hrNotice = '';
+        render();
+      });
+
+      // Register Hire form (LIVE in-memory atomic hire -> updates IT Inspector + Sandbox!)
+      const hireForm = document.getElementById('hire-form');
+      if (hireForm) {
+        hireForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const fd = new FormData(hireForm);
+          const id = makeUuid();
+          const eventId = makeUuid();
+          const role = fd.get('job_role').toString();
+          const teamSlug = roleToTeamSlug(role);
+          const ghUser = fd.get('github_username').toString().trim() || null;
+
+          const newEmp = {
+            id,
+            employee_code: fd.get('employee_code').toString().trim(),
+            full_name: fd.get('full_name').toString().trim(),
+            work_email: fd.get('work_email').toString().trim(),
+            job_role: role,
+            department_team: fd.get('department_team').toString(),
+            github_username: ghUser,
+            manager_id: fd.get('manager_name') ? 'e1a84b10-9c22-4a61-8f01-92d10a11b004' : null,
+            manager_name: fd.get('manager_name').toString() || null,
+            employment_status: 'ACTIVE',
+            start_date: fd.get('start_date').toString(),
+            leave_start_date: null,
+            exit_date: null,
+            sequence_version: 1,
+            phase: 'ONBOARDING',
+            platforms: [
+              {
+                connector_id: 'github_org',
+                connector_name: 'Real GitHub Organization',
+                status: ghUser ? 'PENDING' : 'COMPLETE',
+                hint: ghUser ? `Invitation dispatched to @${ghUser} for team "${teamSlug}" (PENDING_INVITE).` : 'No GitHub username supplied — skipped.',
+              },
+              {
+                connector_id: 'mock_workspace',
+                connector_name: 'Mock Workspace Sandbox',
+                status: 'COMPLETE',
+                hint: `Day-one account and mapped grant (workspace:${teamSlug}) confirmed.`,
+              },
+            ],
+          };
+
+          state.employees.unshift(newEmp);
+
+          const envelope = {
+            event_id: eventId,
+            event_type: 'employee.hired',
+            schema_version: '1.0',
+            sequence_version: 1,
+            occurred_at: new Date().toISOString(),
+            employee_id: id,
+            idempotency_key: `emp:${id}:seq:1:employee.hired`,
+            payload: {
+              employee_code: newEmp.employee_code,
+              full_name: newEmp.full_name,
+              work_email: newEmp.work_email,
+              github_username: newEmp.github_username,
+              job_role: newEmp.job_role,
+              department_team: newEmp.department_team,
+            },
+          };
+
+          state.deliveries.unshift(
+            {
+              id: `del-${Date.now()}-gh`,
+              event_id: eventId,
+              connector_id: 'github_org',
+              connector_name: 'Real GitHub Organization',
+              operation_action: 'INVITE_TO_TEAM',
+              delivery_status: 'SUCCEEDED',
+              http_status: 201,
+              attempt_count: 1,
+              timestamp: new Date().toISOString(),
+              sanitized_error: null,
+              observed_access: ghUser ? [{ grant_name: `github:${teamSlug}`, observed_state: 'PENDING_INVITE' }] : [],
+              event: envelope,
+            },
+            {
+              id: `del-${Date.now()}-ws`,
+              event_id: eventId,
+              connector_id: 'mock_workspace',
+              connector_name: 'Mock Workspace Sandbox',
+              operation_action: 'PROVISION_GRANT',
+              delivery_status: 'SUCCEEDED',
+              http_status: 200,
+              attempt_count: 1,
+              timestamp: new Date().toISOString(),
+              sanitized_error: null,
+              observed_access: [{ grant_name: `workspace:${teamSlug}`, observed_state: 'ACTIVE' }],
+              event: envelope,
+            }
+          );
+
+          state.sandboxAccounts.unshift({
+            employee_id: id,
+            employee_code: newEmp.employee_code,
+            full_name: newEmp.full_name,
+            work_email: newEmp.work_email,
+            account_status: 'ACTIVE',
+            grants: [{ grant_name: `workspace:${teamSlug}`, grant_status: 'ACTIVE' }],
+          });
+
+          state.selectedEmployeeId = id;
+          state.selectedDeliveryId = state.deliveries[0].id;
+          state.hrNotice = `Registered ${newEmp.full_name} (${newEmp.employee_code}) at Seq v1 and queued atomic employee.hired deliveries to GitHub Org & Mock Workspace.`;
+          state.screen = 'hr-detail';
+          render();
+        });
+      }
+
+      // Record Exit modal triggers
+      document.querySelectorAll('[data-trigger-exit]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedEmployeeId = btn.getAttribute('data-trigger-exit');
+          state.exitModalOpen = true;
+          render();
+        });
+      });
+
+      document.getElementById('cancel-exit-btn')?.addEventListener('click', () => {
+        state.exitModalOpen = false;
+        render();
+      });
+
+      document.getElementById('exit-modal-backdrop')?.addEventListener('click', (e) => {
+        if (e.target.id === 'exit-modal-backdrop') {
+          state.exitModalOpen = false;
+          render();
+        }
+      });
+
+      const exitForm = document.getElementById('exit-confirm-form');
+      if (exitForm) {
+        exitForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const exitDate = new FormData(exitForm).get('exit_date').toString();
+          const emp = state.employees.find((item) => item.id === state.selectedEmployeeId);
+          if (emp && emp.employment_status !== 'EXITED') {
+            emp.employment_status = 'EXITED';
+            emp.exit_date = exitDate;
+            emp.sequence_version += 1;
+            emp.phase = 'OFFBOARDING';
+            emp.platforms = [
+              { connector_id: 'github_org', connector_name: 'Real GitHub Organization', status: 'COMPLETE', hint: 'Managed org membership / pending invite revoked.' },
+              { connector_id: 'mock_workspace', connector_name: 'Mock Workspace Sandbox', status: 'COMPLETE', hint: 'Mock Workspace account deactivated and grants revoked.' },
+            ];
+
+            const eventId = makeUuid();
+            const teamSlug = roleToTeamSlug(emp.job_role);
+            const envelope = {
+              event_id: eventId,
+              event_type: 'employee.exited',
+              schema_version: '1.0',
+              sequence_version: emp.sequence_version,
+              occurred_at: new Date().toISOString(),
+              employee_id: emp.id,
+              idempotency_key: `emp:${emp.id}:seq:${emp.sequence_version}:employee.exited`,
+              payload: {
+                employee_code: emp.employee_code,
+                full_name: emp.full_name,
+                work_email: emp.work_email,
+                github_username: emp.github_username,
+                exit_date: exitDate,
+              },
+            };
+
+            state.deliveries.unshift({
+              id: `del-${Date.now()}-exit`,
+              event_id: eventId,
+              connector_id: 'github_org',
+              connector_name: 'Real GitHub Organization',
+              operation_action: 'REVOKE_MEMBERSHIP',
+              delivery_status: 'SUCCEEDED',
+              http_status: 204,
+              attempt_count: 1,
+              timestamp: new Date().toISOString(),
+              sanitized_error: null,
+              observed_access: [{ grant_name: `github:${teamSlug}`, observed_state: 'REVOKED' }],
+              event: envelope,
+            });
+
+            const sb = state.sandboxAccounts.find((a) => a.employee_id === emp.id);
+            if (sb) {
+              sb.account_status = 'DEACTIVATED';
+              sb.grants = sb.grants.map((g) => ({ ...g, grant_status: 'REVOKED' }));
+            }
+
+            state.hrNotice = `Exit recorded for ${emp.full_name} (Seq v${emp.sequence_version}). Revocation deliveries dispatched to GitHub Org & Mock Workspace.`;
+          }
+          state.exitModalOpen = false;
+          render();
+        });
+      }
+
+      // IT Console controls
+      document.getElementById('qa-demo-toggle')?.addEventListener('change', (e) => {
+        state.demoMode = e.target.checked;
+        render();
+      });
+
+      document.getElementById('turn-off-demo')?.addEventListener('click', () => {
+        state.demoMode = false;
+        render();
+      });
+
+      document.querySelectorAll('[data-it-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.itStatusFilter = btn.getAttribute('data-it-filter');
+          render();
+        });
+      });
+
+      document.getElementById('it-conn-select')?.addEventListener('change', (e) => {
+        state.itConnectorFilter = e.target.value;
+        render();
+      });
+
+      document.getElementById('it-search-input')?.addEventListener('input', (e) => {
+        state.itQuery = e.target.value;
+        const pos = e.target.selectionStart;
+        render();
+        const inp = document.getElementById('it-search-input');
+        if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+      });
+
+      document.querySelectorAll('[data-select-del]').forEach((row) => {
+        row.addEventListener('click', () => {
+          state.selectedDeliveryId = row.getAttribute('data-select-del');
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-sim-dup]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const evId = btn.getAttribute('data-sim-dup');
+          state.dupFeedback[evId] = 'Duplicate ignored for 2 connector deliveries (DUPLICATE_IGNORED) · Active grant count remains 1.';
+          render();
+        });
+      });
+
+      document.getElementById('sandbox-search')?.addEventListener('input', (e) => {
+        state.sandboxQuery = e.target.value;
+        const pos = e.target.selectionStart;
+        render();
+        const inp = document.getElementById('sandbox-search');
+        if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+      });
+
+      // Copy chips
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          const val = btn.getAttribute('data-copy');
+          try { await navigator.clipboard.writeText(val); } catch {}
+          state.copiedValue = val;
+          render();
+          setTimeout(() => {
+            if (state.copiedValue === val) { state.copiedValue = ''; render(); }
+          }, 1400);
+        });
+      });
+
+      // Spec drawer & dock visibility
+      document.getElementById('open-spec-btn')?.addEventListener('click', () => {
+        state.specDrawerOpen = true;
+        render();
+      });
+      document.getElementById('close-spec-btn')?.addEventListener('click', () => {
+        state.specDrawerOpen = false;
+        render();
+      });
+      document.getElementById('spec-overlay')?.addEventListener('click', (e) => {
+        if (e.target.id === 'spec-overlay') { state.specDrawerOpen = false; render(); }
+      });
+      document.getElementById('hide-dock-btn')?.addEventListener('click', () => {
+        state.dockHidden = true;
+        render();
+      });
+      document.getElementById('show-dock-btn')?.addEventListener('click', () => {
+        state.dockHidden = false;
+        render();
+      });
+    }
+
+    // Keyboard shortcut 'H' toggles prototype bar cleanly for screenshots
+    window.addEventListener('keydown', (e) => {
+      if ((e.key === 'h' || e.key === 'H') && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+        state.dockHidden = !state.dockHidden;
+        render();
+      }
+      if (e.key === 'Escape') {
+        if (state.exitModalOpen || state.specDrawerOpen) {
+          state.exitModalOpen = false;
+          state.specDrawerOpen = false;
+          render();
+        }
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

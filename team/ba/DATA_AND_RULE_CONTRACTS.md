@@ -1,6 +1,6 @@
 # Canonical Data, Event & Ownership Contracts (`DATA_AND_RULE_CONTRACTS.md`)
 
-> **AI Agent & QA Reference:** Treat this document as the frozen business contract between **Pasindu (BA)**, **Thejana (Developer)**, and **Sathushka (QA)**. Do not rename fields or alter status enums without recording an update here.
+> **AI Agent & QA Reference:** Treat this document as the frozen business contract between **Sathushka (BA)**, **Thejana (Developer)**, and **Pasindu (QA)**. Do not rename fields or alter status enums without recording an update here.
 
 ## 1. Canonical Employee Record (`public.employees`)
 - **HR-Owned Authoritative Fields:** `employee_code` (`EMP-1001`...), `full_name`, `work_email` (unique), `job_role`, `department_team`, `manager_id`, `employment_status` (`ACTIVE` | `ON_LEAVE` | `EXITED`), `start_date`, `leave_start_date`, `exit_date`, `sequence_version` (starts at `1`, increments `+1` on every HR lifecycle change).

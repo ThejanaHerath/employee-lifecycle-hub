@@ -10,11 +10,11 @@
 | Student | CB Number | Agile Role |
 | :--- | :---: | :--- |
 | **Thejana Herath** | `CB017303` | **Developer** |
-| **Pasindu Yatiwella** | `CB018860` | **Business Analyst (BA)** |
-| **Sathushka Weerakoon** | `CB017304` | **Quality Assurance (QA)** |
+| **Sathushka Weerakoon** | `CB017304` | **Business Analyst (BA)** |
+| **Pasindu Yatiwella** | `CB018860` | **Quality Assurance (QA)** |
 | **Janith Sathsara** | `CB016392` | **Scrum Master (SM)** |
 
-Every selected story has a build owner (**Thejana — Developer**), a requirements/AC owner (**Pasindu — BA**), a test verification owner (**Sathushka — QA**), and sprint tracking oversight (**Janith — Scrum Master**).
+Every selected story has a build owner (**Thejana — Developer**), a requirements/AC owner (**Sathushka — BA**), a test verification owner (**Pasindu — QA**), and sprint tracking oversight (**Janith — Scrum Master**).
 
 ---
 

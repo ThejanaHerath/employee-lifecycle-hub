@@ -1,6 +1,6 @@
 # QA Bug & Defect Tracker (`team/qa/BUGS_AND_DEFECTS.md`)
 
-- **Maintained By:** **Sathushka Weerakoon** (`CB017304` — QA) & **Thejana Herath** (`CB017303` — Developer)
+- **Maintained By:** **Pasindu Yatiwella** (`CB018860` — QA) & **Thejana Herath** (`CB017303` — Developer)
 
 > **AI Agent Instruction (Codex / Antigravity):** Check this file whenever fixing bugs. For any defect marked `OPEN`, reproduce the issue, implement the fix + regression test, update `Status` to `FIXED_READY_FOR_RETEST`, and record the fixing commit/notes. Only QA marks a defect `VERIFIED_CLOSED` after retesting.
 
@@ -23,7 +23,7 @@
 - **Story & Test Case:** `US-XX` / `TC-XXX-01`
 - **Severity:** High / Medium / Low
 - **Status:** `OPEN`
-- **Reported By & Date:** Sathushka (`YYYY-MM-DD`)
+- **Reported By & Date:** Pasindu (`YYYY-MM-DD`)
 - **Steps to Reproduce:**
   1. ...
   2. ...

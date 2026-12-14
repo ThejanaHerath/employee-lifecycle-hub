@@ -8,7 +8,7 @@
 ---
 
 ## 1. Completed So Far (`DONE`)
-- [x] Established 4-member Agile role assignments (**Thejana** Dev, **Pasindu** BA, **Sathushka** QA, **Janith** SM).
+- [x] Established 4-member Agile role assignments (**Thejana** Dev, **Sathushka** BA, **Pasindu** QA, **Janith** SM).
 - [x] Completed Sprint 1 Backlog Refinement splitting coarse draft items into **47 atomic micro-stories (`US-01` – `US-47`, 94 total draft points)** with **17 stories (`40` pts)** committed to Sprint 1 (`8 Dec – 21 Dec 2026`).
 - [x] Distributed 3-page visual **Sprint 1 Team Roadmap & Member Action Guide PDF** (`Sprint_1_Team_Roadmap.pdf`).
 - [x] Audited existing Jira site (`https://t12thejana.atlassian.net`) and identified that `EDELP` currently uses a `simple` Kanban board without Sprints enabled.
@@ -30,8 +30,8 @@
 
 ### Sprint 1 Report Assembly (`Sprint_1_Documentation_Template(2).docx` — Freeze Draft by 19 Dec)
 - [ ] **Section 1 (Planning & Backlog):** Sprint Goal, Product Backlog Overview, Sprint 1 Backlog, Rationale, Refinement screenshots.
-- [ ] **Section 2 (Execution & Implementation):** Story Implementation Table (with Thejana), Wireframes & UML/ERD PNGs (from Pasindu), Code/UI screenshots (from Thejana), Manual & API Test results + Bug summary (from Sathushka).
-- [ ] **Section 3 (Review & Monitoring):** Daily Scrum Records, Jira Burndown Chart + commentary, Sprint Review Summary, Slide-11 User Story Spec tables (from Pasindu), Risk Registry.
+- [ ] **Section 2 (Execution & Implementation):** Story Implementation Table (with Thejana), Wireframes & UML/ERD PNGs (from Sathushka), Code/UI screenshots (from Thejana), Manual & API Test results + Bug summary (from Pasindu).
+- [ ] **Section 3 (Review & Monitoring):** Daily Scrum Records, Jira Burndown Chart + commentary, Sprint Review Summary, Slide-11 User Story Spec tables (from Sathushka), Risk Registry.
 - [ ] **Section 4 (Enhancements):** Sprint 1 Retrospective, Team Contribution Table, Tool screenshots (Jira, GitHub `team/` commits, Supabase, Draw.io, Postman).
 
 ---
@@ -49,8 +49,8 @@
 | :---: | :--- | :---: | :--- | :---: |
 | `RSK-01` | Sole Developer bottleneck across 17 Sprint 1 stories | Medium / High | Use Supabase Auth for `US-01..05`, unified `BaseConnector`, and Codex + `AGENTS.md` automation while BA/QA/SM own all design, testing, and report tasks | Janith & Thejana · `MONITORING` |
 | `RSK-02` | Flat/broken Jira Burndown Chart if cards are updated only at sprint end | Medium / Medium | Start Scrum Sprint on Day 1 and verify card movement at every Daily Standup | Janith · `ACTION_TODAY` |
-| `RSK-03` | GitHub API rate limits or token leaks on public repository | Low / High | Use dedicated GitHub Education Test Org, reuse 2–3 test accounts, keep `GITHUB_ORG_TOKEN` strictly in git-ignored `backend/.env` | Thejana & Sathushka · `MITIGATED` |
-| `RSK-04` | Jira Cloud Free 10-seat cap & locked per-project custom roles in Sprint 2 | Medium / Medium | Target Jira REST API v3 **User Groups** (`POST`/`DELETE /rest/api/3/group/user`) and revoke group access on `employee.exited` | Thejana & Pasindu · `MITIGATED` |
+| `RSK-03` | GitHub API rate limits or token leaks on public repository | Low / High | Use dedicated GitHub Education Test Org, reuse 2–3 test accounts, keep `GITHUB_ORG_TOKEN` strictly in git-ignored `backend/.env` | Thejana & Pasindu · `MITIGATED` |
+| `RSK-04` | Jira Cloud Free 10-seat cap & locked per-project custom roles in Sprint 2 | Medium / Medium | Target Jira REST API v3 **User Groups** (`POST`/`DELETE /rest/api/3/group/user`) and revoke group access on `employee.exited` | Thejana & Sathushka · `MITIGATED` |
 
 ---
 

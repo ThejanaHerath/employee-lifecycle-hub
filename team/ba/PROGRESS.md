@@ -1,7 +1,7 @@
 # Business Analyst Progress Tracker (`team/ba/PROGRESS.md`)
 
-- **Owner:** **Pasindu Yatiwella** (`CB018860`) — **Business Analyst (BA) & Product Owner Proxy**
-- **Last Updated:** `2026-12-10`
+- **Owner:** **Sathushka Weerakoon** (`CB017304`) — **Business Analyst (BA) & Product Owner Proxy**
+- **Last Updated:** `2026-12-14`
 
 > **How to Use:** Check off items (`- [x]`) as wireframes, diagrams, and User Story spec tables are completed, add links/files in `team/ba/diagrams/`, and update the **Product Owner Story Sign-Off** status once QA passes each feature.
 
@@ -20,12 +20,12 @@
 
 ## 2. Sprint 1 Remaining BA Deliverables (Due Before 21 Dec 2026)
 
-### UI Wireframes (Target: By 10 Dec 2026)
-- [ ] **Wireframe 1:** Login screen showing **Forgot password?** and **Change password** flows (`US-01`–`US-05`).
-- [ ] **Wireframe 2:** HR Employee Directory + Register New Hire modal/form (`US-06`, `US-07`).
-- [ ] **Wireframe 3:** HR Employee Record Detail view showing Per-Platform Onboarding Progress badges & Record Exit button (`US-08`, `US-09`, `US-17`).
-- [ ] **Wireframe 4:** IT Admin Configured Connectors cards + Per-Event Delivery Inspector + Mock Workspace Sandbox tab (`US-10`–`US-16`).
-- *Figma / Draw.io Wireframe Link:* `[Paste link or drop exported PNGs into team/ba/diagrams/]`
+### UI Wireframes & Interactive Surge Global Mockups (Target: By 10 Dec 2026)
+- [x] **Wireframe 1:** Login screen showing **Forgot password?**, **Reset password**, and **Change password** flows (`US-01`–`US-05`) — Surge dark obsidian crimson-glass theme.
+- [x] **Wireframe 2:** HR Employee Directory + Register New Hire form (`US-06`, `US-07`) — Surge light editorial theme.
+- [x] **Wireframe 3:** HR Employee Record Detail view showing Per-Platform Onboarding Progress badges & Record Exit modal (`US-08`, `US-09`, `US-17`).
+- [x] **Wireframe 4:** IT Admin Configured Connectors cards + Per-Event Delivery Inspector (`US-15` duplicate simulation & `v1.0` JSON) + Mock Workspace Sandbox tab (`US-10`–`US-16`).
+- *Interactive Clickable HTML Mockup:* `team/ba/mockups/surge-lifecycle-hub-mockup.html` *(press `H` to hide the prototype switcher bar for clean report screenshots)*
 
 ### UML & Database Design Artifacts (Target: By 11 Dec 2026)
 - [ ] Review `01_Use_Case_Diagram.drawio` & `02_Activity_Diagrams_Lifecycle_Flows.drawio` in `app.diagrams.net` and export 300-DPI PNGs into `team/ba/diagrams/`.
@@ -48,3 +48,4 @@
 ## 4. BA Activity Log
 - **`2026-12-08`:** Initialized `team/ba/` workspace, synced 47-story SMART spec, frozen data/rule contracts, and initial Use Case & Swimlane Activity `.drawio` files.
 - **`2026-12-10`** — Proposed keeping the role-scoped workspaces, using violet for primary actions and lavender for selection, keeping Record exit on the full employee record, and showing request dispatch beside the latest observed access in IT. Prioritized accurate per-platform progress in HR and an explicit Not observed state in IT. Reviewed the desktop and mobile concept using sample records. [Craxe design reference](https://www.craxe.org/index.html)
+- **`2026-12-14`** — Created interactive Surge Global Sprint 1 clickable HTML mockup (`team/ba/mockups/surge-lifecycle-hub-mockup.html`) covering all 4 Sprint 1 UI wireframe groups (`US-01`–`US-17`) with hybrid Surge branding (Obsidian Dark Crimson Glass auth matching `LoginScreen.jsx` + Light Editorial HR/IT workspaces aligned with `surge-scenario-04.pdf`), interactive hire/exit/idempotency flows, and a built-in Surge Design Tokens specification drawer.
