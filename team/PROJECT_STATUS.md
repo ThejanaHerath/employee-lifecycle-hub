@@ -2,13 +2,13 @@
 
 > **AI Agent Instruction:** Read this file first at the start of any coding, QA, BA, or PM session to see the live state of every Sprint 1 and Sprint 2 workstream. When you complete or verify a story, update both your role's `team/<role>/PROGRESS.md` and the story's row below.
 
-- **Last Updated:** `2026-12-10`
+- **Last Updated:** `2026-12-14`
 - **Active Phase:** **Sprint 1 — All 17 stories ready for QA** *(Target Submission: **Monday, 21 December 2026**)*
 - **Live Infrastructure Status:**
   - **GitHub Repository:** `https://github.com/ThejanaHerath/employee-lifecycle-hub` (`READY`)
   - **Supabase PostgreSQL 17 & Auth (`ap-south-1`):** `https://ivxnivbhtqzfuzketlku.supabase.co` — All 9 tables, FK indexes, RLS policies, append-only audit trigger, and seeded rules (`READY`)
   - **FastAPI Backend (`backend/`):** Hosted auth, atomic HR writes, outbox delivery and monitoring endpoints verified (`READY_FOR_QA`). GitHub REST coverage uses a mocked transport.
-  - **React JS Frontend (`frontend/`):** Auth, HR workflows and progress, and the IT connector registry, inspector and sandbox are built (`READY_FOR_QA`).
+  - **React JS Frontend (`frontend/`):** Redesigned BA × UX enterprise dashboard shell, split Auth flows, Master-Detail HR workspace & progress inspector, and Master-Detail IT delivery/connector console with `QA / Demo Mode` verified via `vite build` (`READY_FOR_QA`).
   - **GitHub Test Organization (`GITHUB_TEST_ORG`):** `surge-lifecycle-sandbox` (`https://github.com/surge-lifecycle-sandbox`) with teams `engineering`, `qa`, and `product` created & token configured in `backend/.env` (`READY`)
   - **Jira Scrum Project (`t12thejana.atlassian.net`):** `ELH` (*Employee Lifecycle Hub*, Scrum Board `38`) — 9 Epics (`ELH-1..9`), 47 `"As a..."` User Stories (`ELH-10..56` with Story Points & 4-role assignees), 28 Sprint 1 Sub-tasks (`ELH-57..84`), and Active `ELH Sprint 1` (`21 Nov – 21 Dec 2026`) (`READY`)
 
@@ -35,7 +35,7 @@ The [six-screen Figma design and clickable desktop prototype](../README.md#desig
 
 | ID | Feature Summary | Pts | BA Spec & Design | Dev Build | QA Test (`TC-*`) | PO Sign-Off |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| `US-01` | Role-scoped Sign In & Server-Side RBAC | 2 | `READY` | `READY_FOR_QA` | `TODO` (`TC-AUTH-01..03`) | `PENDING` |
+| `US-01` | Role-scoped Sign In & Server-Side RBAC. Browser sign-in verified for all six hosted demo roles. | 2 | `READY` | `READY_FOR_QA` | `TODO` (`TC-AUTH-01..03`) | `PENDING` |
 | `US-02` | Sign Out & Session Invalidation | 1 | `READY` | `READY_FOR_QA` | `TODO` (`TC-AUTH-04`) | `PENDING` |
 | `US-03` | Forgot Password Reset Request (Login Link) | 2 | `READY` | `READY_FOR_QA` | `TODO` (`TC-AUTH-05..07`) | `PENDING` |
 | `US-04` | Complete Password Reset via One-Time Email Link | 3 | `READY` | `READY_FOR_QA` | `TODO` (`TC-AUTH-08..11`) | `PENDING` |

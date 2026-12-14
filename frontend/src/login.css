@@ -1,0 +1,74 @@
+.surge-login {
+  color-scheme: dark;
+  font-family: "Instrument Sans Variable", system-ui, sans-serif;
+}
+
+.surge-login-heading {
+  font-family: "Inter Tight Variable", "Instrument Sans Variable", system-ui, sans-serif;
+}
+
+.surge-login-backdrop {
+  background:
+    radial-gradient(ellipse 35% 58% at 71% -11%, #751013 34%, #a0090e 82%, #ef111a 96%, #9d070d 97%, transparent 103%),
+    radial-gradient(ellipse at 99% 44%, #97070c 0%, #5b070b 48%, transparent 69%),
+    linear-gradient(110deg, #131212 36%, #280a0c 68%, #66070b);
+  mask-image: linear-gradient(90deg, transparent 27%, #0006 50%, #000 70%);
+}
+
+.surge-login-backdrop::before,
+.surge-login-backdrop::after {
+  position: absolute;
+  content: "";
+}
+
+/* The charcoal fold curls across the upper red surface. */
+.surge-login-backdrop::before {
+  inset: -8% 20% 5% -25%;
+  border-radius: 0 21% 62% 0 / 0 30% 70% 0;
+  background:
+    radial-gradient(ellipse at 99% 17%, #250304 4%, #48090b 22%, transparent 47%),
+    radial-gradient(ellipse at 86% 97%, #42070a 0%, transparent 40%),
+    linear-gradient(113deg, #131212 55%, #1b1112 73%, #41080a 94%);
+  mask-image: linear-gradient(#000 48%, #000d 74%, transparent);
+}
+
+.surge-login-backdrop::after {
+  top: 87%;
+  left: 31%;
+  width: 125%;
+  height: 95%;
+  border-radius: 37% 0 0 0 / 43% 0 0 0;
+  transform: rotate(-25deg);
+  transform-origin: top left;
+  background:
+    linear-gradient(90deg, #131212 0%, transparent 32%),
+    radial-gradient(ellipse at 61% 11%, #861014 0%, transparent 66%),
+    linear-gradient(180deg, #b10a13 0%, #75070c 10%, #43080b 35%, #520509 100%);
+}
+
+.surge-login-card {
+  background: #30191d;
+  box-shadow: 0 20px 55px #08020355, inset 0 1px 0 #ffffff0d;
+}
+
+@supports ((backdrop-filter: blur(24px)) or (-webkit-backdrop-filter: blur(24px))) {
+  .surge-login-card {
+    background: linear-gradient(155deg, #391e22cc, #34171ac9 55%, #251216e8);
+    -webkit-backdrop-filter: blur(24px) saturate(125%);
+    backdrop-filter: blur(24px) saturate(125%);
+  }
+}
+
+.surge-login :is(a, button, input):focus-visible {
+  outline: 2px solid #ff9ca5;
+  outline-offset: 2px;
+}
+
+.surge-login-link {
+  color: #ffbec6;
+  text-underline-offset: 3px;
+}
+
+.surge-login-input {
+  @apply h-12 w-full rounded-lg border border-[#a78a90] bg-[#211012]/90 pl-10 text-base text-white sm:text-[15px];
+}

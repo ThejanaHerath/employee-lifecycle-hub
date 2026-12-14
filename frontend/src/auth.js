@@ -36,6 +36,7 @@ async function requestApi(path, { body, token, method = 'POST', signal } = {}) {
   const headers = new Headers()
   if (body) headers.set('Content-Type', 'application/json')
   if (token) headers.set('Authorization', `Bearer ${token}`)
+  const timeout = AbortSignal.timeout(20_000)
   let response
   try {
     response = await fetch(`${apiBase}${path}`, {
@@ -43,10 +44,11 @@ async function requestApi(path, { body, token, method = 'POST', signal } = {}) {
       headers,
       body: body ? JSON.stringify(body) : undefined,
       cache: 'no-store',
-      signal,
+      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
     })
   } catch {
-    throw new Error('The hub is unavailable. Check your connection and try again.')
+    if (timeout.aborted) throw new ApiError(504, 'The hub took too long to respond. Try again.')
+    throw new ApiError(503, 'The hub is unavailable. Check your connection and try again.')
   }
   if (response.status === 204) return
   const payload = await response.json().catch(() => ({}))

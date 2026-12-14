@@ -1,3 +1,4 @@
+import asyncio
 import base64
 import binascii
 import json
@@ -19,6 +20,9 @@ from .config import Settings
 from .db import get_session_profile
 from .mail_capture import CAPTURE_EMAILS, CapturedInbox
 from .profiles import Profile
+
+
+SESSION_PROFILE_TIMEOUT_SECONDS = 10
 
 
 def token_claims(token: str) -> dict:
@@ -110,7 +114,8 @@ class SupabaseAuth:
         except (ValueError, TypeError, KeyError):
             raise invalid_session() from None
         try:
-            active, profile = await get_session_profile(self.engine, user_id, session_id)
+            async with asyncio.timeout(SESSION_PROFILE_TIMEOUT_SECONDS):
+                active, profile = await get_session_profile(self.engine, user_id, session_id)
         except (OSError, SQLAlchemyError):
             raise auth_unavailable() from None
         if not active:

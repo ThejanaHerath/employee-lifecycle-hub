@@ -21,7 +21,7 @@ def create_database_engine(database_url: str) -> AsyncEngine:
         f"postgresql+psycopg://{url}",
         pool_pre_ping=True,
         hide_parameters=True,
-        connect_args={"prepare_threshold": None, "sslmode": "require"},
+        connect_args={"prepare_threshold": None, "sslmode": "require", "connect_timeout": 8},
     )
 
 

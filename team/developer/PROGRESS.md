@@ -2,7 +2,7 @@
 
 - **Owner:** **Thejana Herath** (`CB017303`) — **Developer**
 - **Coding Assistants:** OpenAI Codex / Antigravity
-- **Last Updated:** `2026-12-09`
+- **Last Updated:** `2026-12-14`
 
 > **Agent Rule:** Whenever you implement, test, or fix code in `backend/` or `frontend/`, check off the completed items below, update the **API & UI Readiness Table** so QA (`team/qa/`) knows what is testable, and append an entry to the **Developer Activity Log**.
 
@@ -36,6 +36,8 @@
 - [x] `US-03`: **Forgot password?** link on login opening work-email reset request (neutral confirmation + rate limiting).
 - [x] `US-04`: Reset-password completion via Supabase PKCE and an opt-in local captured inbox.
 - [x] `US-05`: **Change password** entry from sign-in and the workspace requiring active session + current-password verification.
+- [x] Matched the Surge login reference in React and Tailwind and verified the desktop and mobile layout, keyboard form controls, and local sign-in and recovery (`US-01`, `US-03`, `US-05`).
+- [x] Updated the login to the Surge dark-glass design and checked the failed sign-in state at 1440 × 810 and the form-first layout at 390px (`US-01`).
 
 ### Group B — HR Employee Directory, Hire & Exit (`US-06` – `US-09`)
 - [x] `US-06`: `POST /api/employees` & HR Register Hire form committing `employees` + `lifecycle_events` (`employee.hired`, `seq=1`) + `event_deliveries` + `audit_logs` in **one atomic DB transaction** (rejecting duplicates `409` & non-HR `403`).
@@ -71,7 +73,7 @@
 
 | Module / Endpoint Group | Related Stories | Status | Notes for Sathushka (QA) |
 | :--- | :--- | :---: | :--- |
-| Auth & Password Flows (`/login`, `/forgot-password`, `/reset-password`, `/change-password`, `/api/auth/*`) | `US-01`..`US-05` | `READY_FOR_QA` | Six confirmed roles seeded on hosted Supabase. Developer live verification passed using Supabase-generated reset links in the captured inbox. The local suite covers `TC-AUTH-01..15`. |
+| Auth & Password Flows (`/login`, `/forgot-password`, `/reset-password`, `/change-password`, `/api/auth/*`) | `US-01`..`US-05` | `READY_FOR_QA` | Verified sign-in, role routing, and sign-out in the browser for all six hosted demo accounts. The dark-glass login was checked at 1440 × 810 and 390px with the local test provider. Hosted password recovery was verified with the captured inbox. The local suite covers TC-AUTH-01 through TC-AUTH-15 and a database timeout after accepted credentials. |
 | HR Employees API & UI (`/employees`, `/api/employees`, `/api/employees/{id}/exit`) | `US-06`..`US-09` | `READY_FOR_QA` | `TC-HR-01..10` passed against disposable PostgreSQL 17 databases using the repository migration. The hosted directory returned `200` for HR and `403` for IT Admin. |
 | Connectors & Outbox Worker (`Mock Workspace` + `Real GitHub Org`) | `US-10`..`US-15` | `READY_FOR_QA` | Verified seeded routing, Mock Workspace, duplicate suppression and mocked GitHub REST behavior. Live GitHub QA needs the sandbox org and token configured. |
 | IT Delivery Inspector & HR Progress Badges (`/api/deliveries`, `/api/employees/{id}/setup-progress`) | `US-16`..`US-17` | `READY_FOR_QA` | IT sees the event envelope, dispatch status and observed access. HR sees platform progress for the current employee transition. |
@@ -86,3 +88,8 @@
 - **`2026-12-09` (Thejana + Codex):** Built Milestone 3 (`US-10..17`) and verified the four hosted connector definitions and six seeded mappings. All 49 pytest cases and the Vite production build passed. The browser smoke test proved hire, one Mock Workspace grant, duplicate suppression, exit revocation and both IT and HR status views. The smoke test used disposable PostgreSQL and mocked GitHub.
 - **`2026-12-09` (Codex):** Prepared a browser-based design review for the six operational screens. Checked 72 page, width and state combinations and the primary prototype flows.
 - **`2026-12-10` (Codex):** Added the editable Figma design, responsive frames, review states and desktop prototype to the linked design review. Verified the native canvas and recorded the results in the design system.
+- **`2026-12-10` (Thejana + Antigravity):** Redesigned the React frontend (`App.jsx`, `Employees.jsx`, `ITConsole.jsx`, `ui.jsx`, `style.css`) based on the BA × UX consensus dashboard architecture: replaced the dead-end `/workspace` lobby with a split enterprise Auth experience and persistent role-scoped SPA app shell, upgraded HR Directory to a live Master-Detail split with status filters, `Seq v*` contract pills, conditional leave/exit disclosure, and live `SetupProgress` preview (`US-06..09`, `US-17`), and upgraded IT Console to a filterable Two-Column Truth Table (`Request Dispatch` vs. `Observed Platform Access`) with a docked Event JSON & Diagnostics Inspector and header `QA / Demo Mode` toggle (`US-10..16`). Verified clean `npm run build`.
+- **`2026-12-14`** — Implemented the Surge login reference and verified empty initial fields, consistent credential errors, password visibility, keyboard submission, HR and IT routing, and the password recovery and change-password entry points. The Vite build and 25 auth tests passed.
+- **`2026-12-14`** — Recreated the folded-ribbon backdrop in CSS, applied the glass treatment to the sign-in card, and removed the workflow diagram from the login. Verified keyboard focus, Enter submission, the password toggle, HR redirect, and both password links with the local test provider. The Vite build and 25 auth tests passed.
+- **`2026-12-14`** — Diagnosed a local PostgreSQL connectivity timeout after Supabase accepted HR credentials. Bounded the database session check and browser API requests. Verified that the login displays a service error and re-enables Sign in. The Vite build and 26 auth tests passed.
+- **`2026-12-14`** — Reset the five approved hosted demo account passwords after confirming the credential mismatch. Verified that all six demo accounts reach their assigned workspaces and can sign out through the browser (`US-01`, `US-02`).

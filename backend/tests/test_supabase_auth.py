@@ -59,6 +59,42 @@ def test_live_role_checks_go_through_auth_and_active_database_session(monkeypatc
     asyncio.run(exercise())
 
 
+def test_hosted_sign_in_revokes_session_when_profile_database_times_out(monkeypatch):
+    user_id = uuid4()
+    token = provider_token(user_id, uuid4(), "password")
+    calls = []
+
+    async def stalled_database(*_):
+        await asyncio.Event().wait()
+
+    monkeypatch.setattr("app.supabase_auth.get_session_profile", stalled_database)
+    monkeypatch.setattr("app.supabase_auth.SESSION_PROFILE_TIMEOUT_SECONDS", 0.01)
+
+    def auth_server(request):
+        path = request.url.path
+        calls.append(path)
+        if path.endswith("/token"):
+            return httpx.Response(200, json={"access_token": token})
+        if path.endswith("/user"):
+            return httpx.Response(200, json={"id": str(user_id)})
+        assert path.endswith("/logout") and request.url.params["scope"] == "local"
+        return httpx.Response(204)
+
+    async def exercise():
+        settings = Settings(_env_file=None, supabase_publishable_key="sb_publishable_fixture")
+        async with httpx.AsyncClient(
+            base_url="https://project.example/auth/v1/", transport=httpx.MockTransport(auth_server)
+        ) as client:
+            auth = SupabaseAuth(settings, client, object())
+            with pytest.raises(AuthProblem) as unavailable:
+                await auth.sign_in("hr@surge-demo.test", "test-only-password")
+            assert unavailable.value.status == 503
+
+    asyncio.run(exercise())
+
+    assert calls == ["/auth/v1/token", "/auth/v1/user", "/auth/v1/logout"]
+
+
 @pytest.mark.parametrize("method", ["recovery", "oauth"])
 def test_hosted_pkce_reset_only_accepts_recovery_codes(method):
     token = provider_token(uuid4(), uuid4(), method)
