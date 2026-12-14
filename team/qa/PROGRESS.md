@@ -26,23 +26,23 @@
 
 | Test ID(s) | Story | Test Focus (Happy Path & Negative / Security Checks) | Case Drafted? | Execution Status |
 | :--- | :---: | :--- | :---: | :---: |
-| `TC-AUTH-01`..`03` | `US-01` | Valid role sign-in, generic invalid-credential message, unauthenticated `401` denial | `[x]` | `DRAFTED` |
-| `TC-AUTH-04` | `US-02` | Sign-out terminates session; subsequent protected call rejected | `[x]` | `DRAFTED` |
-| `TC-AUTH-05`..`07` | `US-03` | **Forgot password?** request, identical response for known/unknown emails, rate limiting | `[x]` | `DRAFTED` |
-| `TC-AUTH-08`..`11` | `US-04` | Valid one-time password reset, expired/reused link rejected, old password rejected | `[x]` | `DRAFTED` |
-| `TC-AUTH-12`..`15` | `US-05` | **Change password** from login, valid update, wrong current password rejected, unauth denied | `[x]` | `DRAFTED` |
-| `TC-HR-01`..`05` | `US-06` | Atomic Hire + `employee.hired` event, duplicate email `409`, field validation, rollback, non-HR `403` | `[x]` | `DRAFTED` |
-| `TC-HR-06`..`07` | `US-07` | HR directory search by name/email; non-HR role blocked with `403` | `[x]` | `DRAFTED` |
-| `TC-HR-08` | `US-08` | Open employee record and verify authoritative fields & `sequence_version` | `[x]` | `DRAFTED` |
-| `TC-HR-09`..`10` | `US-09` | Record employee exit atomically (`employee.exited`); duplicate exit request rejected | `[x]` | `DRAFTED` |
-| `TC-CFG-01` | `US-10` | IT Admin views configured connectors & statuses; non-authorized role check | `[x]` | `DRAFTED` |
-| `TC-CON-01` | `US-11` | Commit hire event -> Mock Workspace creates 1 active account & mapped grant | `[x]` | `DRAFTED` |
-| `TC-GH-01`..`02` | `US-12` | Commit hire event -> **Real GitHub Org** team invite/membership created; missing handle handled | `[x]` | `DRAFTED` |
-| `TC-CON-02` | `US-13` | Commit exit event -> Mock Workspace revokes hub-managed grants | `[x]` | `DRAFTED` |
-| `TC-GH-03` | `US-14` | Commit exit event -> **Real GitHub Org** membership / pending invite revoked | `[x]` | `DRAFTED` |
-| `TC-IDEM-01`..`02` | `US-15` | Redeliver & overlap same hire event -> still exactly 1 account & 1 grant per platform | `[x]` | `DRAFTED` |
-| `TC-MON-01`..`02` | `US-16` | IT Admin inspects succeeded & failed deliveries (sanitized error, dispatch vs observed state) | `[x]` | `DRAFTED` |
-| `TC-MON-03` | `US-17` | HR views per-platform onboarding progress badges without raw stack traces/secrets | `[x]` | `DRAFTED` |
+| `TC-AUTH-01`..`03` | `US-01` | Valid role sign-in, generic invalid-credential message, unauthenticated `401` denial | `[x]` | `PASS` *(Live API + pytest)* |
+| `TC-AUTH-04` | `US-02` | Sign-out terminates session; subsequent protected call rejected | `[x]` | `PASS` *(pytest; capture UI shot)* |
+| `TC-AUTH-05`..`07` | `US-03` | **Forgot password?** request, identical response for known/unknown emails, rate limiting | `[x]` | `PASS` *(Live `/inbox` 404 + pytest)* |
+| `TC-AUTH-08`..`11` | `US-04` | Valid one-time password reset, expired/reused link rejected, old password rejected | `[x]` | `PASS` *(pytest; capture UI shot)* |
+| `TC-AUTH-12`..`15` | `US-05` | **Change password** from login, valid update, wrong current password rejected, unauth denied | `[x]` | `PASS` *(Live 401 + pytest)* |
+| `TC-HR-01`..`05` | `US-06` | Atomic Hire + `employee.hired` event, duplicate email `409`, field validation, rollback, non-HR `403` | `[x]` | `IN_PROGRESS` *(BUG-002/003 logged; needs Docker PG / live HR run)* |
+| `TC-HR-06`..`07` | `US-07` | HR directory search by name/email; non-HR role blocked with `403` | `[x]` | `DRAFTED` *(Needs live HR/IT run)* |
+| `TC-HR-08` | `US-08` | Open employee record and verify authoritative fields & `sequence_version` | `[x]` | `DRAFTED` *(Needs live HR run)* |
+| `TC-HR-09`..`10` | `US-09` | Record employee exit atomically (`employee.exited`); duplicate exit request rejected | `[x]` | `DRAFTED` *(Needs live HR run)* |
+| `TC-CFG-01` | `US-10` | IT Admin views configured connectors & statuses; non-authorized role check | `[x]` | `IN_PROGRESS` *(Live DB 4 connectors + unauth 401 verified)* |
+| `TC-CON-01` | `US-11` | Commit hire event -> Mock Workspace creates 1 active account & mapped grant | `[x]` | `DRAFTED` *(Needs live E2E run)* |
+| `TC-GH-01`..`02` | `US-12` | Commit hire event -> **Real GitHub Org** team invite/membership created; missing handle handled | `[x]` | `BLOCKED` *(Need 2 test GitHub handles)* |
+| `TC-CON-02` | `US-13` | Commit exit event -> Mock Workspace revokes hub-managed grants | `[x]` | `DRAFTED` *(Needs live E2E run)* |
+| `TC-GH-03` | `US-14` | Commit exit event -> **Real GitHub Org** membership / pending invite revoked | `[x]` | `BLOCKED` *(Need 2 test GitHub handles)* |
+| `TC-IDEM-01`..`02` | `US-15` | Redeliver & overlap same hire event -> still exactly 1 account & 1 grant per platform | `[x]` | `DRAFTED` *(Needs live E2E + Docker PG)* |
+| `TC-MON-01`..`02` | `US-16` | IT Admin inspects succeeded & failed deliveries (sanitized error, dispatch vs observed state) | `[x]` | `IN_PROGRESS` *(`TC-MON-02` live sanitized error verified)* |
+| `TC-MON-03` | `US-17` | HR views per-platform onboarding progress badges without raw stack traces/secrets | `[x]` | `DRAFTED` *(Needs live HR run)* |
 
 ---
 
@@ -65,4 +65,5 @@
 
 ## 6. QA Activity Log
 - **`2026-12-08`:** Initialized `team/qa/` workspace and Sprint 1 test execution matrix (`36` planned test cases across `US-01`–`US-17`).
-- **`2026-12-15`:** Pre-populated all `36` structured Sprint 1 Manual Test Cases (`TC-AUTH-01`..`TC-MON-03`) into `Project Management/Template for Mannual Test Case.docx` and mirrored them in `team/qa/SPRINT_1_MANUAL_TEST_CASES.md`, ready for live execution and Actual Outcome / Pass-Fail recording.
+- **`2026-12-15`:** Pre-populated all `36` structured Sprint 1 Manual Test Cases (`TC-AUTH-01`..`TC-MON-03`) into `Project Management/Template for Mannual Test Case.docx` and mirrored them in `team/qa/SPRINT_1_MANUAL_TEST_CASES.md`.
+- **`2026-12-15` (QA Kickoff Execution):** Executed automated `pytest -v` (`27 passed, 23 skipped` awaiting Docker Postgres), verified frontend `vite build` (`PASS`), ran live FastAPI + Supabase security checks (`TC-AUTH-02`, `TC-AUTH-03`, `TC-AUTH-05`, `TC-AUTH-15` all `PASS`), verified live `surge-lifecycle-sandbox` GitHub Org API (`HTTP 200`, teams `['engineering', 'product', 'qa']`, `X-GitHub-Api-Version: 2026-03-10` accepted), verified live `TC-MON-02` sanitized error output, and logged `BUG-001` (`VERIFIED_CLOSED`), `BUG-002` (`OPEN`), and `BUG-003` (`OPEN`) in `BUGS_AND_DEFECTS.md`. Blocked on 2 real test GitHub handles (`TC-GH-01..03`) and Docker Desktop start for full `50/50` Postgres pytest evidence.

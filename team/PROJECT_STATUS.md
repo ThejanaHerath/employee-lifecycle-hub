@@ -24,7 +24,7 @@ The [six-screen Figma design and clickable desktop prototype](../README.md#desig
 | :--- | :--- | :--- | :--- | :--- |
 | **Developer** | Thejana (`CB017303`) | Hosted auth, HR core, worker, connectors and monitoring (`US-01..17`); `surge-lifecycle-sandbox` org & teams configured | Live end-to-end GitHub Org verification & Sprint 1 QA bug fixes | None |
 | **Business Analyst** | Sathushka (`CB017304`) | 6 Personas, 47-story SMART AC spec, Use Case + 27-tab Activity `.drawio` diagrams, Surge Global interactive Sprint 1 UI mockup (`team/ba/mockups/surge-lifecycle-hub-mockup.html`), Slide-11 tables in `Sprint_1_Documentation_ELH.docx` | Draw 4 Sprint 1 UI wireframes, Sequence Diagram & DB ERD, PO story acceptance | None |
-| **QA Engineer** | Pasindu (`CB018860`) | Test ID mapping (`TC-*`) defined for all 47 stories; all 36 Sprint 1 manual cases pre-populated in `Template for Mannual Test Case.docx` & `team/qa/SPRINT_1_MANUAL_TEST_CASES.md` | Execute all 36 Sprint 1 Manual & API tests (`US-01..17` all `READY_FOR_QA`!), fill Actual Outcome/Pass-Fail, log bugs in `BUGS_AND_DEFECTS.md` | None |
+| **QA Engineer** | Pasindu (`CB018860`) | 36 Sprint 1 manual cases drafted (`Template for Mannual Test Case.docx` & `SPRINT_1_MANUAL_TEST_CASES.md`); `US-01..05` (`TC-AUTH-01..15`) & `TC-MON-02` verified `PASS`; `BUG-001` closed, `BUG-002` & `BUG-003` logged in `BUGS_AND_DEFECTS.md` | Execute remaining 20 live HR, Connector, Live GitHub Org (`TC-GH-01..03`) & Idempotency tests + run full `50/50` Postgres `pytest` | Need 2 test GitHub usernames & Docker Desktop running |
 | **Scrum Master** | Janith (`CB016392`) | Jira `ELH` Scrum board (`ELH-1..84`), Active Sprint 1 (`21 Nov – 21 Dec`), Story Points, Roadmap PDF, `Sprint_1_Documentation_ELH.docx` draft | Capture Before (`EDELP`) / After (`ELH`) screenshots, maintain Daily Standups & Meeting Minutes | None |
 
 ---
@@ -35,12 +35,12 @@ The [six-screen Figma design and clickable desktop prototype](../README.md#desig
 
 | ID | Feature Summary | Pts | BA Spec & Design | Dev Build | QA Test (`TC-*`) | PO Sign-Off |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| `US-01` | Role-scoped Sign In & Server-Side RBAC. Browser sign-in verified for all six hosted demo roles. | 2 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-AUTH-01..03`) | `PENDING` |
-| `US-02` | Sign Out & Session Invalidation | 1 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-AUTH-04`) | `PENDING` |
-| `US-03` | Forgot Password Reset Request (Login Link) | 2 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-AUTH-05..07`) | `PENDING` |
-| `US-04` | Complete Password Reset via One-Time Email Link | 3 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-AUTH-08..11`) | `PENDING` |
-| `US-05` | Authenticated Change Password Flow | 2 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-AUTH-12..15`) | `PENDING` |
-| `US-06` | HR Register New Hire & Atomic `employee.hired` Outbox | 5 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-HR-01..05`) | `PENDING` |
+| `US-01` | Role-scoped Sign In & Server-Side RBAC. Browser sign-in verified for all six hosted demo roles. | 2 | `READY` | `READY_FOR_QA` | `PASSED` (`TC-AUTH-01..03`) | `PENDING` |
+| `US-02` | Sign Out & Session Invalidation | 1 | `READY` | `READY_FOR_QA` | `PASSED` (`TC-AUTH-04`) | `PENDING` |
+| `US-03` | Forgot Password Reset Request (Login Link) | 2 | `READY` | `READY_FOR_QA` | `PASSED` (`TC-AUTH-05..07`) | `PENDING` |
+| `US-04` | Complete Password Reset via One-Time Email Link | 3 | `READY` | `READY_FOR_QA` | `PASSED` (`TC-AUTH-08..11`) | `PENDING` |
+| `US-05` | Authenticated Change Password Flow | 2 | `READY` | `READY_FOR_QA` | `PASSED` (`TC-AUTH-12..15`) | `PENDING` |
+| `US-06` | HR Register New Hire & Atomic `employee.hired` Outbox | 5 | `READY` | `READY_FOR_QA` | `IN_PROGRESS` (`TC-HR-01..05` · `BUG-002/003`) | `PENDING` |
 | `US-07` | HR Search & List Employee Directory | 2 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-HR-06..07`) | `PENDING` |
 | `US-08` | HR Open Authoritative Employee Detail View | 1 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-HR-08`) | `PENDING` |
 | `US-09` | HR Record Employee Exit & Atomic `employee.exited` | 2 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-HR-09..10`) | `PENDING` |
