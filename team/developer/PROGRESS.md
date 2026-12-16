@@ -2,7 +2,7 @@
 
 - **Owner:** **Thejana Herath** (`CB017303`) — **Developer**
 - **Coding Assistants:** OpenAI Codex / Antigravity
-- **Last Updated:** `2026-12-14`
+- **Last Updated:** `2026-12-16`
 
 > **Agent Rule:** Whenever you implement, test, or fix code in `backend/` or `frontend/`, check off the completed items below, update the **API & UI Readiness Table** so QA (`team/qa/`) knows what is testable, and append an entry to the **Developer Activity Log**.
 
@@ -23,8 +23,8 @@
 ### Environment & Scaffolding
 - [x] Install Python 3.12.10 for the Windows user and create `backend/.venv`.
 - [x] Configure `SUPABASE_SECRET_KEY` and the Session Pooler `DATABASE_URL` in git-ignored `backend/.env`.
-- [ ] Configure `GITHUB_TEST_ORG` and `GITHUB_ORG_TOKEN` in git-ignored `backend/.env`.
-- [ ] Create dedicated GitHub Education Test Organization (e.g., `surge-lifecycle-sandbox`) with teams `engineering`, `qa`, `product`.
+- [x] Configure `GITHUB_TEST_ORG` and `GITHUB_ORG_TOKEN` in git-ignored `backend/.env`.
+- [x] Create dedicated GitHub Education Test Organization (e.g., `surge-lifecycle-sandbox`) with teams `engineering`, `qa`, `product`.
 - [x] Scaffold `backend/` FastAPI application (`app/main.py`, `app/config.py`, `app/db.py`, `app/auth.py`, `requirements.txt`, `pytest` setup).
 - [x] Scaffold `frontend/` React (**JavaScript `.jsx`**) + Vite + Tailwind CSS + `@supabase/supabase-js` client.
 - [x] Build the six-role seed helper with preview and explicit apply options.
@@ -93,3 +93,4 @@
 - **`2026-12-14`** — Recreated the folded-ribbon backdrop in CSS, applied the glass treatment to the sign-in card, and removed the workflow diagram from the login. Verified keyboard focus, Enter submission, the password toggle, HR redirect, and both password links with the local test provider. The Vite build and 25 auth tests passed.
 - **`2026-12-14`** — Diagnosed a local PostgreSQL connectivity timeout after Supabase accepted HR credentials. Bounded the database session check and browser API requests. Verified that the login displays a service error and re-enables Sign in. The Vite build and 26 auth tests passed.
 - **`2026-12-14`** — Reset the five approved hosted demo account passwords after confirming the credential mismatch. Verified that all six demo accounts reach their assigned workspaces and can sign out through the browser (`US-01`, `US-02`).
+- **`2026-12-16` (Thejana + Antigravity):** Fixed `BUG-002`, `BUG-003`, and `BUG-004` (`US-06`, `US-08`). Replaced free-text `<input list=...>` + `<datalist>` fields for `job_role` and `department_team` with native `<select>` dropdowns (`HireSelect`) and replaced raw `` (`Seq v1`) `` backticks with a styled `<code>` pill in `frontend/src/Employees.jsx`. Added `is_manager` migration (`supabase/migrations/20261216120000_add_employee_is_manager.sql`), applied it to live Supabase, deleted scratch `Januli` test records, and seeded 3 active department managers (`MGR-001` Roshan Jayawardena, `MGR-002` Nimali Perera, `MGR-003` Kasun Wijesinghe; mirrored in `supabase/seed_managers.sql`). Added `managers_only=true` filtering + server-side `422` manager validation (`backend/app/employees.py`, `backend/app/routers/employees.py`), `ManagerBadge` on HR Directory/Detail views, and `test_bug_004_only_active_managers_are_listed_and_accepted_as_manager` in `backend/tests/test_employees_api.py`. Verified clean `vite build`, `27 passed, 24 skipped` non-Docker `pytest`, and live Supabase `search_directory(managers_only=True)` query.

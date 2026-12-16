@@ -16,10 +16,7 @@ from app.config import Settings
 from app.main import create_app
 
 PASSWORD = "Local-hr-test-passphrase"
-MIGRATION = (
-    Path(__file__).resolve().parents[2]
-    / "supabase/migrations/20261208100500_init_lifecycle_hub_schema.sql"
-)
+MIGRATIONS_DIR = Path(__file__).resolve().parents[2] / "supabase/migrations"
 TABLES = ("employees", "lifecycle_events", "event_deliveries", "audit_logs")
 HIRE = {
     "employee_code": "EMP-1001",
@@ -64,7 +61,8 @@ def hr_hub(postgres_admin):
                 create table auth.users (id uuid primary key);
                 create function auth.uid() returns uuid language sql stable as 'select null::uuid';
             """)
-            database.execute(MIGRATION.read_text(encoding="utf-8-sig"))
+            for migration in sorted(MIGRATIONS_DIR.glob("*.sql")):
+                database.execute(migration.read_text(encoding="utf-8-sig"))
 
         engine = create_async_engine(
             database_url.set(drivername="postgresql+psycopg").render_as_string(hide_password=False),
@@ -106,6 +104,30 @@ def record_exit(client, headers, employee_id, exit_date="2026-12-20"):
     return client.post(
         f"/api/employees/{employee_id}/exit", json={"exit_date": exit_date}, headers=headers
     )
+
+
+def seed_manager(
+    database,
+    *,
+    employee_code="MGR-001",
+    full_name="Roshan Jayawardena",
+    work_email="manager@surge-demo.test",
+    job_role="Engineering Manager",
+    department_team="Engineering",
+    employment_status="ACTIVE",
+):
+    row = database.execute(
+        """
+        insert into public.employees
+            (employee_code, full_name, work_email, job_role, department_team,
+             employment_status, start_date, sequence_version, is_manager)
+        values (%s, %s, %s, %s, %s, %s, '2025-01-15', 1, true)
+        returning id, employee_code, full_name, work_email, job_role, department_team,
+                  employment_status, is_manager
+        """,
+        (employee_code, full_name, work_email, job_role, department_team, employment_status),
+    ).fetchone()
+    return {**row, "id": str(row["id"])}
 
 
 def counts(database):
@@ -228,18 +250,67 @@ def test_tc_hr_07_non_hr_cannot_list_read_or_exit_employees(hr_hub, hr_headers):
 
 
 def test_tc_hr_08_detail_shows_authoritative_fields_version_and_manager(hr_hub, hr_headers):
-    client, _ = hr_hub
-    manager = hire(client, hr_headers, full_name="Roshan Jayawardena", employee_code="EMP-1010",
-                   work_email="roshan@surge-demo.test").json()
+    client, database = hr_hub
+    manager = seed_manager(database)
     employee = hire(client, hr_headers, manager_id=manager["id"]).json()
     response = client.get(f"/api/employees/{employee['id']}", headers=hr_headers)
     assert response.status_code == 200
     detail = response.json()
     assert {key: detail[key] for key in HIRE} == HIRE
+    assert detail["is_manager"] is False
     assert detail["manager_id"] == manager["id"] and detail["manager_name"] == manager["full_name"]
     assert detail["employment_status"] == "ACTIVE" and detail["sequence_version"] == 1
     assert detail["id"] == employee["id"] and detail["exit_date"] is None
     assert client.get(f"/api/employees/{uuid4()}", headers=hr_headers).status_code == 404
+
+
+def test_bug_004_only_active_managers_are_listed_and_accepted_as_manager(hr_hub, hr_headers):
+    client, database = hr_hub
+    active_manager = seed_manager(database)
+    exited_manager = seed_manager(
+        database,
+        employee_code="MGR-002",
+        full_name="Former Manager",
+        work_email="former.manager@surge-demo.test",
+        employment_status="EXITED",
+    )
+    regular = hire(client, hr_headers).json()
+    assert regular["is_manager"] is False
+
+    # Directory lists all staff (including active managers with is_manager=True)
+    directory = client.get("/api/employees", headers=hr_headers).json()["items"]
+    assert {row["employee_code"]: row["is_manager"] for row in directory} == {
+        "EMP-1001": False,
+        "MGR-001": True,
+        "MGR-002": True,
+    }
+
+    # Manager picker query returns ONLY active designated managers (never regular hires or exited managers)
+    managers_only = client.get("/api/employees", headers=hr_headers, params={"managers_only": "true"})
+    assert managers_only.status_code == 200
+    assert [row["employee_code"] for row in managers_only.json()["items"]] == ["MGR-001"]
+
+    # Backend rejects both regular employees and exited managers as manager_id
+    non_manager_resp = hire(
+        client, hr_headers, employee_code="EMP-1002",
+        work_email="second@surge-demo.test", manager_id=regular["id"],
+    )
+    assert non_manager_resp.status_code == 422
+    exited_manager_resp = hire(
+        client, hr_headers, employee_code="EMP-1003",
+        work_email="third@surge-demo.test", manager_id=exited_manager["id"],
+    )
+    assert exited_manager_resp.status_code == 422
+    assert counts(database) == (3, 1, 2, 1)
+
+    # Active seeded manager succeeds
+    valid_resp = hire(
+        client, hr_headers, employee_code="EMP-1004",
+        work_email="fourth@surge-demo.test", manager_id=active_manager["id"],
+    )
+    assert valid_resp.status_code == 201
+    assert valid_resp.json()["manager_id"] == active_manager["id"]
+    assert valid_resp.json()["is_manager"] is False
 
 
 def test_tc_hr_09_exit_commits_new_version_event_deliveries_and_audit(hr_hub, hr_headers):

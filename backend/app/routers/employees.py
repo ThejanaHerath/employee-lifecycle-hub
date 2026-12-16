@@ -38,8 +38,11 @@ async def list_employees(
     q: Annotated[str, Query(max_length=200)] = "",
     limit: Annotated[int, Query(ge=1, le=50)] = 25,
     after: UUID | None = None,
+    managers_only: bool = False,
 ) -> DirectoryPage:
-    return await search_directory(database, q.strip(), limit, after)
+    return await search_directory(
+        database, q.strip(), limit, after, managers_only=managers_only,
+    )
 
 
 @router.get("/{employee_id}", response_model=Employee)

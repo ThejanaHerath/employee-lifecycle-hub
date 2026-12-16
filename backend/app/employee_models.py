@@ -42,6 +42,7 @@ class DirectoryEntry(BaseModel):
     job_role: str
     department_team: str
     employment_status: EmploymentStatus
+    is_manager: bool = False
 
 
 class Employee(DirectoryEntry):

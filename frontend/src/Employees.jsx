@@ -16,12 +16,21 @@ const directoryPath = '/employees'
 const hirePath = '/employees/new'
 const detailPath = (id) => `${directoryPath}/${id}`
 
-function listPath(query, after) {
+function listPath(query, after, { managersOnly = false } = {}) {
   const search = new URLSearchParams()
   if (query) search.set('q', query)
   if (after) search.set('after', after)
+  if (managersOnly) search.set('managers_only', 'true')
   const qs = search.toString()
   return qs ? `?${qs}` : ''
+}
+
+function ManagerBadge() {
+  return (
+    <span className="inline-flex items-center rounded-full border border-[#095e53]/25 bg-[#e3f2ed] px-2 py-0.5 text-[11px] font-semibold text-[#095e53]">
+      Manager
+    </span>
+  )
 }
 
 function platformHint(platform, phase) {
@@ -262,6 +271,7 @@ function DirectoryInspectorPane({ summaryItem, refreshKey, onEmployeeExited }) {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
               <h2 className="text-base font-semibold text-slate-900 truncate">{record.full_name}</h2>
+              {record.is_manager && <ManagerBadge />}
               <StatusBadge value={record.employment_status} />
               {detail && <SeqBadge version={detail.sequence_version} />}
             </div>
@@ -609,6 +619,7 @@ function EmployeeDirectory() {
                                   <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-medium text-slate-600">
                                     {employee.employee_code}
                                   </span>
+                                  {employee.is_manager && <ManagerBadge />}
                                 </div>
                                 <div className="text-xs text-slate-500 truncate">
                                   {employee.work_email}
@@ -685,6 +696,46 @@ function HireField({ label, name, hint, ...options }) {
   )
 }
 
+const SEEDED_JOB_ROLES = [
+  {
+    value: 'Software Engineer',
+    label: 'Software Engineer (GitHub: engineering · Workspace: #engineering)',
+  },
+  {
+    value: 'QA Engineer',
+    label: 'QA Engineer (GitHub: qa · Workspace: #qa)',
+  },
+  {
+    value: 'Product Manager',
+    label: 'Product Manager (GitHub: product · Workspace: #product)',
+  },
+]
+
+const SEEDED_TEAMS = ['Engineering', 'QA', 'Product']
+
+function HireSelect({ label, name, hint, placeholder, options, required }) {
+  return (
+    <label className="form-field">
+      <span>{label}</span>
+      <select name={name} defaultValue="" required={required}>
+        <option value="" disabled>
+          {placeholder}
+        </option>
+        {options.map((option) => {
+          const value = typeof option === 'string' ? option : option.value
+          const text = typeof option === 'string' ? option : option.label
+          return (
+            <option key={value} value={value}>
+              {text}
+            </option>
+          )
+        })}
+      </select>
+      {hint && <span className="field-help">{hint}</span>}
+    </label>
+  )
+}
+
 function ManagerPicker() {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState([])
@@ -694,10 +745,12 @@ function ManagerPicker() {
   useEffect(() => {
     const controller = new AbortController()
     const timer = window.setTimeout(() => {
-      employeeRequest(listPath(query.trim()), { signal: controller.signal })
+      employeeRequest(listPath(query.trim(), null, { managersOnly: true }), {
+        signal: controller.signal,
+      })
         .then(({ items }) => {
           if (controller.signal.aborted) return
-          setResults(items)
+          setResults(items.filter((item) => item.is_manager && item.employment_status !== 'EXITED'))
           setError('')
         })
         .catch(() => {
@@ -716,14 +769,14 @@ function ManagerPicker() {
   return (
     <fieldset className="rounded-xl border border-[#dce7e3] bg-[#f9fcfb] p-4 space-y-3">
       <legend className="px-2 text-xs font-semibold uppercase tracking-wider text-slate-600">
-        Reporting Line · Manager (optional)
+        Reporting Line · Department Manager (optional)
       </legend>
       <div className="hire-grid">
         <label className="form-field">
-          Filter directory by name or email
+          Filter department managers
           <input
             type="search"
-            placeholder="Search existing staff…"
+            placeholder="Search managers by name or email…"
             maxLength={200}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
@@ -739,9 +792,9 @@ function ManagerPicker() {
             }
           >
             <option value="">No manager assigned</option>
-            {options.map(({ id, full_name, employee_code }) => (
+            {options.map(({ id, full_name, department_team }) => (
               <option value={id} key={id}>
-                {full_name} ({employee_code})
+                {full_name} — {department_team}
               </option>
             ))}
           </select>
@@ -792,7 +845,8 @@ function RegisterHire() {
         <p className="description">
           Creates the authoritative employee record and publishes an atomic{' '}
           <code className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-xs">employee.hired</code>{' '}
-          event (`Seq v1`).
+          event (
+          <code className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-xs">Seq v1</code>).
         </p>
       </div>
 
@@ -833,34 +887,22 @@ function RegisterHire() {
                 defaultValue={new Date().toISOString().slice(0, 10)}
                 required
               />
-              <HireField
+              <HireSelect
                 label="Job role"
                 name="job_role"
-                list="seeded-job-roles"
-                placeholder="Software Engineer"
-                hint="Seeded rule roles: Software Engineer, QA Engineer, Product Manager"
-                maxLength={160}
+                placeholder="Select a mapped job role…"
+                hint="Restricted to active Sprint 1 access-mapping rules so Day-1 provisioning succeeds."
+                options={SEEDED_JOB_ROLES}
                 required
               />
-              <HireField
+              <HireSelect
                 label="Department or team"
                 name="department_team"
-                list="seeded-teams"
-                placeholder="Engineering"
-                maxLength={160}
+                placeholder="Select a department or team…"
+                options={SEEDED_TEAMS}
                 required
               />
             </div>
-            <datalist id="seeded-job-roles">
-              <option value="Software Engineer" />
-              <option value="QA Engineer" />
-              <option value="Product Manager" />
-            </datalist>
-            <datalist id="seeded-teams">
-              <option value="Engineering" />
-              <option value="QA" />
-              <option value="Product" />
-            </datalist>
           </div>
 
           <div className="space-y-4">
@@ -969,6 +1011,7 @@ function EmployeeDetail({ id }) {
               <div className="space-y-1.5 min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <h1>{employee.full_name}</h1>
+                  {employee.is_manager && <ManagerBadge />}
                   <StatusBadge value={employee.employment_status} />
                   <SeqBadge version={employee.sequence_version} />
                 </div>

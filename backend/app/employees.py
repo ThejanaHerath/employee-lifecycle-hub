@@ -13,9 +13,9 @@ from .profiles import Profile
 DETAIL = text("""
     select e.id, e.employee_code, e.full_name, e.work_email, e.github_username,
            e.jira_account_id, e.job_role, e.department_team, e.manager_id,
-           m.full_name as manager_name, e.employment_status, e.start_date,
-           e.leave_start_date, e.exit_date, e.sequence_version, e.created_by,
-           e.created_at, e.updated_at
+           m.full_name as manager_name, e.employment_status, e.is_manager,
+           e.start_date, e.leave_start_date, e.exit_date, e.sequence_version,
+           e.created_by, e.created_at, e.updated_at
     from public.employees e
     left join public.employees m on m.id = e.manager_id
     where e.id = :employee_id
@@ -31,13 +31,20 @@ async def employee_detail(connection: AsyncConnection, employee_id: UUID) -> Emp
 
 
 async def search_directory(
-    engine: AsyncEngine, query: str, limit: int, after: UUID | None,
+    engine: AsyncEngine,
+    query: str,
+    limit: int,
+    after: UUID | None,
+    *,
+    managers_only: bool = False,
 ) -> DirectoryPage:
     escaped = query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
     search = text("""
-        select id, employee_code, full_name, work_email, job_role, department_team, employment_status
+        select id, employee_code, full_name, work_email, job_role, department_team,
+               employment_status, is_manager
         from public.employees
         where (full_name ilike :pattern or work_email ilike :pattern)
+          and (not :managers_only or (is_manager = true and employment_status <> 'EXITED'))
           and (cast(:after as uuid) is null or (lower(full_name), id) > (
               select lower(cursor_row.full_name), cursor_row.id
               from public.employees cursor_row where cursor_row.id = :after
@@ -47,7 +54,10 @@ async def search_directory(
     """)
     async with engine.connect() as connection:
         result = await connection.execute(search, {
-            "pattern": f"%{escaped}%", "limit": limit + 1, "after": after,
+            "pattern": f"%{escaped}%",
+            "managers_only": managers_only,
+            "limit": limit + 1,
+            "after": after,
         })
         rows = result.mappings().all()
     return DirectoryPage(
@@ -127,6 +137,20 @@ async def register_hire(engine: AsyncEngine, hire: HireRequest, actor: Profile) 
             """), {"email": hire.work_email})
             if duplicate:
                 raise HTTPException(409, "An employee with that work email already exists.")
+            if hire.manager_id is not None:
+                manager = (await connection.execute(text("""
+                    select is_manager, employment_status
+                    from public.employees
+                    where id = :manager_id
+                """), {"manager_id": hire.manager_id})).mappings().one_or_none()
+                if manager is None:
+                    raise HTTPException(422, "Select an existing department manager.")
+                if not manager["is_manager"]:
+                    raise HTTPException(
+                        422, "Only designated department managers can be assigned as a manager.",
+                    )
+                if manager["employment_status"] == "EXITED":
+                    raise HTTPException(422, "An exited manager cannot be assigned to a new hire.")
             result = await connection.execute(text("""
                 insert into public.employees
                     (employee_code, full_name, work_email, github_username, jira_account_id, job_role,
