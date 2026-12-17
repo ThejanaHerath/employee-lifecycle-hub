@@ -118,18 +118,18 @@ function AuthForm({ path, homePath, authenticate, passwordUpdated, onPasswordCha
           </button>
         </form>
       )}
-      <nav aria-label="Password help" className="text-sub flex flex-wrap justify-center gap-3 border-t pt-4 text-sm font-semibold">
-        {login && !change ? (
-          <SpaLink className="underline underline-offset-4" href="/change-password">Change password</SpaLink>
-        ) : change && homePath ? (
-          <SpaLink href={homePath}>Back to workspace</SpaLink>
-        ) : (
-          <>
-            {reset && <SpaLink className="accent" href="/forgot-password">Request a new link</SpaLink>}
-            <SpaLink className="inline-flex items-center gap-1.5 hover:underline" href="/login"><ArrowLeft size={15} /> Back to sign in</SpaLink>
-          </>
-        )}
-      </nav>
+      {!(login && !change) && (
+        <nav aria-label="Password help" className="text-sub flex flex-wrap justify-center gap-3 border-t pt-4 text-sm font-semibold">
+          {change && homePath ? (
+            <SpaLink href={homePath}>Back to workspace</SpaLink>
+          ) : (
+            <>
+              {reset && <SpaLink className="accent" href="/forgot-password">Request a new link</SpaLink>}
+              <SpaLink className="inline-flex items-center gap-1.5 hover:underline" href="/login"><ArrowLeft size={15} /> Back to sign in</SpaLink>
+            </>
+          )}
+        </nav>
+      )}
     </>
   )
 }
