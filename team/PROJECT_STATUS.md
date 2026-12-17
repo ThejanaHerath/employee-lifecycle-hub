@@ -2,13 +2,13 @@
 
 > **AI Agent Instruction:** Read this file first at the start of any coding, QA, BA, or PM session to see the live state of every Sprint 1 and Sprint 2 workstream. When you complete or verify a story, update both your role's `team/<role>/PROGRESS.md` and the story's row below.
 
-- **Last Updated:** `2026-12-17`
+- **Last Updated:** `2026-12-18`
 - **Active Phase:** **Sprint 1 — All 17 stories ready for QA** *(Target Submission: **Monday, 21 December 2026**)*
 - **Live Infrastructure Status:**
   - **GitHub Repository:** `https://github.com/ThejanaHerath/employee-lifecycle-hub` (`READY`)
   - **Supabase PostgreSQL 17 & Auth (`ap-south-1`):** `https://ivxnivbhtqzfuzketlku.supabase.co` — All 9 tables, FK indexes, RLS policies, append-only audit trigger, and seeded rules (`READY`)
   - **FastAPI Backend (`backend/`):** Hosted auth, atomic HR writes, outbox delivery and monitoring endpoints verified (`READY_FOR_QA`). GitHub REST coverage uses a mocked transport.
-  - **React JS Frontend (`frontend/`):** Redesigned BA × UX enterprise dashboard shell, split Auth flows, Master-Detail HR workspace & progress inspector, and Master-Detail IT delivery/connector console with `QA / Demo Mode` verified via `vite build` (`READY_FOR_QA`).
+  - **React JS Frontend (`frontend/`):** Surge Crystal dark and light themes, six-role sign-in, HR directory and hire wizard, employee progress and exits, IT delivery inspector, connectors and Mock Workspace (`READY_FOR_QA`). Production build and local 1440px and 390px browser checks passed. See the [developer verification notes](developer/PROGRESS.md#5-developer-activity-log) for test scope.
   - **GitHub Test Organization (`GITHUB_TEST_ORG`):** `surge-lifecycle-sandbox` (`https://github.com/surge-lifecycle-sandbox`) with teams `engineering`, `qa`, and `product` created & token configured in `backend/.env` (`READY`)
   - **Jira Scrum Project (`t12thejana.atlassian.net`):** `ELH` (*Employee Lifecycle Hub*, Scrum Board `38`) — 9 Epics (`ELH-1..9`), 47 `"As a..."` User Stories (`ELH-10..56` with Story Points & 4-role assignees), 28 Sprint 1 Sub-tasks (`ELH-57..84`), and Active `ELH Sprint 1` (`21 Nov – 21 Dec 2026`) — Day 1 step-by-step burndown applied (`11/17` Stories Done · `24/40` pts burned · `21/28` Sub-tasks Done) (`READY`)
 
@@ -32,6 +32,8 @@ The [six-screen Figma design and clickable desktop prototype](../README.md#desig
 ## Sprint 1 Story Pipeline (`US-01` – `US-17` · 40 Points · Due 21 Dec 2026)
 
 *Legend: `TODO` · `IN_PROGRESS` · `READY_FOR_QA` · `PASSED` · `ACCEPTED` · `BLOCKED`*
+
+The 18 December Surge Crystal frontend revision for `US-01` through `US-17` is `READY_FOR_QA`. Existing QA results and PO decisions below retain their original scope.
 
 | ID | Feature Summary | Pts | BA Spec & Design | Dev Build | QA Test (`TC-*`) | PO Sign-Off |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |

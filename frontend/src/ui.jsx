@@ -66,7 +66,7 @@ export function SpaLink({ href, replace = false, onClick, children, ...props }) 
   )
 }
 
-const STATUS_LABELS = {
+export const STATUS_LABELS = {
   ACTIVE: 'Active',
   ON_LEAVE: 'On leave',
   EXITED: 'Exited',
@@ -85,50 +85,15 @@ const STATUS_LABELS = {
   SUPERSEDED: 'Superseded',
 }
 
-const STATUS_TONES = {
-  ACTIVE: 'tone-success',
-  COMPLETE: 'tone-success',
-  SUCCEEDED: 'tone-success',
-  ENABLED: 'tone-success',
-  ON_LEAVE: 'tone-warning',
-  PENDING: 'tone-warning',
-  PENDING_INVITE: 'tone-warning',
-  PROCESSING: 'tone-warning',
-  RETRY_SCHEDULED: 'tone-warning',
-  PAUSED: 'tone-warning',
-  FAILED: 'tone-danger',
-  SUPERSEDED: 'tone-indigo',
-  EXITED: 'tone-neutral',
-  DEACTIVATED: 'tone-neutral',
-  REVOKED: 'tone-neutral',
-  DISABLED: 'tone-neutral',
-}
-
-export function StatusBadge({ value, label, className = '' }) {
-  const raw = String(value || 'UNKNOWN')
-  const tone = STATUS_TONES[raw] || 'tone-neutral'
-  const text = label || STATUS_LABELS[raw] || raw.replaceAll('_', ' ')
-  return (
-    <span
-      className={`status-pill ${tone} ${className}`.trim()}
-      data-state={raw}
-      data-status={raw}
-    >
-      <span className="status-dot" aria-hidden="true" />
-      {text}
-    </span>
-  )
-}
-
 export function SeqBadge({ version, prefix = 'Seq v', className = '' }) {
   if (version === undefined || version === null) return null
   return (
-    <span
+    <code
       className={`seq-pill ${className}`.trim()}
       title={`Authoritative lifecycle sequence_version: ${version}`}
     >
       {prefix}{version}
-    </span>
+    </code>
   )
 }
 
@@ -140,7 +105,7 @@ export function shortUuid(value) {
 
 export function CopyChip({ value, short = true, label, className = '' }) {
   const [copied, setCopied] = useState(false)
-  if (!value) return <span className="text-slate-400">—</span>
+  if (!value) return <span className="text-sub">—</span>
   const str = String(value)
   const display = label || (short ? shortUuid(str) : str)
 
@@ -170,7 +135,7 @@ export function CopyChip({ value, short = true, label, className = '' }) {
   )
 }
 
-export function Avatar({ name, size = 'md' }) {
+export function Avatar({ name, size = 'md', profile = false }) {
   const initials = String(name || 'EL')
     .trim()
     .split(/\s+/)
@@ -178,6 +143,7 @@ export function Avatar({ name, size = 'md' }) {
     .map((part) => part[0]?.toUpperCase() || '')
     .join('') || 'EL'
 
+  if (profile) return <span aria-hidden="true" className="text-xs font-bold">{initials}</span>
   const sizeClass =
     size === 'sm'
       ? 'h-8 w-8 text-xs'
@@ -187,22 +153,10 @@ export function Avatar({ name, size = 'md' }) {
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-xl font-semibold select-none bg-[#e3f2ed] text-[#095e53] border border-[#bedcd2] ${sizeClass}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-xl font-semibold select-none avatar ${sizeClass}`}
       aria-hidden="true"
     >
       {initials}
-    </span>
-  )
-}
-
-export function LivePulse({ label = 'Live outbox sync · 3s' }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#cce4dc] bg-[#f2faf7] px-2.5 py-1 text-xs font-medium text-[#095e53]">
-      <span className="relative flex h-2 w-2" aria-hidden="true">
-        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10b981] opacity-75" />
-        <span className="relative inline-flex rounded-full h-2 w-2 bg-[#095e53]" />
-      </span>
-      {label}
     </span>
   )
 }

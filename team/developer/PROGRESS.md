@@ -2,7 +2,7 @@
 
 - **Owner:** **Thejana Herath** (`CB017303`) — **Developer**
 - **Coding Assistants:** OpenAI Codex / Antigravity
-- **Last Updated:** `2026-12-16`
+- **Last Updated:** `2026-12-18`
 
 > **Agent Rule:** Whenever you implement, test, or fix code in `backend/` or `frontend/`, check off the completed items below, update the **API & UI Readiness Table** so QA (`team/qa/`) knows what is testable, and append an entry to the **Developer Activity Log**.
 
@@ -38,12 +38,14 @@
 - [x] `US-05`: **Change password** entry from sign-in and the workspace requiring active session + current-password verification.
 - [x] Matched the Surge login reference in React and Tailwind and verified the desktop and mobile layout, keyboard form controls, and local sign-in and recovery (`US-01`, `US-03`, `US-05`).
 - [x] Updated the login to the Surge dark-glass design and checked the failed sign-in state at 1440 × 810 and the form-first layout at 390px (`US-01`).
+- [x] Integrated the Surge Crystal Dark Obsidian and Light Porcelain themes across authentication, navigation and all six workspaces. Kept the existing session, recovery and role checks (`US-01..05`).
 
 ### Group B — HR Employee Directory, Hire & Exit (`US-06` – `US-09`)
 - [x] `US-06`: `POST /api/employees` & HR Register Hire form committing `employees` + `lifecycle_events` (`employee.hired`, `seq=1`) + `event_deliveries` + `audit_logs` in **one atomic DB transaction** (rejecting duplicates `409` & non-HR `403`).
 - [x] `US-07`: `GET /api/employees?q=` & HR Employee Directory search/list (restricted from unauthorized roles).
 - [x] `US-08`: `GET /api/employees/{id}` & HR Employee Record Detail screen.
 - [x] `US-09`: `POST /api/employees/{id}/exit` & HR Exit modal atomically setting `EXITED`, incrementing `sequence_version`, and queuing `employee.exited` (blocking duplicate exits).
+- [x] Added the workforce chart, searchable Lifecycle Activity directory, four-step hire wizard and themed employee record. Retained the mapped selects, manager filtering, manager badges and exit lock (`US-06..09`).
 
 ### Group C & D — Outbox Worker, Real GitHub + Mock Workspace & Monitoring (`US-10` – `US-17`)
 - [x] `US-10`: `GET /api/connectors` & IT Admin Configured Connectors view.
@@ -53,6 +55,7 @@
 - [x] `US-16`: `GET /api/deliveries` & IT Admin Delivery Inspector (showing dispatch status vs. observed access & sanitized failure reasons).
 - [x] `US-17`: HR Per-Employee Onboarding/Offboarding Progress summary badges (`PENDING` / `COMPLETE` / `FAILED`).
   - GitHub onboarding stays `PENDING` while the grant is `PENDING_INVITE`, then moves to `COMPLETE` when the grant is `ACTIVE`. The IT inspector shows dispatch separately from observed membership.
+- [x] Connected the Crystal IT screens to the existing delivery, connector and Mock Workspace APIs. Kept duplicate simulation behind **QA / Demo Mode** and added a polling progress preview to Lifecycle Activity (`US-10..17`).
 
 ---
 
@@ -73,6 +76,7 @@
 
 | Module / Endpoint Group | Related Stories | Status | Notes for Pasindu (QA) |
 | :--- | :--- | :---: | :--- |
+| Surge Crystal frontend | `US-01..17` | `READY_FOR_QA` | Check both themes at 1440px and 390px. Retest `BUG-002..004` in step 2, the wizard heading and HR manager badges. Compare the directory progress preview with employee detail. In IT, expand a delivery to inspect JSON and enable **QA / Demo Mode** to test duplicate handling. Hosted connector checks remain with QA. |
 | Auth & Password Flows (`/login`, `/forgot-password`, `/reset-password`, `/change-password`, `/api/auth/*`) | `US-01`..`US-05` | `READY_FOR_QA` | Verified sign-in, role routing, and sign-out in the browser for all six hosted demo accounts. The dark-glass login was checked at 1440 × 810 and 390px with the local test provider. Hosted password recovery was verified with the captured inbox. The local suite covers TC-AUTH-01 through TC-AUTH-15 and a database timeout after accepted credentials. |
 | HR Employees API & UI (`/employees`, `/api/employees`, `/api/employees/{id}/exit`) | `US-06`..`US-09` | `READY_FOR_QA` | `TC-HR-01..10` passed against disposable PostgreSQL 17 databases using the repository migration. The hosted directory returned `200` for HR and `403` for IT Admin. |
 | Connectors & Outbox Worker (`Mock Workspace` + `Real GitHub Org`) | `US-10`..`US-15` | `READY_FOR_QA` | Verified seeded routing, Mock Workspace, duplicate suppression and mocked GitHub REST behavior. Live GitHub QA needs the sandbox org and token configured. |
@@ -94,3 +98,6 @@
 - **`2026-12-14`** — Diagnosed a local PostgreSQL connectivity timeout after Supabase accepted HR credentials. Bounded the database session check and browser API requests. Verified that the login displays a service error and re-enables Sign in. The Vite build and 26 auth tests passed.
 - **`2026-12-14`** — Reset the five approved hosted demo account passwords after confirming the credential mismatch. Verified that all six demo accounts reach their assigned workspaces and can sign out through the browser (`US-01`, `US-02`).
 - **`2026-12-16` (Thejana + Antigravity):** Fixed `BUG-002`, `BUG-003`, and `BUG-004` (`US-06`, `US-08`). Replaced free-text `<input list=...>` + `<datalist>` fields for `job_role` and `department_team` with native `<select>` dropdowns (`HireSelect`) and replaced raw `` (`Seq v1`) `` backticks with a styled `<code>` pill in `frontend/src/Employees.jsx`. Added `is_manager` migration (`supabase/migrations/20261216120000_add_employee_is_manager.sql`), applied it to live Supabase, deleted scratch `Januli` test records, and seeded 3 active department managers (`MGR-001` Roshan Jayawardena, `MGR-002` Nimali Perera, `MGR-003` Kasun Wijesinghe; mirrored in `supabase/seed_managers.sql`). Added `managers_only=true` filtering + server-side `422` manager validation (`backend/app/employees.py`, `backend/app/routers/employees.py`), `ManagerBadge` on HR Directory/Detail views, and `test_bug_004_only_active_managers_are_listed_and_accepted_as_manager` in `backend/tests/test_employees_api.py`. Verified clean `vite build`, `27 passed, 24 skipped` non-Docker `pytest`, and live Supabase `search_directory(managers_only=True)` query.
+- **`2026-12-18` (Thejana + Codex)** — Integrated Surge Crystal for `US-01..17` on Tailwind v3. Sign-in starts empty and routes by the FastAPI profile. HR headcount covers all directory pages and excludes exits. IT totals cover the current delivery page. The four Sprint 2 roles can manage their hub credentials. No prototype accounts, role switcher or simulated Sprint 2 actions ship in the app.
+  - `npm run build` passed without warnings. Local Edge checks covered 16 screens and states in both themes at 1440px and 390px (64 captures). FastAPI test auth covered all six roles, sign-out, password change and captured email recovery. Browser tests checked the 20-second timeout, PKCE challenge and verifier matching, and opening a second reset link in the same tab.
+  - Browser-only API fixtures covered search, pagination, manager badges and filtering, native selects, `Seq v1`, UUID and null submissions, duplicate hire and exit conflicts, progress polling, dispatch versus observed access, JSON, sanitized errors, duplicate simulation, connectors and Mock Workspace. Docker was unavailable. Hosted Supabase, database transactions and external GitHub operations were outside this UI verification run. QA retest statuses remain unchanged.
