@@ -5,6 +5,7 @@
 - **Last Updated:** `2026-12-18`
 - **Active Phase:** **Sprint 1 — All 17 stories ready for QA** *(Target Submission: **Monday, 21 December 2026**)*
 - **Live Infrastructure Status:**
+  - **Live Hosted Deployment (Vercel Services — `bom1` Mumbai):** `https://employee-lifecycle-hub.vercel.app` (Frontend SPA + FastAPI `/api/*` + Swagger `/docs`, auto-deploying from `main`, serverless inline outbox drain enabled for QA) (`READY`)
   - **GitHub Repository:** `https://github.com/ThejanaHerath/employee-lifecycle-hub` (`READY`)
   - **Supabase PostgreSQL 17 & Auth (`ap-south-1`):** `https://ivxnivbhtqzfuzketlku.supabase.co` — All 9 tables, FK indexes, RLS policies, append-only audit trigger, and seeded rules (`READY`)
   - **FastAPI Backend (`backend/`):** Hosted auth, atomic HR writes, outbox delivery and monitoring endpoints verified (`READY_FOR_QA`). GitHub REST coverage uses a mocked transport.
