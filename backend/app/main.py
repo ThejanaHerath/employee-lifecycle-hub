@@ -50,10 +50,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     github = GitHubOrgConnector(
                         github_client, settings.github_test_org, settings.github_org_token.get_secret_value(),
                     )
-                    worker = asyncio.create_task(OutboxWorker(engine, github).run()) if settings.outbox_worker_enabled else None
+                    outbox_worker = OutboxWorker(engine, github)
+                    app.state.outbox_worker = outbox_worker
+                    worker = asyncio.create_task(outbox_worker.run()) if settings.outbox_worker_enabled else None
                     try:
                         yield
                     finally:
+                        app.state.outbox_worker = None
                         if worker is not None:
                             worker.cancel()
                             await asyncio.gather(worker, return_exceptions=True)
@@ -67,6 +70,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="Employee Lifecycle Hub", version="1.0.0", lifespan=lifespan)
     app.state.auth_provider = None
     app.state.database = None
+    app.state.outbox_worker = None
+    app.state.outbox_inline_drain = settings.outbox_inline_drain
     app.state.recovery_limit = RecoveryRateLimit()
     app.include_router(auth_router)
     app.include_router(employee_router)

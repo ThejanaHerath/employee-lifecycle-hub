@@ -264,6 +264,21 @@ class OutboxWorker:
                 where id = :id
             """), {"id": candidate.id, "active": active, "username": username})
 
+    async def drain(self, *, max_items: int = 6, refresh: bool = False) -> int:
+        processed = 0
+        try:
+            for _ in range(max_items):
+                if not await self.process_next():
+                    break
+                processed += 1
+            if refresh:
+                await self.refresh_pending()
+        except (SQLAlchemyError, OSError):
+            logger.warning("The outbox worker could not complete a database operation.")
+        except Exception:
+            logger.error("The outbox worker encountered an unexpected error.")
+        return processed
+
     async def run(self):
         while True:
             try:

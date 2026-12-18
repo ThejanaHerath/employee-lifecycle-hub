@@ -1,7 +1,7 @@
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from sqlalchemy import text
 
 from ..auth import require_roles
@@ -32,12 +32,15 @@ def public_delivery(row):
 
 @router.get("/deliveries")
 async def deliveries(
+    request: Request,
     actor: ITAdmin,
     database: EmployeeDatabase,
     event_id: UUID | None = None,
     before: UUID | None = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 30,
 ):
+    if request.app.state.outbox_inline_drain and request.app.state.outbox_worker is not None:
+        await request.app.state.outbox_worker.drain(max_items=4, refresh=True)
     async with database.connect() as connection:
         result = await connection.execute(text("""
             select d.id, d.connector_id, c.display_name as connector_name, d.operation_action,
@@ -108,7 +111,9 @@ async def simulate_duplicate(event_id: UUID, actor: ITAdmin, database: EmployeeD
 
 
 @router.get("/employees/{employee_id}/setup-progress")
-async def setup_progress(employee_id: UUID, actor: HR, database: EmployeeDatabase):
+async def setup_progress(employee_id: UUID, request: Request, actor: HR, database: EmployeeDatabase):
+    if request.app.state.outbox_inline_drain and request.app.state.outbox_worker is not None:
+        await request.app.state.outbox_worker.drain(max_items=4, refresh=True)
     async with database.connect() as connection:
         employee = (await connection.execute(text("""
             select employment_status, sequence_version from public.employees where id = :id

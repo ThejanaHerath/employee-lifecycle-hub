@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     github_test_org: str = ""
     github_org_token: SecretStr = SecretStr("")
     outbox_worker_enabled: bool = True
+    outbox_inline_drain: bool = False
 
     @model_validator(mode="after")
     def validate_local_modes(self):

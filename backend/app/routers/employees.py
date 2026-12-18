@@ -24,9 +24,11 @@ EmployeeDatabase = Annotated[AsyncEngine, Depends(get_employee_database)]
 
 @router.post("", response_model=Employee, status_code=201)
 async def hire_employee(
-    form: HireRequest, response: Response, actor: HRProfile, database: EmployeeDatabase,
+    form: HireRequest, request: Request, response: Response, actor: HRProfile, database: EmployeeDatabase,
 ) -> Employee:
     employee = await register_hire(database, form, actor)
+    if request.app.state.outbox_inline_drain and request.app.state.outbox_worker is not None:
+        await request.app.state.outbox_worker.drain(max_items=6)
     response.headers["Location"] = f"/api/employees/{employee.id}"
     return employee
 
@@ -53,6 +55,9 @@ async def get_employee(employee_id: UUID, actor: HRProfile, database: EmployeeDa
 
 @router.post("/{employee_id}/exit", response_model=Employee)
 async def exit_employee(
-    employee_id: UUID, form: ExitRequest, actor: HRProfile, database: EmployeeDatabase,
+    employee_id: UUID, form: ExitRequest, request: Request, actor: HRProfile, database: EmployeeDatabase,
 ) -> Employee:
-    return await record_exit(database, employee_id, form.exit_date, actor)
+    employee = await record_exit(database, employee_id, form.exit_date, actor)
+    if request.app.state.outbox_inline_drain and request.app.state.outbox_worker is not None:
+        await request.app.state.outbox_worker.drain(max_items=6)
+    return employee
