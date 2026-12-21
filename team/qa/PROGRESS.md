@@ -1,7 +1,7 @@
 # Quality Assurance (QA) Progress Tracker (`team/qa/PROGRESS.md`)
 
 - **Owner:** **Pasindu Yatiwella** (`CB018860`) — **Quality Assurance (QA) Engineer**
-- **Last Updated:** `2026-12-17`
+- **Last Updated:** `2026-12-22`
 
 > **Workflow with Developer & Codex:** Check `team/developer/PROGRESS.md` Section 4 to see which modules are `READY_FOR_QA`. As you run tests below, update `Status` (`TODO` -> `DRAFTED` -> `PASS` / `FAIL`). Log any failures in [`BUGS_AND_DEFECTS.md`](./BUGS_AND_DEFECTS.md) with status `OPEN` so Thejana/Codex can fix them automatically.
 
@@ -31,7 +31,7 @@
 | `TC-AUTH-05`..`07` | `US-03` | **Forgot password?** request, identical response for known/unknown emails, rate limiting | `[x]` | `PASS` *(Live `/inbox` 404 + pytest)* |
 | `TC-AUTH-08`..`11` | `US-04` | Valid one-time password reset, expired/reused link rejected, old password rejected | `[x]` | `PASS` *(pytest; capture UI shot)* |
 | `TC-AUTH-12`..`15` | `US-05` | **Change password** from login, valid update, wrong current password rejected, unauth denied | `[x]` | `PASS` *(Live 401 + pytest)* |
-| `TC-HR-01`..`05` | `US-06` | Atomic Hire + `employee.hired` event, duplicate email `409`, field validation, rollback, non-HR `403` | `[x]` | `IN_PROGRESS` *(BUG-002/003 logged; needs Docker PG / live HR run)* |
+| `TC-HR-01`..`05` | `US-06` | Atomic Hire + `employee.hired` event, duplicate email `409`, field validation, rollback, non-HR `403` | `[x]` | `IN_PROGRESS` *(TC-HR-05 live UI/API PASS: IT Admin 403 + unauthenticated 401; TC-HR-04 still needs PostgreSQL failure-injection test; other backend evidence remains pending)* |
 | `TC-HR-06`..`07` | `US-07` | HR directory search by name/email; non-HR role blocked with `403` | `[x]` | `DRAFTED` *(Needs live HR/IT run)* |
 | `TC-HR-08` | `US-08` | Open employee record and verify authoritative fields & `sequence_version` | `[x]` | `DRAFTED` *(Needs live HR run)* |
 | `TC-HR-09`..`10` | `US-09` | Record employee exit atomically (`employee.exited`); duplicate exit request rejected | `[x]` | `DRAFTED` *(Needs live HR run)* |
@@ -68,3 +68,4 @@
 - **`2026-12-15`:** Pre-populated all `36` structured Sprint 1 Manual Test Cases (`TC-AUTH-01`..`TC-MON-03`) into `Project Management/Template for Mannual Test Case.docx` and mirrored them in `team/qa/SPRINT_1_MANUAL_TEST_CASES.md`.
 - **`2026-12-15` (QA Kickoff Execution):** Executed automated `pytest -v` (`27 passed, 23 skipped` awaiting Docker Postgres), verified frontend `vite build` (`PASS`), ran live FastAPI + Supabase security checks (`TC-AUTH-02`, `TC-AUTH-03`, `TC-AUTH-05`, `TC-AUTH-15` all `PASS`), verified live `surge-lifecycle-sandbox` GitHub Org API (`HTTP 200`, teams `['engineering', 'product', 'qa']`, `X-GitHub-Api-Version: 2026-03-10` accepted), verified live `TC-MON-02` sanitized error output, and logged `BUG-001` (`VERIFIED_CLOSED`), `BUG-002` (`OPEN`), and `BUG-003` (`OPEN`) in `BUGS_AND_DEFECTS.md`. Blocked on 2 real test GitHub handles (`TC-GH-01..03`) and Docker Desktop start for full `50/50` Postgres pytest evidence.
 - **`2026-12-17`:** Recorded test GitHub handles (`Pasindu18-ui`, `avinima97-a11y`) in Section 4, unblocking `TC-GH-01..03` (`US-12` & `US-14`) for live `surge-lifecycle-sandbox` testing.
+- **`2026-12-22`:** Executed `TC-HR-05` against the live deployment. IT Admin direct UI navigation to `/employees/new` displayed Access denied; authenticated IT Admin `POST /api/employees` returned `403`; sign-out returned `204`; unauthenticated `POST /api/employees` returned `401`. Marked `TC-HR-05` PASS in both the core-function report and Sprint 1 manual test-case master. `TC-HR-04` remains pending because local PostgreSQL/Docker test execution is unavailable.
