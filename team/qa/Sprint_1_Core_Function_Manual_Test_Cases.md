@@ -3,7 +3,7 @@
 **Core Function:** Add New Employee (Register New Hire) — US-06  
 **Test role:** HR Officer  
 **Environment:** Employee Lifecycle Hub web application  
-**Execution date:** 21 December 2026  
+**Execution date:** 21–22 December 2026  
 **Test data:** Synthetic employee data only. Results below reflect checks actually performed through the user interface.
 
 ## Test case summary
@@ -14,7 +14,7 @@
 | TC-HR-02 | Duplicate work email prevention | Reject the duplicate work email, create no second employee record and return HTTP 409 Conflict from the relevant API. | Review screen displayed “An employee with that work email already exists.” Directory search for QA-TEST-002 returned “No employees found.” The API response/status code was not inspected. | **PASS (UI)** — HTTP 409 not verified |
 | TC-HR-03 | Required field and invalid email validation | Prevent progression when required fields are missing or when the work email has an invalid format. | Browser displayed “Please fill in this field” for missing required fields and blocked progression. For `notanemail`, the browser displayed an email-format warning stating that the address was missing “@”. | **PASS** — Browser/UI validation |
 | TC-HR-04 | Atomic transaction / rollback on event failure | If event creation fails, the transaction should roll back so that neither the employee record nor the lifecycle event is committed. | Not executed. The available UI did not provide a controlled event-failure option, and database evidence was not available during this test session. | **PENDING** — Developer/database evidence required |
-| TC-HR-05 | Non-HR authorization for employee registration | A non-HR caller should be denied employee registration; the API should return HTTP 403 and create no employee or event records. | Not executed yet. A non-HR registration/API authorization check and its response were not captured. | **PENDING** — Non-HR account/API verification required |
+| TC-HR-05 | Non-HR authorization for employee registration | A non-HR caller should be denied employee registration; the API should return HTTP 403 and unauthenticated requests HTTP 401. | Signed in as IT Admin. Direct UI navigation to `/employees/new` displayed **Access denied**. Authenticated `POST /api/employees` returned **HTTP 403** (`Your role does not have access to this resource.`). After sign-out (**HTTP 204**), repeating the request without authorization returned **HTTP 401** (`Sign in to continue.`). Requests were rejected before employee registration; database row counts were not separately queried. | **PASS** — UI + API authorization verified |
 
 ## Detailed test steps
 
@@ -53,15 +53,20 @@
 **Execution status:** Not executed — developer/database evidence required.
 
 ### TC-HR-05 — Non-HR authorization for employee registration
-1. Sign in with a non-HR role (for example, IT Admin).
-2. Attempt to access employee registration through the UI/API.
+1. Sign in as IT Admin (`it@surge-demo.test`).
+2. Open `/employees/new` directly and confirm the UI denies access.
+3. In Swagger, authorize with the IT Admin bearer token and submit `POST /api/employees` using the existing QA test employee payload.
+4. Sign out, then repeat `POST /api/employees` without an Authorization header.
 
-**Expected:** Registration is denied, API returns HTTP 403, and no employee or event records are created.
+**Expected:** UI access is denied; authenticated non-HR request returns HTTP 403; unauthenticated request returns HTTP 401; no hire is created.
 
-**Execution status:** Not executed — non-HR account/API verification required.
+**Actual:** UI displayed **Access denied**. Authenticated API request returned **403 Forbidden** with `Your role does not have access to this resource.`. `POST /api/auth/sign-out` returned **204**. The request without authorization returned **401 Unauthorized** with `Sign in to continue.`. Both hire requests were rejected before registration; database row counts were not separately queried.
+
+**Execution status:** **PASS** — UI + API authorization verified.
 
 ## Execution notes
 
-- **UI evidence captured:** Successful hire and record view; duplicate email warning plus no directory result for QA-TEST-002; required-field and invalid-email browser validation.
-- **Pending backend checks:** Confirm the `employee.hired` event and atomic commit; rollback when event persistence fails; non-HR HTTP 403 authorization; and HTTP 409 response for duplicate email.
+- **UI evidence captured:** Successful hire and record view; duplicate email warning plus no directory result for QA-TEST-002; required-field and invalid-email browser validation; IT Admin was denied access to `/employees/new`.
+- **API evidence captured:** IT Admin `POST /api/employees` returned HTTP 403; after sign-out (HTTP 204), unauthenticated `POST /api/employees` returned HTTP 401. No hire was created by either rejected request. Database row counts were not separately queried.
+- **Pending backend checks:** Confirm the `employee.hired` event and atomic commit; rollback when event persistence fails; and HTTP 409 response for duplicate email.
 - **Status key:** PASS (UI) = visible UI behaviour matched the expected result. PARTIAL PASS = UI portion passed but a backend criterion remains unverified. PENDING = test not executed.
