@@ -1,0 +1,67 @@
+# Sprint 1 — Core Function Manual Test Cases
+
+**Core Function:** Add New Employee (Register New Hire) — US-06  
+**Test role:** HR Officer  
+**Environment:** Employee Lifecycle Hub web application  
+**Execution date:** 21 December 2026  
+**Test data:** Synthetic employee data only. Results below reflect checks actually performed through the user interface.
+
+## Test case summary
+
+| Feature # | Feature name | Expected outcome | Actual outcome | Status |
+|---|---|---|---|---|
+| TC-HR-01 | Valid new employee registration | Create one employee record with Active status and sequence version 1, and publish one `employee.hired` event in the same database transaction. | Employee created successfully. It showed Active and Seq v1; role, team and manager were displayed. The record was found in the directory and detail view. Mock Workspace showed Complete; GitHub showed Pending because no username was supplied. The event record and atomic transaction were not independently inspected. | **PARTIAL PASS** — UI passed; database/event verification pending |
+| TC-HR-02 | Duplicate work email prevention | Reject the duplicate work email, create no second employee record and return HTTP 409 Conflict from the relevant API. | Review screen displayed “An employee with that work email already exists.” Directory search for QA-TEST-002 returned “No employees found.” The API response/status code was not inspected. | **PASS (UI)** — HTTP 409 not verified |
+| TC-HR-03 | Required field and invalid email validation | Prevent progression when required fields are missing or when the work email has an invalid format. | Browser displayed “Please fill in this field” for missing required fields and blocked progression. For `notanemail`, the browser displayed an email-format warning stating that the address was missing “@”. | **PASS** — Browser/UI validation |
+| TC-HR-04 | Atomic transaction / rollback on event failure | If event creation fails, the transaction should roll back so that neither the employee record nor the lifecycle event is committed. | Not executed. The available UI did not provide a controlled event-failure option, and database evidence was not available during this test session. | **PENDING** — Developer/database evidence required |
+| TC-HR-05 | Non-HR authorization for employee registration | A non-HR caller should be denied employee registration; the API should return HTTP 403 and create no employee or event records. | Not executed yet. A non-HR registration/API authorization check and its response were not captured. | **PENDING** — Non-HR account/API verification required |
+
+## Detailed test steps
+
+### TC-HR-01 — Valid new employee registration
+1. Sign in as HR Officer.
+2. Open **Register new hire**.
+3. Enter employee code `QA-TEST-001`, name `QA Test Employee`, email `qa.test.employee001@example.com`, and the start date.
+4. Select job role **QA Engineer**, department/team **QA**, and reporting manager **Nimali Perera**.
+5. Leave GitHub username blank, review the details, and register the hire.
+
+**Expected:** One Active employee record with `sequence_version = 1`, and one `employee.hired` event committed in the same database transaction.
+
+### TC-HR-02 — Duplicate work email prevention
+1. Start a second hire with employee code `QA-TEST-002` and name `Duplicate Test Employee`.
+2. Reuse `qa.test.employee001@example.com`.
+3. Continue to the Review step.
+4. Search the directory for `QA-TEST-002`.
+
+**Expected:** Duplicate work email is rejected; no second employee record is created; relevant API returns HTTP 409 Conflict.
+
+### TC-HR-03 — Required field and invalid email validation
+1. Leave required fields blank and click **Continue**.
+2. Enter only the employee code and retry.
+3. Enter employee code and full name but leave work email blank; retry.
+4. Enter `notanemail` as the work email and retry.
+
+**Expected:** The form blocks progression for missing required fields and invalid email format.
+
+### TC-HR-04 — Atomic transaction / rollback on event failure
+1. Requires a controlled event-persistence failure or test hook.
+2. Trigger a hire where `employee.hired` event creation fails.
+3. Inspect employee and event records in the database.
+
+**Expected:** The transaction rolls back; neither employee record nor lifecycle event is committed.
+
+**Execution status:** Not executed — developer/database evidence required.
+
+### TC-HR-05 — Non-HR authorization for employee registration
+1. Sign in with a non-HR role (for example, IT Admin).
+2. Attempt to access employee registration through the UI/API.
+
+**Expected:** Registration is denied, API returns HTTP 403, and no employee or event records are created.
+
+**Execution status:** Not executed — non-HR account/API verification required.
+
+## Execution notes
+
+- **UI evidence captured:** Successful hire and record view; duplicate email warning plus no directory result for QA-TEST-002; required-field and invalid-email browser validation.
+- **Pending backend checks:** Confirm the `employee.hired` event and atomic commit; rollback when event persistence fails; non-HR HTTP 403 authorization; and HTTP 409 response for duplicate email.
+- **Status key:** PASS (UI) = visible UI behaviour matched the expected result. PARTIAL PASS = UI portion passed but a backend criterion remains unverified. PENDING = test not executed.
