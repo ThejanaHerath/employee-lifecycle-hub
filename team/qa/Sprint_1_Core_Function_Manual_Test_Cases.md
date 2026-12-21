@@ -11,7 +11,7 @@
 | Feature # | Feature name | Expected outcome | Actual outcome | Status |
 |---|---|---|---|---|
 | TC-HR-01 | Valid new employee registration | Create one employee record with Active status and sequence version 1, and publish one `employee.hired` event in the same database transaction. | Employee created successfully. It showed Active and Seq v1; role, team and manager were displayed. The record was found in the directory and detail view. Mock Workspace showed Complete; GitHub showed Pending because no username was supplied. The event record and atomic transaction were not independently inspected. | **PARTIAL PASS** — UI passed; database/event verification pending |
-| TC-HR-02 | Duplicate work email prevention | Reject the duplicate work email, create no second employee record and return HTTP 409 Conflict from the relevant API. | Review screen displayed “An employee with that work email already exists.” Directory search for QA-TEST-002 returned “No employees found.” The API response/status code was not inspected. | **PASS (UI)** — HTTP 409 not verified |
+| TC-HR-02 | Duplicate work email prevention | Reject the duplicate work email, create no second employee record and return HTTP 409 Conflict from the relevant API. | Review screen displayed “An employee with that work email already exists.” Directory search for QA-TEST-002 returned “No employees found.” Authenticated HR Officer `POST /api/employees` using employee code `QA-TEST-002` and the existing email `qa.test.employee001@example.com` returned **HTTP 409** with `An employee with that work email already exists.` The duplicate guard runs before employee/event/outbox writes; database row counts were not separately queried. | **PASS** — UI + API verified; DB counts not independently queried |
 | TC-HR-03 | Required field and invalid email validation | Prevent progression when required fields are missing or when the work email has an invalid format. | Browser displayed “Please fill in this field” for missing required fields and blocked progression. For `notanemail`, the browser displayed an email-format warning stating that the address was missing “@”. | **PASS** — Browser/UI validation |
 | TC-HR-04 | Atomic transaction / rollback on event failure | If event creation fails, the transaction should roll back so that neither the employee record nor the lifecycle event is committed. | Not executed. The available UI did not provide a controlled event-failure option, and database evidence was not available during this test session. | **PENDING** — Developer/database evidence required |
 | TC-HR-05 | Non-HR authorization for employee registration | A non-HR caller should be denied employee registration; the API should return HTTP 403 and unauthenticated requests HTTP 401. | Signed in as IT Admin. Direct UI navigation to `/employees/new` displayed **Access denied**. Authenticated `POST /api/employees` returned **HTTP 403** (`Your role does not have access to this resource.`). After sign-out (**HTTP 204**), repeating the request without authorization returned **HTTP 401** (`Sign in to continue.`). Requests were rejected before employee registration; database row counts were not separately queried. | **PASS** — UI + API authorization verified |
@@ -30,10 +30,13 @@
 ### TC-HR-02 — Duplicate work email prevention
 1. Start a second hire with employee code `QA-TEST-002` and name `Duplicate Test Employee`.
 2. Reuse `qa.test.employee001@example.com`.
-3. Continue to the Review step.
-4. Search the directory for `QA-TEST-002`.
+3. Continue to the Review step and confirm the duplicate email warning.
+4. Search the directory for `QA-TEST-002`; no duplicate record is displayed.
+5. Sign in to Swagger as HR Officer and submit `POST /api/employees` with employee code `QA-TEST-002` and the same existing work email.
 
-**Expected:** Duplicate work email is rejected; no second employee record is created; relevant API returns HTTP 409 Conflict.
+**Expected:** Duplicate work email is rejected in the UI and API; API returns HTTP 409 Conflict; no second employee is created. The duplicate guard is before employee/event/outbox writes. Database row counts were not queried directly.
+
+**Actual API response:** HTTP 409 with `An employee with that work email already exists.`
 
 ### TC-HR-03 — Required field and invalid email validation
 1. Leave required fields blank and click **Continue**.
@@ -67,6 +70,6 @@
 ## Execution notes
 
 - **UI evidence captured:** Successful hire and record view; duplicate email warning plus no directory result for QA-TEST-002; required-field and invalid-email browser validation; IT Admin was denied access to `/employees/new`.
-- **API evidence captured:** IT Admin `POST /api/employees` returned HTTP 403; after sign-out (HTTP 204), unauthenticated `POST /api/employees` returned HTTP 401. No hire was created by either rejected request. Database row counts were not separately queried.
-- **Pending backend checks:** Confirm the `employee.hired` event and atomic commit; rollback when event persistence fails; and HTTP 409 response for duplicate email.
+- **API evidence captured:** HR Officer duplicate-email `POST /api/employees` returned HTTP 409 with the expected duplicate-email message. IT Admin hire request returned HTTP 403; after sign-out (HTTP 204), unauthenticated hire request returned HTTP 401. The requests were rejected before a hire was created. Database row counts were not separately queried.
+- **Pending backend checks:** Confirm the `employee.hired` event and atomic commit; rollback when event persistence fails; and direct database verification of duplicate-related employee/event/delivery row counts.
 - **Status key:** PASS (UI) = visible UI behaviour matched the expected result. PARTIAL PASS = UI portion passed but a backend criterion remains unverified. PENDING = test not executed.
