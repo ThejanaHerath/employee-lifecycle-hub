@@ -19,6 +19,8 @@
 
 The [six-screen Figma design and clickable desktop prototype](../README.md#design) are ready for design review. Their fixtures demonstrate the Sprint 1 contracts and the proposed Sprint 2 interactions.
 
+The editable user story map is ready for team review. It covers `US-01`–`US-47` by user activity and planned sprint. Each card includes its full story, backlog dependencies, and planned QA cases in a note. [Lucidchart user story map](https://lucid.app/lucidchart/9b3703d9-df9a-4254-8fa1-861511fcf7a3/edit?referringApp=chatgpt)
+
 ## Role Snapshot Summary
 
 | Workstream | Owner | Completed | In Progress / Next Priority | Blockers |
