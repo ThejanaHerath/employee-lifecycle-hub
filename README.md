@@ -4,13 +4,28 @@
 
 Make one employee record the Single Source of Truth, publish every lifecycle change as a versioned event, and let connected real and mock platforms create, update, and revoke access automatically.
 
+## Live Sprint 1 Deployment & Grading Index
+
+| Deliverable / Resource | Location | Sprint 1 Verification Status |
+| :--- | :--- | :--- |
+| **Live Web Application (Vercel `bom1`)** | [https://employee-lifecycle-hub.vercel.app](https://employee-lifecycle-hub.vercel.app) | **Live** — Surge Crystal React SPA + FastAPI `/api/*` + inline outbox drain |
+| **Live OpenAPI / Swagger Docs** | [https://employee-lifecycle-hub.vercel.app/docs](https://employee-lifecycle-hub.vercel.app/docs) | **Live** — Role-guarded REST endpoints & `/api/health` (`200 OK`) |
+| **Real GitHub Sandbox Org** | [https://github.com/surge-lifecycle-sandbox](https://github.com/surge-lifecycle-sandbox) | **Live** — Seeded teams (`engineering`, `qa`, `product`) for `US-12` & `US-14` |
+| **Master Status & Story Pipeline** | [`team/PROJECT_STATUS.md`](team/PROJECT_STATUS.md) | **`17/17` Sprint 1 Stories (`US-01`–`US-17` · `40/40` pts) `Done`** |
+| **47-Story Backlog & Story Map** | [`docs/PROJECT_SPEC_AND_BACKLOG.md`](docs/PROJECT_SPEC_AND_BACKLOG.md) · [Lucidchart Story Map](https://lucid.app/lucidchart/9b3703d9-df9a-4254-8fa1-861511fcf7a3/edit?referringApp=chatgpt) | **Complete** — SMART Acceptance Criteria across all 6 personas |
+| **BA UML, 9-Table ERD & Mockups** | [`team/ba/diagrams/`](team/ba/diagrams/) · [`team/ba/DATA_AND_RULE_CONTRACTS.md`](team/ba/DATA_AND_RULE_CONTRACTS.md) | **Complete** — Use Case (`01`), Activity (`02A..D`), Sequence (`03A..D`), ERD (`04`), Flowchart (`05`) |
+| **QA 36/36 Test Suite & Evidence** | [`team/qa/SPRINT_1_MANUAL_TEST_CASES.md`](team/qa/SPRINT_1_MANUAL_TEST_CASES.md) · [`team/qa/EVIDENCE_INDEX.md`](team/qa/EVIDENCE_INDEX.md) · [`team/qa/evidence/`](team/qa/evidence/) | **`36/36` Cases `PASS`** · `4/4` Defects resolved ([`BUGS_AND_DEFECTS.md`](team/qa/BUGS_AND_DEFECTS.md)) |
+| **Automated `pytest` & DB Proof** | [`team/developer/evidence/2026-12-22-sprint-1-verification.md`](team/developer/evidence/2026-12-22-sprint-1-verification.md) | **`51/51` PostgreSQL `pytest` `PASSED`** (`0` failed, `0` skipped) + `3/3` UI component checks |
+| **Scrum Governance & Standups** | [`team/scrum-master/PROGRESS.md`](team/scrum-master/PROGRESS.md) · [Jira `ELH` Board `38`](https://t12thejana.atlassian.net/jira/software/c/projects/ELH/boards/38) | **`ELH Sprint 1` Closed (`50/50` Jira items `Done`)** |
+
 ## Tech Stack
-- **Frontend:** React (JavaScript + Vite) + Tailwind CSS + Supabase Auth Client (Netlify-ready)
-- **Backend:** Python FastAPI + Async Outbox Event Worker + `httpx`
-- **Database & Auth:** Supabase PostgreSQL 17 (`ap-south-1` Mumbai) + Supabase Auth (JWT + RBAC)
+- **Frontend:** React (JavaScript `.jsx` + Vite) + Tailwind CSS + Surge Crystal Dual-Theme UI (Dark Obsidian & Light Porcelain)
+- **Backend:** Python 3.12 + FastAPI + Async Outbox Event Worker (`FOR UPDATE SKIP LOCKED` + serverless inline drain) + `httpx` + `pytest`
+- **Hosting:** Unified Vercel Services (`bom1` Mumbai) auto-deploying from `main` ([`vercel.json`](vercel.json))
+- **Database & Auth:** Supabase PostgreSQL 17 (`ap-south-1` Mumbai, 9 tables + RLS + append-only `audit_logs` trigger) + Supabase Auth (JWT + RBAC)
 - **Connectors:**
-  - **Real Connectors:** GitHub Organization REST API (Sprint 1) & Jira Cloud REST API v3 (Sprint 2)
-  - **Sandbox Connectors:** Mock Workspace (Sprint 1) & Mock Payroll (Sprint 2)
+  - **Real Connectors:** GitHub Organization REST API (Sprint 1) & Jira Cloud REST API v3 User Groups (Sprint 2)
+  - **Sandbox Connectors:** Mock Workspace (Sprint 1) & Mock Payroll Profile Sync (Sprint 2)
 
 ## Repository Structure
 - `frontend/` — React (Vite JS) role-scoped web portal (HR, IT Admin, Auditor, Manager, Employee, Payroll Admin)
