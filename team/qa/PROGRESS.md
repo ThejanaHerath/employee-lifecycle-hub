@@ -9,6 +9,7 @@
 
 ## 1. Completed So Far (`DONE`)
 - [x] Mapped planned QA test case IDs (`TC-AUTH`, `TC-HR`, `TC-CFG`, `TC-CON`, `TC-GH`, `TC-IDEM`, `TC-MON`, plus Sprint 2 suites) to all 47 User Stories (`docs/PROJECT_SPEC_AND_BACKLOG.md`).
+- [x] Created a screenshot evidence index for the local `test ss` folder: [`EVIDENCE_INDEX.md`](./EVIDENCE_INDEX.md).
 - [x] Reviewed testability of Sprint 1 SMART Acceptance Criteria (`US-01` – `US-17`), ensuring negative/OWASP checks (`401`, `403`, `409`, rollback, duplicate suppression) are explicitly covered.
 
 ---
