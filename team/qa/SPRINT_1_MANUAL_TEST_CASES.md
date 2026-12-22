@@ -3,7 +3,7 @@
 - **Project:** Surge Global — Event-Driven Employee Lifecycle Hub (`ELH`)
 - **QA Owner:** Pasindu Yatiwella (`CB018860`)
 - **Word Deliverable Mirror:** `Project Management/Template for Mannual Test Case.docx`
-- **Instructions:** Execute each case against the live Sprint 1 build, fill in **Actual outcome** and **Status (`PASS` / `FAIL`)** in the Word file (and here), and log any `FAIL` in [`BUGS_AND_DEFECTS.md`](./BUGS_AND_DEFECTS.md).
+- **Instructions:** Execute each case against the live Sprint 1 build and record the observed **Actual outcome** and evidence-scoped **Status** (`PASS`, `PARTIAL PASS`, `PENDING`, or `FAIL`) in the Word deliverable and this Git mirror. Log any `FAIL` in [`BUGS_AND_DEFECTS.md`](./BUGS_AND_DEFECTS.md). See [`EVIDENCE_INDEX.md`](./EVIDENCE_INDEX.md) for local screenshot filenames and redaction reminders.
 
 ## Group A — Authentication & Password Security (US-01 to US-05 · 15 Test Cases)
 
