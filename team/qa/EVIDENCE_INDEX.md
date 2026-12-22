@@ -43,7 +43,7 @@ These are the most relevant screenshots for the detailed lecturer report.
 | [ ] | TC-HR-06 | `TC-HR-06-02_Search_By_Email.png` | Employee directory email search |
 | [ ] | TC-HR-08 | `TC-HR-08-01_Employee_Detail_View.png` | Authoritative employee detail view |
 | [ ] | TC-HR-09 | `TC-HR-09-01_Invalid_Exit_Date_422.png` | Invalid exit date API response; redact bearer token |
-| [ ] | [ ] | TC-HR-09 | `TC-HR-09-02_Valid_Exit_200.png` | Successful exit API response; redact bearer token |
+| [ ] | TC-HR-09 | `TC-HR-09-02_Valid_Exit_200.png` | Successful exit API response; redact bearer token |
 | [ ] | TC-HR-10 | `TC-HR-10-01_Duplicate_Exit_409.png` | Duplicate exit API response; redact bearer token |
 | [ ] | TC-CFG-01 | `TC-CFG-01-01_Connector_Configuration.png` | Four configured connectors and enabled/disabled states |
 | [ ] | TC-CON-01 | `TC-CON-01-01_Mock_Workspace_Account_Grant.png` | Active Mock Workspace account and engineering grant |
