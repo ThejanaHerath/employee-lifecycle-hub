@@ -24,6 +24,9 @@
 
 ## 3. Sprint 1 Test Case Execution Matrix (`US-01` – `US-17`)
 
+**Final Sprint 1 execution snapshot (`2026-12-22`):** 36 individual test cases tracked — **33 PASS** (including explicitly scoped UI/API/integration passes), **1 PARTIAL PASS** (`TC-HR-01`: hire UI verified; atomic event/outbox/audit commit not independently checked), and **2 PENDING / NOT EXECUTED** (`TC-HR-04` database rollback and `TC-IDEM-02` concurrent/uncertain-retry database verification). `TC-HR-03` is PASS for the required-field and invalid-email browser/UI validation actually executed; the additional API payload variants and zero-row database assertion were not executed. No case is represented as database-verified unless it was directly checked.
+
+
 | Test ID(s) | Story | Test Focus (Happy Path & Negative / Security Checks) | Case Drafted? | Execution Status |
 | :--- | :---: | :--- | :---: | :---: |
 | `TC-AUTH-01`..`03` | `US-01` | Valid role sign-in, generic invalid-credential message, unauthenticated `401` denial | `[x]` | `PASS` *(Live API + pytest)* |
@@ -32,7 +35,7 @@
 | `TC-AUTH-08`..`11` | `US-04` | Valid one-time password reset, expired/reused link rejected, old password rejected | `[x]` | `PASS` *(pytest; capture UI shot)* |
 | `TC-AUTH-12`..`15` | `US-05` | **Change password** from login, valid update, wrong current password rejected, unauth denied | `[x]` | `PASS` *(Live 401 + pytest)* |
 | `TC-HR-01`..`05` | `US-06` | Atomic Hire + `employee.hired` event, duplicate email `409`, field validation, rollback, non-HR `403` | `[x]` | `IN_PROGRESS` *(TC-HR-01 UI PARTIAL PASS; TC-HR-02 PASS; TC-HR-03 UI validation PASS; TC-HR-04 database rollback not executed; TC-HR-05 PASS)* |
-| `TC-HR-06`..`07` | `US-07` | HR directory search by name/email; non-HR role blocked with `403` | `[x]` | `IN_PROGRESS` *(TC-HR-06 UI name/email search PASS; TC-HR-07 UI restriction + all 3 IT Admin API checks returned 403 PASS)* |
+| `TC-HR-06`..`07` | `US-07` | HR directory search by name/email; non-HR role blocked with `403` | `[x]` | `PASS` *(TC-HR-06 name/email search verified in HR UI; TC-HR-07 UI restriction and three IT Admin API requests returned 403)* |
 | `TC-HR-08` | `US-08` | Open employee record and verify authoritative fields & `sequence_version` | `[x]` | `PASS` *(Live HR detail UI verified; unknown employee UUID returned HTTP 404)* |
 | `TC-HR-09`..`10` | `US-09` | Record employee exit; reject invalid dates and duplicate exits | `[x]` | `PASS (API/UI)` *(HTTP 422 invalid date, valid exit completed, exited UI state, duplicate exit HTTP 409; DB event/audit counts not independently inspected)* |
 | `TC-CFG-01` | `US-10` | IT Admin views configured connectors & statuses; non-authorized role check | `[x]` | `PASS` *(IT Admin connector list UI; HR API 403; unauthenticated API 401)* |
@@ -41,7 +44,7 @@
 | `TC-CON-02` | `US-13` | Commit exit event -> Mock Workspace revokes hub-managed grants | `[x]` | `PASS (UI/integration)` *(Mock Workspace account deactivated; workspace:engineering revoked; exit delivery succeeded)* |
 | `TC-GH-03` | `US-14` | Commit exit event -> **Real GitHub Org** membership / pending invite revoked | `[x]` | `PASS` *(GitHub exit delivery Succeeded / Revoked; `pasindu18-ui` absent from organization Members)* |
 | `TC-IDEM-01`..`02` | `US-15` | Redeliver & overlap same hire event -> prevent duplicate processing | `[x]` | `IN_PROGRESS` *(TC-IDEM-01 UI duplicate simulation returned DUPLICATE_IGNORED for 2 deliveries; HR API returned 403. TC-IDEM-02 concurrent/DB verification remains.)* |
-| `TC-MON-01`..`02` | `US-16` | IT Admin inspects succeeded & failed deliveries (sanitized error, dispatch vs observed state) | `[x]` | `IN_PROGRESS` *(TC-MON-01 UI event details + HR API 403 PASS; TC-MON-02 sanitized error already PASS)* |
+| `TC-MON-01`..`02` | `US-16` | IT Admin inspects succeeded & failed deliveries (sanitized error, dispatch vs observed state) | `[x]` | `PASS` *(TC-MON-01 event details, dispatch/observed state and HR API 403 verified; TC-MON-02 sanitized failure diagnostic verified)* |
 | `TC-MON-03` | `US-17` | HR views per-platform onboarding/offboarding progress badges | `[x]` | `PASS (UI/API)` *(Failed GitHub + Complete Workspace, exited employee offboarding Complete, IT Admin API 403)* |
 
 ---
