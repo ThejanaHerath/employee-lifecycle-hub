@@ -2,7 +2,7 @@
 
 - **Owner:** **Thejana Herath** (`CB017303`) — **Developer**
 - **Coding Assistants:** OpenAI Codex / Antigravity
-- **Last Updated:** `2026-12-18`
+- **Last Updated:** `2026-12-22`
 
 > **Agent Rule:** Whenever you implement, test, or fix code in `backend/` or `frontend/`, check off the completed items below, update the **API & UI Readiness Table** so QA (`team/qa/`) knows what is testable, and append an entry to the **Developer Activity Log**.
 
@@ -59,6 +59,16 @@
 
 ---
 
+### Sprint 1 final verification — 22 December
+- [x] Full backend suite executed against disposable loopback PostgreSQL 16.2: 51 passed, 0 failed, 0 skipped.
+- [x] TC-HR-01 atomic hire, TC-HR-04 rollback (three variants), and TC-IDEM-02 overlapping/uncertain-retry tests passed; TC-HR-03 additional API/DB checks passed.
+- [x] BUG-002/003/004 existing fixes passed component regression; BUG-004 local database API regression passed. Production Vite build passed.
+- [x] Added stricter per-connector account/grant and succeeded-attempt no-repeat assertions to the two existing idempotency regression tests.
+- [ ] QA owner reviews regression evidence and formally closes BUG-002..004; PO signs off.
+- [ ] Attach report-ready screenshots and updated test evidence to the submission.
+
+See [verification results and reproduction steps](evidence/2026-12-22-sprint-1-verification.md). Production Supabase/PostgreSQL 17 and real GitHub were not modified or independently rerun by this developer session.
+
 ## 3. Sprint 2 Development Backlog (`US-18` – `US-47` · After 21 Dec)
 - [ ] `US-18`–`US-21`: Role change, Manager change, Team move, and Leave start endpoints & UI modals.
 - [ ] `US-22`–`US-26`: Create/Edit Access Mapping Rules UI, Out-of-order & `SUPERSEDED` stale-event guard, Role/Team grant reconciliation.
@@ -76,10 +86,10 @@
 
 | Module / Endpoint Group | Related Stories | Status | Notes for Pasindu (QA) |
 | :--- | :--- | :---: | :--- |
-| Surge Crystal frontend | `US-01..17` | `READY_FOR_QA` | Check both themes at 1440px and 390px. Retest `BUG-002..004` in step 2, the wizard heading and HR manager badges. Compare the directory progress preview with employee detail. In IT, expand a delivery to inspect JSON and enable **QA / Demo Mode** to test duplicate handling. Hosted connector checks remain with QA. |
+| Surge Crystal frontend | `US-01..17` | `READY_FOR_QA` | Check both themes at 1440px and 390px. Retest `BUG-002..004` in step 2, the wizard heading and HR manager badges. Compare the directory progress preview with employee detail. In IT, expand a delivery to inspect JSON and enable **QA / Demo Mode** to test duplicate handling. Hosted connector checks recorded by QA on 22 Dec; local HireWizard component regression for BUG-002..004 and production build passed. Formal QA defect closure pending. |
 | Auth & Password Flows (`/login`, `/forgot-password`, `/reset-password`, `/change-password`, `/api/auth/*`) | `US-01`..`US-05` | `READY_FOR_QA` | Verified sign-in, role routing, and sign-out in the browser for all six hosted demo accounts. The dark-glass login was checked at 1440 × 810 and 390px with the local test provider. Hosted password recovery was verified with the captured inbox. The local suite covers TC-AUTH-01 through TC-AUTH-15 and a database timeout after accepted credentials. |
-| HR Employees API & UI (`/employees`, `/api/employees`, `/api/employees/{id}/exit`) | `US-06`..`US-09` | `READY_FOR_QA` | `TC-HR-01..10` passed against disposable PostgreSQL 17 databases using the repository migration. The hosted directory returned `200` for HR and `403` for IT Admin. |
-| Connectors & Outbox Worker (`Mock Workspace` + `Real GitHub Org`) | `US-10`..`US-15` | `READY_FOR_QA` | Verified seeded routing, Mock Workspace, duplicate suppression and mocked GitHub REST behavior. Live GitHub QA needs the sandbox org and token configured. |
+| HR Employees API & UI (`/employees`, `/api/employees`, `/api/employees/{id}/exit`) | `US-06`..`US-09` | `READY_FOR_QA` | `TC-HR-01..10` passed against disposable PostgreSQL 17 databases using the repository migration. The hosted directory returned `200` for HR and `403` for IT Admin. 22 Dec local PostgreSQL atomic hire, rollback, validation, manager and exit checks all passed. |
+| Connectors & Outbox Worker (`Mock Workspace` + `Real GitHub Org`) | `US-10`..`US-15` | `READY_FOR_QA` | Verified seeded routing, Mock Workspace, duplicate suppression and mocked GitHub REST behavior. 22 Dec live QA recorded successful sandbox GitHub provisioning/revocation. Local parallel worker/uncertain retry tests passed with mocked REST and stricter account/grant counts. |
 | IT Delivery Inspector & HR Progress Badges (`/api/deliveries`, `/api/employees/{id}/setup-progress`) | `US-16`..`US-17` | `READY_FOR_QA` | IT sees the event envelope, dispatch status and observed access. HR sees platform progress for the current employee transition. |
 | Six-page design prototype | Design review for lifecycle operations | Ready for design review | Figma frames, contrast and 189 prototype links are verified. The browser fixture also passed its interaction checks. [Design System](../../docs/design/design-system.md) · [Screen specs](../../README.md#design) |
 
@@ -102,3 +112,5 @@
   - `npm run build` passed without warnings. Local Edge checks covered 16 screens and states in both themes at 1440px and 390px (64 captures). FastAPI test auth covered all six roles, sign-out, password change and captured email recovery. Browser tests checked the 20-second timeout, PKCE challenge and verifier matching, and opening a second reset link in the same tab.
   - Browser-only API fixtures covered search, pagination, manager badges and filtering, native selects, `Seq v1`, UUID and null submissions, duplicate hire and exit conflicts, progress polling, dispatch versus observed access, JSON, sanitized errors, duplicate simulation, connectors and Mock Workspace. Docker was unavailable. Hosted Supabase, database transactions and external GitHub operations were outside this UI verification run. QA retest statuses remain unchanged.
 - **`2026-12-18` (Thejana + Antigravity):** Deployed full Sprint 1 stack (Vite React frontend + FastAPI Python 3.12 backend) as a single Vercel Services project (`employee-lifecycle-hub`, region `bom1` Mumbai) at `https://employee-lifecycle-hub.vercel.app` (Swagger `/docs` + `/api/health`). Added root `vercel.json` and serverless inline outbox drain (`OUTBOX_INLINE_DRAIN=true`, keeping continuous background `OutboxWorker` intact for local & future Azure deployment). Verified `200` on `/api/health`, `/docs`, `/openapi.json`, `/`, `/login`, `/assets/surge-backdrop.jpg`, and `401` on `/api/auth/me` & invalid `/api/auth/sign-in`.
+
+- **`2026-12-22` (Thejana / Codex verification):** Isolated PostgreSQL 16.2 fixture + all repository migrations and pinned backend requirements: full suite 51 passed, 0 failed, 0 skipped. TC-HR-01 verified exactly one employee and event, two subscribed deliveries and one audit; TC-HR-04 returned 500 and rolled back all writes in three injected failure cases; TC-IDEM-02 proved SKIP LOCKED, exactly one account/grant per connector and no duplicated mocked GitHub write even after uncertain timeout/retry. Added stronger assertions to existing idempotency tests, reran full suite. Tested HireWizard component BUG-002..004 against synthetic managers and compiled original frontend successfully. No application code or live data modified. See evidence for test scope.

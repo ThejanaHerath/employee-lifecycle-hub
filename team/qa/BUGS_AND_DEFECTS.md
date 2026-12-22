@@ -1,7 +1,7 @@
 # QA Bug & Defect Tracker (`team/qa/BUGS_AND_DEFECTS.md`)
 
 - **Maintained By:** **Pasindu Yatiwella** (`CB018860` — QA) & **Thejana Herath** (`CB017303` — Developer)
-- **Last Updated:** `2026-12-18`
+- **Last Updated:** `2026-12-22`
 
 > **AI Agent Instruction (Codex / Antigravity):** Check this file whenever fixing bugs. For any defect marked `OPEN`, reproduce the issue, implement the fix + regression test, update `Status` to `FIXED_READY_FOR_RETEST`, and record the fixing commit/notes. Only QA marks a defect `VERIFIED_CLOSED` after retesting.
 
@@ -12,9 +12,9 @@
 | Bug ID | Story / Test ID | Severity | Summary | Status | Fix Commit / Notes |
 | :---: | :---: | :---: | :--- | :---: | :--- |
 | **`BUG-001`** (`ELH-85`) | `US-01` / `TC-AUTH-01` | **High** | Local PostgreSQL connectivity timeout after Supabase accepted credentials hung sign-in without revoking session or re-enabling button | `VERIFIED_CLOSED` | Fixed in `e3a302a` (`db.py`, `supabase_auth.py`); verified `PASS` via `test_hosted_sign_in_revokes_session_when_profile_database_times_out` on `2026-12-15` |
-| **`BUG-002`** (`ELH-86`) | `US-06` / `TC-HR-01` & `TC-MON-02` | **Medium** | Register New Hire accepts typo'd/unmapped free-text `job_role` (e.g. `"sofware enginner"`), silently causing both `github_org` & `mock_workspace` outbox deliveries to fail | `FIXED_READY_FOR_RETEST` | Fixed in `f5cb7b3` and preserved in `5032bbc` (`HireWizard.jsx`): native `<select>` dropdowns restricted to active mapped Sprint 1 roles/teams |
-| **`BUG-003`** (`ELH-87`) | `US-06` / `TC-HR-01` | **Low** | Literal Markdown backticks `` (`Seq v1`) `` render as raw text in Register New Hire page subtitle | `FIXED_READY_FOR_RETEST` | Fixed in `f5cb7b3` and preserved in `5032bbc` (`HireWizard.jsx`): rendered as styled `<code className="seq-pill">Seq v1</code>` badge |
-| **`BUG-004`** (`ELH-88`) | `US-06` & `US-08` / `TC-HR-01`, `TC-HR-08` | **Medium** | Manager picker and `POST /api/employees` allowed non-manager and `EXITED` staff (e.g., scratch employee `Januli`) to be selected/assigned as a new hire's manager | `FIXED_READY_FOR_RETEST` | Fixed in `f5cb7b3` and preserved in `5032bbc`: `is_manager` migration (`20261216120000_add_employee_is_manager.sql`), 3 seeded active dept managers (`MGR-001`..`MGR-003`), cleaned `Januli`, `managers_only=true` filter + server-side `422` validation, `Manager` badge, and `test_bug_004` regression test |
+| **`BUG-002`** (`ELH-86`) | `US-06` / `TC-HR-01` & `TC-MON-02` | **Medium** | Register New Hire accepts typo'd/unmapped free-text `job_role` (e.g. `"sofware enginner"`), silently causing both `github_org` & `mock_workspace` outbox deliveries to fail | `FIXED_READY_FOR_RETEST` | Fixed in `f5cb7b3` and preserved in `5032bbc` (`HireWizard.jsx`): native `<select>` dropdowns restricted to active mapped Sprint 1 roles/teams ; 22 Dec developer component regression PASS (native required selects, seeded options only; invalid option cannot pass validation). QA closure pending. |
+| **`BUG-003`** (`ELH-87`) | `US-06` / `TC-HR-01` | **Low** | Literal Markdown backticks `` (`Seq v1`) `` render as raw text in Register New Hire page subtitle | `FIXED_READY_FOR_RETEST` | Fixed in `f5cb7b3` and preserved in `5032bbc` (`HireWizard.jsx`): rendered as styled `<code className="seq-pill">Seq v1</code>` badge ; 22 Dec developer component regression PASS (code pill, no raw backticks). QA closure pending. |
+| **`BUG-004`** (`ELH-88`) | `US-06` & `US-08` / `TC-HR-01`, `TC-HR-08` | **Medium** | Manager picker and `POST /api/employees` allowed non-manager and `EXITED` staff (e.g., scratch employee `Januli`) to be selected/assigned as a new hire's manager | `FIXED_READY_FOR_RETEST` | Fixed in `f5cb7b3` and preserved in `5032bbc`: `is_manager` migration (`20261216120000_add_employee_is_manager.sql`), 3 seeded active dept managers (`MGR-001`..`MGR-003`), cleaned `Januli`, `managers_only=true` filter + server-side `422` validation, `Manager` badge, and `test_bug_004` regression test ; 22 Dec developer UI component and PostgreSQL regression PASS (filtered managers; API 422 for invalid manager). QA closure pending. |
 
 *(Status lifecycle: `OPEN` -> `IN_PROGRESS` -> `FIXED_READY_FOR_RETEST` -> `VERIFIED_CLOSED`)*
 
@@ -74,6 +74,10 @@
 - **Developer Resolution Notes:** (`2026-12-16`) Added DDL migration `supabase/migrations/20261216120000_add_employee_is_manager.sql` (`is_manager boolean not null default false` + partial index `employees_active_managers_idx`), applied to live Supabase (`ivxnivbhtqzfuzketlku`), cleaned up scratch `Januli` test records, and seeded 3 active department managers (`MGR-001` Roshan Jayawardena — Engineering, `MGR-002` Nimali Perera — QA, `MGR-003` Kasun Wijesinghe — Product; mirrored in `supabase/seed_managers.sql`). Updated `GET /api/employees?managers_only=true`, enforced server-side `422` validation in `backend/app/employees.py`, updated `ManagerPicker` + added `ManagerBadge` in `frontend/src/Employees.jsx`, and added `test_bug_004_only_active_managers_are_listed_and_accepted_as_manager` in `backend/tests/test_employees_api.py`.
 
 ---
+
+## Developer regression follow-up — 22 December 2026
+
+All existing fixes for BUG-002, BUG-003 and BUG-004 passed targeted component tests (JSDOM with the actual HireWizard and synthetic manager response), and the BUG-004 PostgreSQL API test passed. The frontend production build succeeded. No application code changes were required; the fixes are already present on main. See [execution evidence](../developer/evidence/2026-12-22-sprint-1-verification.md). BUG-001 remains VERIFIED_CLOSED. Per the QA workflow, BUG-002..004 remain FIXED_READY_FOR_RETEST until Pasindu reviews this evidence and records formal VERIFIED_CLOSED; this developer run is not attributed to QA.
 
 ## Copy Template for New Defects
 

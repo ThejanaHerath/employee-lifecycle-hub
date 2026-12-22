@@ -17,7 +17,7 @@
 ## 2. Sprint 1 QA Action Checklist (Due Before 21 Dec 2026)
 - [x] **By 9 Dec:** Collect 2–3 test GitHub usernames from teammates and record them in Section 4 below for live GitHub Organization invite/revocation testing.
 - [x] **By 12 Dec:** Populate `Template for Mannual Test Case.docx` (`Feature #`, `Feature name`, `Steps`, `Expected outcome`) for all 36 Sprint 1 test cases listed below (Word file populated + Git mirror in [`SPRINT_1_MANUAL_TEST_CASES.md`](./SPRINT_1_MANUAL_TEST_CASES.md)).
-- [ ] **By 13 Dec:** Set up shared Postman collection (or `pytest` verification suite) covering FastAPI `/docs` endpoints (`200`, `401`, `403`, `409`).
+- [x] **By 13 Dec (completed 22 Dec):** Set up shared Postman collection (or `pytest` verification suite) covering FastAPI `/docs` endpoints (`200`, `401`, `403`, `409`).
 - [ ] **13–18 Dec:** Execute all Sprint 1 Manual & API tests, log defects in `BUGS_AND_DEFECTS.md`, and capture Pass/Fail screenshots.
 - [ ] **By 19 Dec:** Re-test bug fixes and deliver final executed test table + defect summary screenshots to Janith (Scrum Master) for `Sprint_1_Documentation_Template(2).docx`.
 
@@ -25,7 +25,7 @@
 
 ## 3. Sprint 1 Test Case Execution Matrix (`US-01` – `US-17`)
 
-**Final Sprint 1 execution snapshot (`2026-12-22`):** 36 individual test cases tracked — **33 PASS** (including explicitly scoped UI/API/integration passes), **1 PARTIAL PASS** (`TC-HR-01`: hire UI verified; atomic event/outbox/audit commit not independently checked), and **2 PENDING / NOT EXECUTED** (`TC-HR-04` database rollback and `TC-IDEM-02` concurrent/uncertain-retry database verification). `TC-HR-03` is PASS for the required-field and invalid-email browser/UI validation actually executed; the additional API payload variants and zero-row database assertion were not executed. No case is represented as database-verified unless it was directly checked.
+**Final Sprint 1 execution snapshot (`2026-12-22`, developer follow-up):** 36 individual cases tracked — **36 recorded PASS** (combined original scoped live UI/API/integration results and local database/automated results), 0 remaining partial or pending cases in the execution matrix. The full backend suite returned **51 passed, 0 failed, 0 skipped**; TC-HR-01, TC-HR-04 and TC-IDEM-02 now have local PostgreSQL 16.2 execution evidence. TC-HR-03 extra API payload and zero-row assertions also passed. Real GitHub proof remains the previous live QA run; the new local run uses mocked external REST. See [developer verification evidence](../developer/evidence/2026-12-22-sprint-1-verification.md). QA defect closure and PO acceptance are still required; no hosted PostgreSQL 17 retest is claimed.
 
 
 | Test ID(s) | Story | Test Focus (Happy Path & Negative / Security Checks) | Case Drafted? | Execution Status |
@@ -35,7 +35,7 @@
 | `TC-AUTH-05`..`07` | `US-03` | **Forgot password?** request, identical response for known/unknown emails, rate limiting | `[x]` | `PASS` *(Live `/inbox` 404 + pytest)* |
 | `TC-AUTH-08`..`11` | `US-04` | Valid one-time password reset, expired/reused link rejected, old password rejected | `[x]` | `PASS` *(pytest; capture UI shot)* |
 | `TC-AUTH-12`..`15` | `US-05` | **Change password** from login, valid update, wrong current password rejected, unauth denied | `[x]` | `PASS` *(Live 401 + pytest)* |
-| `TC-HR-01`..`05` | `US-06` | Atomic Hire + `employee.hired` event, duplicate email `409`, field validation, rollback, non-HR `403` | `[x]` | `IN_PROGRESS` *(TC-HR-01 UI PARTIAL PASS; TC-HR-02 PASS; TC-HR-03 UI validation PASS; TC-HR-04 database rollback not executed; TC-HR-05 PASS)* |
+| `TC-HR-01`..`05` | `US-06` | Atomic Hire + `employee.hired` event, duplicate email `409`, field validation, rollback, non-HR `403` | `[x]` | `PASS` *(live UI/API + local DB: TC-HR-01 atomic counts, TC-HR-02 duplicate, TC-HR-03 invalid variants, TC-HR-04 three rollback variants, TC-HR-05 RBAC/no writes)* |
 | `TC-HR-06`..`07` | `US-07` | HR directory search by name/email; non-HR role blocked with `403` | `[x]` | `PASS` *(TC-HR-06 name/email search verified in HR UI; TC-HR-07 UI restriction and three IT Admin API requests returned 403)* |
 | `TC-HR-08` | `US-08` | Open employee record and verify authoritative fields & `sequence_version` | `[x]` | `PASS` *(Live HR detail UI verified; unknown employee UUID returned HTTP 404)* |
 | `TC-HR-09`..`10` | `US-09` | Record employee exit; reject invalid dates and duplicate exits | `[x]` | `PASS (API/UI)` *(HTTP 422 invalid date, valid exit completed, exited UI state, duplicate exit HTTP 409; DB event/audit counts not independently inspected)* |
@@ -44,7 +44,7 @@
 | `TC-GH-01`..`02` | `US-12` | Commit hire event -> **Real GitHub Org** team invite/membership created; missing handle handled | `[x]` | `PASS (UI/integration)` *(TC-GH-01 membership accepted in engineering; TC-GH-02 sanitized GitHub 404 with Mock Workspace success)* |
 | `TC-CON-02` | `US-13` | Commit exit event -> Mock Workspace revokes hub-managed grants | `[x]` | `PASS (UI/integration)` *(Mock Workspace account deactivated; workspace:engineering revoked; exit delivery succeeded)* |
 | `TC-GH-03` | `US-14` | Commit exit event -> **Real GitHub Org** membership / pending invite revoked | `[x]` | `PASS` *(GitHub exit delivery Succeeded / Revoked; `pasindu18-ui` absent from organization Members)* |
-| `TC-IDEM-01`..`02` | `US-15` | Redeliver & overlap same hire event -> prevent duplicate processing | `[x]` | `IN_PROGRESS` *(TC-IDEM-01 UI duplicate simulation returned DUPLICATE_IGNORED for 2 deliveries; HR API returned 403. TC-IDEM-02 concurrent/DB verification remains.)* |
+| `TC-IDEM-01`..`02` | `US-15` | Redeliver & overlap same hire event -> prevent duplicate processing | `[x]` | `PASS` *(TC-IDEM-01 live duplicate suppression; local parallel workers, per-connector account/grant counts and uncertain-retry/no-repeat checks passed for TC-IDEM-02; external GitHub mocked locally)* |
 | `TC-MON-01`..`02` | `US-16` | IT Admin inspects succeeded & failed deliveries (sanitized error, dispatch vs observed state) | `[x]` | `PASS` *(TC-MON-01 event details, dispatch/observed state and HR API 403 verified; TC-MON-02 sanitized failure diagnostic verified)* |
 | `TC-MON-03` | `US-17` | HR views per-platform onboarding/offboarding progress badges | `[x]` | `PASS (UI/API)` *(Failed GitHub + Complete Workspace, exited employee offboarding Complete, IT Admin API 403)* |
 
@@ -88,3 +88,5 @@
 - **`2026-12-22`:** Executed `TC-HR-07` on the live deployment as IT Admin. `/employees` displayed Access Denied; `GET /api/employees`, `GET /api/employees/{id}`, and `POST /api/employees/{id}/exit` each returned HTTP 403. The attempted exit was rejected and did not change the employee. Recorded TC-HR-07 as PASS.
 - **`2026-12-22`:** Executed `TC-HR-02` duplicate work-email API check as HR Officer. `POST /api/employees` with `QA-TEST-002` and the already-registered email returned HTTP 409 with the expected duplicate-email message. Together with the prior UI warning and directory search showing no `QA-TEST-002`, recorded `TC-HR-02` as PASS; direct database row counts were not queried.
 - **`2026-12-22`:** Executed `TC-HR-05` against the live deployment. IT Admin direct UI navigation to `/employees/new` displayed Access denied; authenticated IT Admin `POST /api/employees` returned `403`; sign-out returned `204`; unauthenticated `POST /api/employees` returned `401`. Marked `TC-HR-05` PASS in both the core-function report and Sprint 1 manual test-case master. `TC-HR-04` remains pending because local PostgreSQL/Docker test execution is unavailable.
+
+- **`2026-12-22` (Thejana / developer verification):** Executed the full backend test suite using disposable loopback PostgreSQL 16.2 with repository migrations: 51 passed, 0 failed, 0 skipped (11.51 s; one Starlette deprecation warning). Supplemented TC-HR-01, TC-HR-04, TC-IDEM-02 and API/DB assertions in TC-HR-03; added stricter per-connector count and post-reconciliation no-repeat assertions. Three hire-wizard component bug checks passed, and the existing BUG-004 API regression passed. GitHub external calls mocked; no live changes. All 36 tracked cases now have scoped PASS evidence. Defect closure by QA and screenshot delivery remain separate.

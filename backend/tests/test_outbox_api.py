@@ -203,7 +203,13 @@ def test_tc_idem_01_02_skip_locked_parallel_workers_and_duplicate_api(hr_hub, hr
     run_worker(client, github)
     assert github.put_count == 1
     assert len(outbox_rows(database)) == 2
-    assert database.execute("select count(*) as total from public.access_grants").fetchone()["total"] == 2
+    grants = database.execute("""
+        select connector_id, count(*) as total, count(distinct external_account_ref) as accounts
+        from public.access_grants group by connector_id
+    """).fetchall()
+    assert {row["connector_id"]: (row["total"], row["accounts"]) for row in grants} == {
+        "github_org": (1, 1), "mock_workspace": (1, 1),
+    }
 
 
 def test_tc_idem_02_uncertain_external_write_reconciles_before_retry(hr_hub, hr_headers):
@@ -218,6 +224,20 @@ def test_tc_idem_02_uncertain_external_write_reconciles_before_retry(hr_hub, hr_
     refreshed = outbox_rows(database)[0]
     assert refreshed["delivery_status"] == "SUCCEEDED" and refreshed["attempt_count"] == 2
     assert github.put_count == 1
+    # Once the uncertain write is reconciled, neither connector may be applied again.
+    run_worker(client, github, count=5, parallel=True)
+    assert github.put_count == 1
+    assert {row["connector_id"]: (row["delivery_status"], row["attempt_count"])
+            for row in outbox_rows(database)} == {
+        "github_org": ("SUCCEEDED", 2), "mock_workspace": ("SUCCEEDED", 1),
+    }
+    grants = database.execute("""
+        select connector_id, count(*) as total, count(distinct external_account_ref) as accounts
+        from public.access_grants group by connector_id
+    """).fetchall()
+    assert {row["connector_id"]: (row["total"], row["accounts"]) for row in grants} == {
+        "github_org": (1, 1), "mock_workspace": (1, 1),
+    }
 
 
 def test_delayed_and_replayed_hires_cannot_restore_access(hr_hub, hr_headers):

@@ -2,8 +2,8 @@
 
 > **AI Agent Instruction:** Read this file first at the start of any coding, QA, BA, or PM session to see the live state of every Sprint 1 and Sprint 2 workstream. When you complete or verify a story, update both your role's `team/<role>/PROGRESS.md` and the story's row below.
 
-- **Last Updated:** `2026-12-18`
-- **Active Phase:** **Sprint 1 — All 17 stories ready for QA** *(Target Submission: **Monday, 21 December 2026**)*
+- **Last Updated:** `2026-12-22`
+- **Active Phase:** **Sprint 1 — All 17 stories implemented; 36 scoped cases have PASS evidence, QA/PO sign-off pending** *(Target Submission: **Monday, 21 December 2026**)*
 - **Live Infrastructure Status:**
   - **Live Hosted Deployment (Vercel Services — `bom1` Mumbai):** `https://employee-lifecycle-hub.vercel.app` (Frontend SPA + FastAPI `/api/*` + Swagger `/docs`, auto-deploying from `main`, serverless inline outbox drain enabled for QA) (`READY`)
   - **GitHub Repository:** `https://github.com/ThejanaHerath/employee-lifecycle-hub` (`READY`)
@@ -23,9 +23,9 @@ The [six-screen Figma design and clickable desktop prototype](../README.md#desig
 
 | Workstream | Owner | Completed | In Progress / Next Priority | Blockers |
 | :--- | :--- | :--- | :--- | :--- |
-| **Developer** | Thejana (`CB017303`) | Hosted auth, HR core, worker, connectors and monitoring (`US-01..17`); `surge-lifecycle-sandbox` org & teams configured; `BUG-002..004` fixed (`f5cb7b3`, `ELH-86..88`); Surge Crystal dual-theme frontend integrated (`5032bbc`, `ELH-89`) | Merge `feat/frontend-redesign`, final live browser smoke check & Sprint 1 demo prep | None |
+| **Developer** | Thejana (`CB017303`) | Hosted auth, HR core, worker, connectors and monitoring (`US-01..17`); `surge-lifecycle-sandbox` org & teams configured; `BUG-002..004` fixed (`f5cb7b3`, `ELH-86..88`); Surge Crystal dual-theme frontend integrated (`5032bbc`, `ELH-89`) | Final local backend and component verification passed; attach implementation/test evidence and prepare Sprint 1 demo | None |
 | **Business Analyst** | Sathushka (`CB017304`) | 6 Personas, 47-story SMART AC spec, Use Case + 27-tab Activity `.drawio` diagrams, Surge Global interactive Sprint 1 UI mockup (`team/ba/mockups/surge-lifecycle-hub-mockup.html`), Slide-11 tables in `Sprint_1_Documentation_ELH.docx` | Draw 4 Sprint 1 UI wireframes, Sequence Diagram & DB ERD, PO story acceptance | None |
-| **QA Engineer** | Pasindu (`CB018860`) | 36 Sprint 1 manual cases drafted (`Template for Mannual Test Case.docx` & `SPRINT_1_MANUAL_TEST_CASES.md`); `US-01..05` (`TC-AUTH-01..15`) & `TC-MON-02` verified `PASS`; `BUG-001` closed, `BUG-002..004` fixed & ready for retest; 2 test GitHub handles recorded (`Pasindu18-ui`, `avinima97-a11y`) | Execute remaining 20 live HR, Connector, Live GitHub Org (`TC-GH-01..03`) & Idempotency tests + run full `51/51` Postgres `pytest` | Docker Desktop running (for `51/51` Postgres `pytest`) |
+| **QA Engineer** | Pasindu (`CB018860`) | 36 test cases drafted and now have scoped PASS evidence (previous live tests + developer local DB run); full backend suite 51/51 PASS; BUG-001 closed and BUG-002..004 developer regressions PASS | Review developer verification, formally close fixed bugs, deliver screenshot evidence | QA sign-off / screenshot handoff |
 | **Scrum Master** | Janith (`CB016392`) | Jira `ELH` Scrum board (`ELH-1..84`), Active Sprint 1 (`21 Nov – 21 Dec`), Story Points, Roadmap PDF, `Sprint_1_Documentation_ELH.docx` draft | Capture Before (`EDELP`) / After (`ELH`) screenshots, maintain Daily Standups & Meeting Minutes | None |
 
 ---
@@ -34,7 +34,7 @@ The [six-screen Figma design and clickable desktop prototype](../README.md#desig
 
 *Legend: `TODO` · `IN_PROGRESS` · `READY_FOR_QA` · `PASSED` · `ACCEPTED` · `BLOCKED`*
 
-The 18 December Surge Crystal frontend revision for `US-01` through `US-17` is `READY_FOR_QA`. Existing QA results and PO decisions below retain their original scope.
+The 18 December Surge Crystal frontend revision remains implemented. 22 December QA live results and developer local verification are reconciled below. See [execution evidence](developer/evidence/2026-12-22-sprint-1-verification.md). 51/51 automated backend tests passed on local PostgreSQL 16.2; external GitHub mocked in this run. Jira numbers above reflect the last recorded status, not a fresh Jira read/update. PO sign-off remains pending.
 
 | ID | Feature Summary | Pts | BA Spec & Design | Dev Build | QA Test (`TC-*`) | PO Sign-Off |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -43,18 +43,18 @@ The 18 December Surge Crystal frontend revision for `US-01` through `US-17` is `
 | `US-03` | Forgot Password Reset Request (Login Link) | 2 | `READY` | `READY_FOR_QA` | `PASSED` (`TC-AUTH-05..07`) | `PENDING` |
 | `US-04` | Complete Password Reset via One-Time Email Link | 3 | `READY` | `READY_FOR_QA` | `PASSED` (`TC-AUTH-08..11`) | `PENDING` |
 | `US-05` | Authenticated Change Password Flow | 2 | `READY` | `READY_FOR_QA` | `PASSED` (`TC-AUTH-12..15`) | `PENDING` |
-| `US-06` | HR Register New Hire & Atomic `employee.hired` Outbox | 5 | `READY` | `READY_FOR_QA` | `IN_PROGRESS` (`TC-HR-01..05` · `BUG-002/003/004` fixed, ready for retest) | `PENDING` |
-| `US-07` | HR Search & List Employee Directory | 2 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-HR-06..07`) | `PENDING` |
-| `US-08` | HR Open Authoritative Employee Detail View | 1 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-HR-08`) | `PENDING` |
-| `US-09` | HR Record Employee Exit & Atomic `employee.exited` | 2 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-HR-09..10`) | `PENDING` |
-| `US-10` | IT Admin View Configured Connectors & Health | 1 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-CFG-01`) | `PENDING` |
-| `US-11` | Mock Workspace Provision Mapped Access on Hire | 3 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-CON-01`) | `PENDING` |
-| `US-12` | **Real GitHub Org** Invite / Team Membership on Hire | 5 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-GH-01..02`) | `PENDING` |
-| `US-13` | Mock Workspace Revoke Managed Access on Exit | 2 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-CON-02`) | `PENDING` |
-| `US-14` | **Real GitHub Org** Revoke Org/Invite Access on Exit | 3 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-GH-03`) | `PENDING` |
-| `US-15` | Idempotent Event Delivery (Suppress Duplicates) | 3 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-IDEM-01..02`) | `PENDING` |
-| `US-16` | IT Admin Per-Event Connector Delivery Inspector | 2 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-MON-01..02`) | `PENDING` |
-| `US-17` | HR Per-Hire Onboarding Setup Progress Badges | 1 | `READY` | `READY_FOR_QA` | `DRAFTED` (`TC-MON-03`) | `PENDING` |
+| `US-06` | HR Register New Hire & Atomic `employee.hired` Outbox | 5 | `READY` | `READY_FOR_QA` | `PASSED` (`TC-HR-01..05`, combined live/local; BUG-002/003/004 developer regression PASS, formal closure pending) | `PENDING` |
+| `US-07` | HR Search & List Employee Directory | 2 | `READY` | `READY_FOR_QA` | `PASSED` (`TC-HR-06..07`) | `PENDING` |
+| `US-08` | HR Open Authoritative Employee Detail View | 1 | `READY` | `READY_FOR_QA` | `PASSED` (`TC-HR-08`) | `PENDING` |
+| `US-09` | HR Record Employee Exit & Atomic `employee.exited` | 2 | `READY` | `READY_FOR_QA` | `PASSED` (`TC-HR-09..10`) | `PENDING` |
+| `US-10` | IT Admin View Configured Connectors & Health | 1 | `READY` | `READY_FOR_QA` | `PASSED` (`TC-CFG-01`) | `PENDING` |
+| `US-11` | Mock Workspace Provision Mapped Access on Hire | 3 | `READY` | `READY_FOR_QA` | `PASSED` (`TC-CON-01`) | `PENDING` |
+| `US-12` | **Real GitHub Org** Invite / Team Membership on Hire | 5 | `READY` | `READY_FOR_QA` | `PASSED` (`TC-GH-01..02`) | `PENDING` |
+| `US-13` | Mock Workspace Revoke Managed Access on Exit | 2 | `READY` | `READY_FOR_QA` | `PASSED` (`TC-CON-02`) | `PENDING` |
+| `US-14` | **Real GitHub Org** Revoke Org/Invite Access on Exit | 3 | `READY` | `READY_FOR_QA` | `PASSED` (`TC-GH-03`) | `PENDING` |
+| `US-15` | Idempotent Event Delivery (Suppress Duplicates) | 3 | `READY` | `READY_FOR_QA` | `PASSED` (`TC-IDEM-01..02`: live duplicate + local concurrent/uncertain retry) | `PENDING` |
+| `US-16` | IT Admin Per-Event Connector Delivery Inspector | 2 | `READY` | `READY_FOR_QA` | `PASSED` (`TC-MON-01..02`) | `PENDING` |
+| `US-17` | HR Per-Hire Onboarding Setup Progress Badges | 1 | `READY` | `READY_FOR_QA` | `PASSED` (`TC-MON-03`) | `PENDING` |
 
 ---
 

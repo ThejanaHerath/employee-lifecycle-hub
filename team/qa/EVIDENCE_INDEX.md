@@ -8,11 +8,10 @@
 
 ## Current execution summary
 
-- **36** Sprint 1 test cases tracked.
-- **33 PASS** at the scope recorded in the Master Test Cases.
-- **1 PARTIAL PASS:** `TC-HR-01` — hire UI and Active / Seq v1 verified; atomic event / outbox / audit commit not independently inspected.
-- **2 PENDING / NOT EXECUTED:** `TC-HR-04` (database rollback) and `TC-IDEM-02` (concurrent / uncertain-retry database verification).
-- `TC-HR-03` passed for the required-field and invalid-email browser validation actually executed; additional API payload variants and database zero-row assertions were not run.
+- **36** Sprint 1 test cases tracked, **36 recorded PASS** at combined live/local scope. No remaining partial or pending entries.
+- **51/51** backend pytest checks passed on disposable loopback PostgreSQL 16.2 (zero skips).
+- TC-HR-01, TC-HR-04, TC-IDEM-02 and TC-HR-03 additional assertions: [developer execution evidence](../developer/evidence/2026-12-22-sprint-1-verification.md). This is local database proof, not a new hosted PostgreSQL or real GitHub run.
+- Screenshot checkboxes below remain unverified; these filenames are an index, not uploaded screenshots.
 
 ## A. Core Function — Add New Employee (US-06)
 
@@ -33,7 +32,7 @@ These are the most relevant screenshots for the detailed lecturer report.
 | [ ] | TC-HR-05 | `TC-HR-05-04_Sign_Out_204.png` | Sign-out response; redact bearer token in request |
 | [ ] | TC-HR-05 | `TC-HR-05-05_Unauthenticated_API_401.png` | Unauthenticated hire API denial |
 
-**TC-HR-04:** No screenshot is required because the rollback test was not executed. Keep it PENDING until database failure-injection evidence is available.
+**TC-HR-04:** Three local database failure-injection variants passed; use the [recorded test output](../developer/evidence/2026-12-22-sprint-1-verification.md) as evidence.
 
 ## B. Additional Sprint 1 UI / API / integration evidence
 
@@ -61,7 +60,7 @@ These are the most relevant screenshots for the detailed lecturer report.
 | [ ] | TC-MON-03 | `TC-MON-03-01_HR_Progress_Failed_GitHub_Complete_Workspace.png` | Failed GitHub + Complete Mock Workspace |
 | [ ] | TC-MON-03 | `TC-MON-03-02_HR_Offboarding_Progress_Complete.png` | Exited employee offboarding progress |
 
-**TC-IDEM-02:** No screenshot is required because the concurrent / uncertain-retry test was not executed. Keep it PENDING.
+**TC-IDEM-02:** Parallel worker and uncertain retry tests passed locally with one account/grant per connector. Use the [recorded test output](../developer/evidence/2026-12-22-sprint-1-verification.md) as evidence.
 
 ## C. Evidence handling checklist
 
