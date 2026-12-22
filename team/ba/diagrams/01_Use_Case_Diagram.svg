@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1820" height="1380" viewBox="0 0 1820 1380">
+<defs>
+  <marker id="openArrow" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="openArrowBlue" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#1d4ed8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="openArrowTeal" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="openArrowAmber" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#b45309" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<rect width="1820" height="1380" fill="#ffffff"/>
+<text x="36" y="42" font-size="24" font-weight="700" fill="#0f172a">Employee Lifecycle Hub — Use Case Diagram</text>
+<text x="36" y="66" font-size="13.5" fill="#64748b">Surge Global · Scenario 04  |  Full System Scope (Sprint 1 &amp; Sprint 2 · US-01 to US-47)</text>
+<rect x="245" y="86" width="1310" height="1238" rx="4" fill="#fcfdff" stroke="#1e293b" stroke-width="2"/>
+<text x="900" y="112" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">«system» Employee Lifecycle Hub</text>
+<line x1="265" y1="198" x2="1535" y2="198" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="265" y1="568" x2="1535" y2="568" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="265" y1="868" x2="1535" y2="868" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="265" y1="954" x2="1535" y2="954" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="265" y1="1082" x2="1535" y2="1082" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="265" y1="1202" x2="1535" y2="1202" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="134.0" y1="144.0" x2="305.4" y2="146.1" stroke="#64748b" stroke-opacity="0.85" stroke-width="1.35"/>
+<line x1="134.0" y1="378.0" x2="396.7" y2="270.0" stroke="#64748b" stroke-opacity="0.85" stroke-width="1.35"/>
+<line x1="134.0" y1="378.0" x2="356.6" y2="333.6" stroke="#64748b" stroke-opacity="0.85" stroke-width="1.35"/>
+<line x1="134.0" y1="378.0" x2="305.4" y2="380.1" stroke="#64748b" stroke-opacity="0.85" stroke-width="1.35"/>
+<line x1="134.0" y1="378.0" x2="363.3" y2="429.4" stroke="#64748b" stroke-opacity="0.85" stroke-width="1.35"/>
+<line x1="134.0" y1="378.0" x2="399.6" y2="493.8" stroke="#64748b" stroke-opacity="0.85" stroke-width="1.35"/>
+<line x1="134.0" y1="711.0" x2="378.0" y2="640.3" stroke="#64748b" stroke-opacity="0.85" stroke-width="1.35"/>
+<line x1="134.0" y1="711.0" x2="318.2" y2="696.7" stroke="#64748b" stroke-opacity="0.85" stroke-width="1.35"/>
+<line x1="134.0" y1="711.0" x2="336.3" y2="738.1" stroke="#64748b" stroke-opacity="0.85" stroke-width="1.35"/>
+<line x1="134.0" y1="711.0" x2="387.8" y2="798.8" stroke="#64748b" stroke-opacity="0.85" stroke-width="1.35"/>
+<line x1="134.0" y1="906.0" x2="305.4" y2="908.1" stroke="#64748b" stroke-opacity="0.85" stroke-width="1.35"/>
+<line x1="134.0" y1="1014.0" x2="318.1" y2="1000.2" stroke="#64748b" stroke-opacity="0.85" stroke-width="1.35"/>
+<line x1="134.0" y1="1014.0" x2="328.4" y2="1034.6" stroke="#64748b" stroke-opacity="0.85" stroke-width="1.35"/>
+<line x1="134.0" y1="1134.0" x2="316.3" y2="1121.5" stroke="#64748b" stroke-opacity="0.85" stroke-width="1.35"/>
+<line x1="134.0" y1="1134.0" x2="330.6" y2="1156.0" stroke="#64748b" stroke-opacity="0.85" stroke-width="1.35"/>
+<line x1="134.0" y1="1254.0" x2="316.3" y2="1241.5" stroke="#64748b" stroke-opacity="0.85" stroke-width="1.35"/>
+<line x1="134.0" y1="1254.0" x2="330.6" y2="1276.0" stroke="#64748b" stroke-opacity="0.85" stroke-width="1.35"/>
+<line x1="1676.0" y1="596.0" x2="1426.8" y2="538.5" stroke="#0f766e" stroke-opacity="0.75" stroke-width="1.35"/>
+<line x1="1676.0" y1="441.0" x2="1432.0" y2="492.4" stroke="#0f766e" stroke-opacity="0.75" stroke-width="1.35"/>
+<line x1="1676.0" y1="750.0" x2="1369.4" y2="544.7" stroke="#0f766e" stroke-opacity="0.75" stroke-width="1.35"/>
+<line x1="1676.0" y1="596.0" x2="1384.5" y2="727.2" stroke="#0f766e" stroke-opacity="0.75" stroke-width="1.35"/>
+<line x1="1676.0" y1="750.0" x2="1480.7" y2="752.2" stroke="#0f766e" stroke-opacity="0.75" stroke-width="1.35"/>
+<line x1="1676.0" y1="291.0" x2="1471.4" y2="305.0" stroke="#b45309" stroke-opacity="0.75" stroke-width="1.35"/>
+<line x1="745.0" y1="148.0" x2="608.0" y2="148.0" stroke="#475569" stroke-width="1.45" stroke-dasharray="6 4" marker-end="url(#openArrow)"/>
+<rect x="642.5" y="138.0" width="68" height="18" rx="4" fill="#ffffff" stroke="#475569" stroke-width="0.7" stroke-opacity="0.5"/>
+<text x="676.5" y="151.0" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">«extend»</text>
+<line x1="567.0" y1="399.3" x2="766.4" y2="430.1" stroke="#1d4ed8" stroke-width="1.45" stroke-dasharray="6 4" marker-end="url(#openArrowBlue)"/>
+<rect x="622.7" y="399.2" width="68" height="18" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="0.7" stroke-opacity="0.5"/>
+<text x="656.7" y="412.2" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">«include»</text>
+<line x1="605.0" y1="450.0" x2="734.0" y2="450.0" stroke="#1d4ed8" stroke-width="1.45" stroke-dasharray="6 4" marker-end="url(#openArrowBlue)"/>
+<rect x="635.5" y="440.0" width="68" height="18" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="0.7" stroke-opacity="0.5"/>
+<text x="669.5" y="453.0" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">«include»</text>
+<line x1="567.0" y1="500.7" x2="766.4" y2="469.9" stroke="#1d4ed8" stroke-width="1.45" stroke-dasharray="6 4" marker-end="url(#openArrowBlue)"/>
+<rect x="622.7" y="480.8" width="68" height="18" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="0.7" stroke-opacity="0.5"/>
+<text x="656.7" y="493.8" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">«include»</text>
+<line x1="1018.6" y1="468.7" x2="1195.2" y2="495.4" stroke="#0f766e" stroke-width="1.45" stroke-dasharray="6 4" marker-end="url(#openArrowTeal)"/>
+<rect x="1072.9" y="472.0" width="68" height="18" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="0.7" stroke-opacity="0.5"/>
+<text x="1106.9" y="485.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">«include»</text>
+<line x1="1245.5" y1="340.0" x2="983.0" y2="422.4" stroke="#b45309" stroke-width="1.45" stroke-dasharray="6 4" marker-end="url(#openArrowAmber)"/>
+<rect x="1067.1" y="375.3" width="68" height="18" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="0.7" stroke-opacity="0.5"/>
+<text x="1101.1" y="388.3" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">«extend»</text>
+<line x1="743.0" y1="686.0" x2="608.0" y2="686.0" stroke="#475569" stroke-width="1.45" stroke-dasharray="6 4" marker-end="url(#openArrow)"/>
+<rect x="641.5" y="676.0" width="68" height="18" rx="4" fill="#ffffff" stroke="#475569" stroke-width="0.7" stroke-opacity="0.5"/>
+<text x="675.5" y="689.0" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">«extend»</text>
+<line x1="957.0" y1="661.3" x2="1249.7" y2="544.9" stroke="#0f766e" stroke-width="1.45" stroke-dasharray="6 4" marker-end="url(#openArrowTeal)"/>
+<rect x="1075.2" y="590.8" width="68" height="18" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="0.7" stroke-opacity="0.5"/>
+<text x="1109.2" y="603.8" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">«include»</text>
+<line x1="605.0" y1="754.0" x2="1166.0" y2="754.0" stroke="#0f766e" stroke-width="1.45" stroke-dasharray="6 4" marker-end="url(#openArrowTeal)"/>
+<rect x="851.5" y="744.0" width="68" height="18" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="0.7" stroke-opacity="0.5"/>
+<text x="885.5" y="757.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">«include»</text>
+<ellipse cx="455" cy="148" rx="150" ry="27" fill="#f8fafc" stroke="#1e3a5f" stroke-width="1.5"/>
+<text x="455" y="144" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Sign in, sign out &amp; change password</text>
+<text x="455" y="160" text-anchor="middle" font-size="10.5" fill="#64748b">Role-scoped session (US-01, 02, 05)</text>
+<ellipse cx="895" cy="148" rx="150" ry="27" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<text x="895" y="144" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Recover forgotten password</text>
+<text x="895" y="160" text-anchor="middle" font-size="10.5" fill="#64748b">One-time PKCE email link (US-03, 04)</text>
+<ellipse cx="455" cy="246" rx="150" ry="26" fill="#f8fafc" stroke="#1e3a5f" stroke-width="1.5"/>
+<text x="455" y="242" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Search and view employees</text>
+<text x="455" y="258" text-anchor="middle" font-size="10.5" fill="#64748b">Authoritative directory &amp; detail (US-07, 08)</text>
+<ellipse cx="455" cy="314" rx="150" ry="26" fill="#f8fafc" stroke="#1e3a5f" stroke-width="1.5"/>
+<text x="455" y="310" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Track setup progress</text>
+<text x="455" y="326" text-anchor="middle" font-size="10.5" fill="#64748b">Onboarding &amp; offboarding badges (US-17)</text>
+<ellipse cx="455" cy="382" rx="150" ry="26" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="455" y="378" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Register new hire</text>
+<text x="455" y="394" text-anchor="middle" font-size="10.5" fill="#64748b">Authoritative HR record (US-06)</text>
+<ellipse cx="455" cy="450" rx="150" ry="26" fill="#f8fafc" stroke="#1e3a5f" stroke-width="1.5"/>
+<text x="455" y="446" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Update employee lifecycle</text>
+<text x="455" y="462" text-anchor="middle" font-size="10.5" fill="#64748b">Role · manager · team · leave (US-18..21)</text>
+<ellipse cx="455" cy="518" rx="150" ry="26" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="455" y="514" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Record employee exit</text>
+<text x="455" y="530" text-anchor="middle" font-size="10.5" fill="#64748b">Offboarding status &amp; exit date (US-09)</text>
+<ellipse cx="895" cy="450" rx="158" ry="30" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="895" y="446" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Record lifecycle change &amp; event</text>
+<text x="895" y="462" text-anchor="middle" font-size="10.5" fill="#64748b">Transactional outbox v1.0 envelope</text>
+<ellipse cx="455" cy="618" rx="150" ry="26" fill="#f8fafc" stroke="#1e3a5f" stroke-width="1.5"/>
+<text x="455" y="614" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">View connectors &amp; configure rules</text>
+<text x="455" y="630" text-anchor="middle" font-size="10.5" fill="#64748b">Health status &amp; role/team mappings (US-10, 22..24)</text>
+<ellipse cx="455" cy="686" rx="150" ry="26" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="455" y="682" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Monitor event deliveries</text>
+<text x="455" y="698" text-anchor="middle" font-size="10.5" fill="#64748b">Per-connector outcomes &amp; errors (US-16)</text>
+<ellipse cx="455" cy="754" rx="150" ry="26" fill="#f8fafc" stroke="#1e3a5f" stroke-width="1.5"/>
+<text x="455" y="750" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Inspect access discrepancies</text>
+<text x="455" y="766" text-anchor="middle" font-size="10.5" fill="#64748b">Drift between HR &amp; platforms (US-37)</text>
+<ellipse cx="455" cy="822" rx="150" ry="26" fill="#f8fafc" stroke="#1e3a5f" stroke-width="1.5"/>
+<text x="455" y="818" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Pause or resume connectors</text>
+<text x="455" y="834" text-anchor="middle" font-size="10.5" fill="#64748b">Queue fault &amp; maintenance control (US-46, 47)</text>
+<ellipse cx="895" cy="686" rx="152" ry="27" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<text x="895" y="682" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Retry delivery or replay event</text>
+<text x="895" y="698" text-anchor="middle" font-size="10.5" fill="#64748b">Targeted recovery &amp; safe replay (US-34, 35)</text>
+<ellipse cx="1325" cy="315" rx="156" ry="29" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+<text x="1325" y="311" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Synchronize mock payroll profile</text>
+<text x="1325" y="327" text-anchor="middle" font-size="10.5" fill="#64748b">Hire &amp; exit payroll record sync (US-30, 31)</text>
+<ellipse cx="1325" cy="515" rx="156" ry="31" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.5"/>
+<text x="1325" y="511" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Synchronize platform access</text>
+<text x="1325" y="527" text-anchor="middle" font-size="10.5" fill="#64748b">Idempotent grant · reconcile · revoke (US-11..15, 25..29)</text>
+<ellipse cx="1325" cy="754" rx="156" ry="29" fill="#f8fafc" stroke="#0f766e" stroke-width="1.5"/>
+<text x="1325" y="750" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Process inbound platform webhook</text>
+<text x="1325" y="766" text-anchor="middle" font-size="10.5" fill="#64748b">Signature &amp; field-ownership check (US-36)</text>
+<ellipse cx="455" cy="910" rx="150" ry="26" fill="#f8fafc" stroke="#1e3a5f" stroke-width="1.5"/>
+<text x="455" y="906" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Review access history &amp; audit logs</text>
+<text x="455" y="922" text-anchor="middle" font-size="10.5" fill="#64748b">Immutable compliance trail (US-38, 39)</text>
+<ellipse cx="455" cy="990" rx="150" ry="25" fill="#f8fafc" stroke="#1e3a5f" stroke-width="1.5"/>
+<text x="455" y="986" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">View direct reports</text>
+<text x="455" y="1002" text-anchor="middle" font-size="10.5" fill="#64748b">Scoped department roster (US-43)</text>
+<ellipse cx="455" cy="1048" rx="150" ry="25" fill="#f8fafc" stroke="#1e3a5f" stroke-width="1.5"/>
+<text x="455" y="1044" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">View team members&#x27; access</text>
+<text x="455" y="1060" text-anchor="middle" font-size="10.5" fill="#64748b">Read-only platform status (US-44)</text>
+<ellipse cx="455" cy="1112" rx="150" ry="25" fill="#f8fafc" stroke="#1e3a5f" stroke-width="1.5"/>
+<text x="455" y="1108" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">View own employee profile</text>
+<text x="455" y="1124" text-anchor="middle" font-size="10.5" fill="#64748b">Self-service HR details (US-40)</text>
+<ellipse cx="455" cy="1170" rx="150" ry="25" fill="#f8fafc" stroke="#1e3a5f" stroke-width="1.5"/>
+<text x="455" y="1166" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">View assigned platform access</text>
+<text x="455" y="1182" text-anchor="middle" font-size="10.5" fill="#64748b">External provider password links (US-41, 42)</text>
+<ellipse cx="455" cy="1232" rx="150" ry="25" fill="#f8fafc" stroke="#1e3a5f" stroke-width="1.5"/>
+<text x="455" y="1228" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">View mock payroll profiles</text>
+<text x="455" y="1244" text-anchor="middle" font-size="10.5" fill="#64748b">Payroll-scoped records (US-32)</text>
+<ellipse cx="455" cy="1290" rx="150" ry="25" fill="#f8fafc" stroke="#1e3a5f" stroke-width="1.5"/>
+<text x="455" y="1286" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Check payroll synchronization</text>
+<text x="455" y="1302" text-anchor="middle" font-size="10.5" fill="#64748b">Delivery verification (US-33)</text>
+<circle cx="110" cy="118" r="8.5" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="110" y1="126.5" x2="110" y2="148" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="96" y1="134" x2="124" y2="134" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="110" y1="148" x2="99" y2="164" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="110" y1="148" x2="121" y2="164" stroke="#1e3a5f" stroke-width="1.9"/>
+<text x="110" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Authenticated User</text>
+<text x="110" y="194" text-anchor="middle" font-size="10.5" fill="#64748b">All 6 Hub Roles</text>
+<circle cx="110" cy="352" r="8.5" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="110" y1="360.5" x2="110" y2="382" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="96" y1="368" x2="124" y2="368" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="110" y1="382" x2="99" y2="398" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="110" y1="382" x2="121" y2="398" stroke="#1e3a5f" stroke-width="1.9"/>
+<text x="110" y="414" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">HR Officer</text>
+<text x="110" y="428" text-anchor="middle" font-size="10.5" fill="#64748b">Nadeesha</text>
+<circle cx="110" cy="685" r="8.5" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="110" y1="693.5" x2="110" y2="715" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="96" y1="701" x2="124" y2="701" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="110" y1="715" x2="99" y2="731" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="110" y1="715" x2="121" y2="731" stroke="#1e3a5f" stroke-width="1.9"/>
+<text x="110" y="747" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">IT / Platform Admin</text>
+<text x="110" y="761" text-anchor="middle" font-size="10.5" fill="#64748b">Kavindu</text>
+<circle cx="110" cy="880" r="8.5" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="110" y1="888.5" x2="110" y2="910" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="96" y1="896" x2="124" y2="896" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="110" y1="910" x2="99" y2="926" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="110" y1="910" x2="121" y2="926" stroke="#1e3a5f" stroke-width="1.9"/>
+<text x="110" y="942" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Security &amp; Audit Officer</text>
+<text x="110" y="956" text-anchor="middle" font-size="10.5" fill="#64748b">Dilani</text>
+<circle cx="110" cy="988" r="8.5" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="110" y1="996.5" x2="110" y2="1018" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="96" y1="1004" x2="124" y2="1004" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="110" y1="1018" x2="99" y2="1034" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="110" y1="1018" x2="121" y2="1034" stroke="#1e3a5f" stroke-width="1.9"/>
+<text x="110" y="1050" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Department Manager</text>
+<text x="110" y="1064" text-anchor="middle" font-size="10.5" fill="#64748b">Roshan</text>
+<circle cx="110" cy="1108" r="8.5" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="110" y1="1116.5" x2="110" y2="1138" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="96" y1="1124" x2="124" y2="1124" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="110" y1="1138" x2="99" y2="1154" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="110" y1="1138" x2="121" y2="1154" stroke="#1e3a5f" stroke-width="1.9"/>
+<text x="110" y="1170" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Employee</text>
+<text x="110" y="1184" text-anchor="middle" font-size="10.5" fill="#64748b">Amaya</text>
+<circle cx="110" cy="1228" r="8.5" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="110" y1="1236.5" x2="110" y2="1258" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="96" y1="1244" x2="124" y2="1244" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="110" y1="1258" x2="99" y2="1274" stroke="#1e3a5f" stroke-width="1.9"/>
+<line x1="110" y1="1258" x2="121" y2="1274" stroke="#1e3a5f" stroke-width="1.9"/>
+<text x="110" y="1290" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Payroll Administrator</text>
+<text x="110" y="1304" text-anchor="middle" font-size="10.5" fill="#64748b">Chaminda</text>
+<circle cx="1700" cy="265" r="8.5" fill="#ffffff" stroke="#b45309" stroke-width="1.9"/>
+<line x1="1700" y1="273.5" x2="1700" y2="295" stroke="#b45309" stroke-width="1.9"/>
+<line x1="1686" y1="281" x2="1714" y2="281" stroke="#b45309" stroke-width="1.9"/>
+<line x1="1700" y1="295" x2="1689" y2="311" stroke="#b45309" stroke-width="1.9"/>
+<line x1="1700" y1="295" x2="1711" y2="311" stroke="#b45309" stroke-width="1.9"/>
+<text x="1700" y="327" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Mock Payroll</text>
+<text x="1700" y="341" text-anchor="middle" font-size="10.5" fill="#64748b">«external system» Sandbox (S2)</text>
+<circle cx="1700" cy="415" r="8.5" fill="#ffffff" stroke="#0f766e" stroke-width="1.9"/>
+<line x1="1700" y1="423.5" x2="1700" y2="445" stroke="#0f766e" stroke-width="1.9"/>
+<line x1="1686" y1="431" x2="1714" y2="431" stroke="#0f766e" stroke-width="1.9"/>
+<line x1="1700" y1="445" x2="1689" y2="461" stroke="#0f766e" stroke-width="1.9"/>
+<line x1="1700" y1="445" x2="1711" y2="461" stroke="#0f766e" stroke-width="1.9"/>
+<text x="1700" y="477" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Mock Workspace</text>
+<text x="1700" y="491" text-anchor="middle" font-size="10.5" fill="#64748b">«external system» Sandbox</text>
+<circle cx="1700" cy="570" r="8.5" fill="#ffffff" stroke="#0f766e" stroke-width="1.9"/>
+<line x1="1700" y1="578.5" x2="1700" y2="600" stroke="#0f766e" stroke-width="1.9"/>
+<line x1="1686" y1="586" x2="1714" y2="586" stroke="#0f766e" stroke-width="1.9"/>
+<line x1="1700" y1="600" x2="1689" y2="616" stroke="#0f766e" stroke-width="1.9"/>
+<line x1="1700" y1="600" x2="1711" y2="616" stroke="#0f766e" stroke-width="1.9"/>
+<text x="1700" y="632" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">GitHub Org API</text>
+<text x="1700" y="646" text-anchor="middle" font-size="10.5" fill="#64748b">«external system» Real</text>
+<circle cx="1700" cy="724" r="8.5" fill="#ffffff" stroke="#0f766e" stroke-width="1.9"/>
+<line x1="1700" y1="732.5" x2="1700" y2="754" stroke="#0f766e" stroke-width="1.9"/>
+<line x1="1686" y1="740" x2="1714" y2="740" stroke="#0f766e" stroke-width="1.9"/>
+<line x1="1700" y1="754" x2="1689" y2="770" stroke="#0f766e" stroke-width="1.9"/>
+<line x1="1700" y1="754" x2="1711" y2="770" stroke="#0f766e" stroke-width="1.9"/>
+<text x="1700" y="786" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Jira Cloud API</text>
+<text x="1700" y="800" text-anchor="middle" font-size="10.5" fill="#64748b">«external system» Real (S2)</text>
+<text x="36" y="1348" font-size="12" fill="#334155">Solid line: actor–use case association  ·  Dashed «include»: mandatory sub-behavior  ·  Dashed «extend»: optional / conditional behavior</text>
+<text x="36" y="1366" font-size="11.5" fill="#64748b">Primary human actors on the left initiate business goals; secondary external platform actors on the right participate in automated outbox synchronization and webhooks.</text>
+</svg>

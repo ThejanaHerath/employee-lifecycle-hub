@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1140" viewBox="0 0 1560 1140">
+<defs>
+  <marker id="fcArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/></marker>
+  <marker id="fcBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1d4ed8"/></marker>
+  <marker id="fcTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f766e"/></marker>
+  <marker id="fcRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#b91c1c"/></marker>
+  <marker id="fcAmb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#b45309"/></marker>
+</defs>
+<rect width="1560" height="1140" fill="#ffffff"/>
+<text x="36" y="42" font-size="24" font-weight="700" fill="#0f172a">Employee Lifecycle Hub — Sprint 1 End-to-End System Flowchart</text>
+<text x="36" y="66" font-size="13.5" fill="#64748b">ISO 5807 Process Flowchart  |  HR Input → RBAC &amp; Validation → Transactional Outbox → Idempotent Connector Provisioning / Revocation</text>
+<rect x="40" y="84" width="585" height="760" rx="8" fill="#f8fafc" fill-opacity="0.55" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="56" y="103" font-size="11" font-weight="700" fill="#64748b">PHASE 1 · SYNCHRONOUS HR API &amp; TRANSACTIONAL OUTBOX COMMIT</text>
+<rect x="692" y="84" width="838" height="1002" rx="8" fill="#f8fafc" fill-opacity="0.55" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="710" y="103" font-size="11" font-weight="700" fill="#64748b">PHASE 2 · ASYNC / INLINE OUTBOX WORKER, IDEMPOTENCY &amp; PLATFORM CONNECTORS</text>
+<path d="M 420.0 158.0 L 420.0 198.0" fill="none" stroke="#334155" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcArr)"/>
+<path d="M 420.0 252.0 L 420.0 292.0" fill="none" stroke="#334155" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcArr)"/>
+<path d="M 420.0 344.0 L 420.0 381.0" fill="none" stroke="#334155" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcArr)"/>
+<path d="M 322.5 418.0 L 250.0 418.0" fill="none" stroke="#b91c1c" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcRed)"/>
+<rect x="272.5" y="408.0" width="27.0" height="19" rx="4" fill="#ffffff" stroke="#b91c1c" stroke-width="0.8" stroke-opacity="0.65"/>
+<text x="286.0" y="421.5" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">No</text>
+<path d="M 420.0 455.0 L 420.0 501.0" fill="none" stroke="#0f766e" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcTeal)"/>
+<rect x="403.2" y="468.0" width="33.5" height="19" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="0.8" stroke-opacity="0.65"/>
+<text x="420.0" y="481.5" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Yes</text>
+<path d="M 315.0 540.0 L 250.0 540.0" fill="none" stroke="#b91c1c" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcRed)"/>
+<rect x="268.5" y="530.0" width="27.0" height="19" rx="4" fill="#ffffff" stroke="#b91c1c" stroke-width="0.8" stroke-opacity="0.65"/>
+<text x="282.0" y="543.5" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">No</text>
+<path d="M 420.0 579.0 L 420.0 634.0" fill="none" stroke="#0f766e" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcTeal)"/>
+<rect x="403.2" y="596.0" width="33.5" height="19" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="0.8" stroke-opacity="0.65"/>
+<text x="420.0" y="609.5" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Yes</text>
+<path d="M 420.0 716.0 L 420.0 766.0" fill="none" stroke="#334155" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcArr)"/>
+<path d="M 567.5 792.0 L 662.0 792.0 L 662.0 225.0 L 847.5 225.0" fill="none" stroke="#1d4ed8" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcBlue)"/>
+<rect x="609.5" y="500.0" width="105.0" height="19" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="0.8" stroke-opacity="0.65"/>
+<text x="662.0" y="513.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Dispatch Queue</text>
+<path d="M 1072.5 225.0 L 1212.5 225.0" fill="none" stroke="#b45309" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcAmb)"/>
+<rect x="1086.2" y="215.0" width="111.5" height="19" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="0.8" stroke-opacity="0.65"/>
+<text x="1142.0" y="228.5" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Yes (Duplicate)</text>
+<path d="M 960.0 265.0 L 960.0 322.0" fill="none" stroke="#0f766e" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcTeal)"/>
+<rect x="920.5" y="282.0" width="79.0" height="19" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="0.8" stroke-opacity="0.65"/>
+<text x="960.0" y="295.5" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">No (Fresh)</text>
+<path d="M 960.0 374.0 L 960.0 417.0" fill="none" stroke="#334155" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcArr)"/>
+<path d="M 852.5 455.0 L 830.0 455.0 L 830.0 550.0" fill="none" stroke="#0f766e" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcTeal)"/>
+<rect x="777.5" y="485.0" width="105.0" height="19" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="0.8" stroke-opacity="0.65"/>
+<text x="830.0" y="498.5" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">employee.hired</text>
+<path d="M 1067.5 455.0 L 1145.0 455.0 L 1145.0 550.0" fill="none" stroke="#991b1b" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcRed)"/>
+<rect x="1089.2" y="485.0" width="111.5" height="19" rx="4" fill="#ffffff" stroke="#991b1b" stroke-width="0.8" stroke-opacity="0.65"/>
+<text x="1145.0" y="498.5" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">employee.exited</text>
+<path d="M 830.0 610.0 L 830.0 640.0 L 960.0 640.0 L 960.0 664.0" fill="none" stroke="#334155" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcArr)"/>
+<path d="M 1145.0 610.0 L 1145.0 640.0 L 960.0 640.0 L 960.0 664.0" fill="none" stroke="#334155" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcArr)"/>
+<path d="M 1065.0 702.0 L 1212.5 702.0" fill="none" stroke="#b91c1c" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcRed)"/>
+<rect x="1072.5" y="692.0" width="131.0" height="19" rx="4" fill="#ffffff" stroke="#b91c1c" stroke-width="0.8" stroke-opacity="0.65"/>
+<text x="1138.0" y="705.5" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">No (5xx / Timeout)</text>
+<path d="M 960.0 740.0 L 960.0 793.0" fill="none" stroke="#0f766e" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcTeal)"/>
+<rect x="923.8" y="756.0" width="72.5" height="19" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="0.8" stroke-opacity="0.65"/>
+<text x="960.0" y="769.5" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Yes (2xx)</text>
+<path d="M 960.0 871.0 L 960.0 924.0" fill="none" stroke="#334155" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcArr)"/>
+<path d="M 960.0 980.0 L 960.0 1025.0" fill="none" stroke="#334155" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcArr)"/>
+<path d="M 1467.5 225.0 L 1510.0 225.0 L 1510.0 952.0 L 1132.5 952.0" fill="none" stroke="#b45309" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcAmb)"/>
+<path d="M 1340.0 730.0 L 1340.0 952.0 L 1132.5 952.0" fill="none" stroke="#b91c1c" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcRed)"/>
+<path d="M 40.0 418.0 L 24.0 418.0 L 24.0 1048.0 L 865.0 1048.0" fill="none" stroke="#b91c1c" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcRed)"/>
+<path d="M 40.0 540.0 L 24.0 540.0 L 24.0 1048.0 L 865.0 1048.0" fill="none" stroke="#b91c1c" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#fcRed)"/>
+<rect x="325.0" y="112.0" width="190" height="46" rx="23.0" fill="#0f172a" stroke="#0f172a" stroke-width="1.8"/>
+<text x="420" y="131" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">START</text>
+<text x="420" y="147" text-anchor="middle" font-size="10.5" fill="#cbd5e1">Hub User opens SPA</text>
+<polygon points="291.0,198.0 573.0,198.0 549.0,252.0 267.0,252.0" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.7"/>
+<text x="420" y="221" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Input Credentials &amp; HR Action</text>
+<text x="420" y="237" text-anchor="middle" font-size="10.5" fill="#64748b">Register New Hire or Record Exit</text>
+<rect x="280.0" y="292.0" width="280" height="52" rx="4" fill="#f8fafc" stroke="#1e3a5f" stroke-width="1.7"/>
+<text x="420" y="314" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Verify JWT &amp; Server-Side RBAC</text>
+<text x="420" y="330" text-anchor="middle" font-size="10.5" fill="#64748b">FastAPI current_user &amp; require_roles(&#x27;HR&#x27;)</text>
+<polygon points="420,381.0 517.5,418 420,455.0 322.5,418" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+<text x="420" y="414" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Valid HR</text>
+<text x="420" y="430" text-anchor="middle" font-size="10.5" fill="#64748b">Session?</text>
+<polygon points="56.0,392.0 258.0,392.0 234.0,444.0 32.0,444.0" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.7"/>
+<text x="145" y="414" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Output HTTP 401 / 403</text>
+<text x="145" y="430" text-anchor="middle" font-size="10.5" fill="#64748b">Access denied or reset flow</text>
+<polygon points="420,501.0 525.0,540 420,579.0 315.0,540" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+<text x="420" y="536" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Valid Payload &amp;</text>
+<text x="420" y="552" text-anchor="middle" font-size="10.5" fill="#64748b">Unique Email?</text>
+<polygon points="56.0,514.0 258.0,514.0 234.0,566.0 32.0,566.0" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.7"/>
+<text x="145" y="536" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Output HTTP 409 / 422</text>
+<text x="145" y="552" text-anchor="middle" font-size="10.5" fill="#64748b">Zero partial DB writes</text>
+<path d="M 260.0 645.0 L 260.0 705.0 A 160.0 11 0 0 0 580.0 705.0 L 580.0 645.0 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.7"/>
+<ellipse cx="420" cy="645.0" rx="160.0" ry="11" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.7"/>
+<text x="420" y="677" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Atomic PostgreSQL 17 Commit</text>
+<text x="420" y="693" text-anchor="middle" font-size="10.5" fill="#64748b">employees + lifecycle_events (v1.0) + outbox</text>
+<rect x="272.5" y="766.0" width="295" height="52" rx="4" fill="#f8fafc" stroke="#1e3a5f" stroke-width="1.7"/>
+<text x="420" y="788" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Outbox Worker Claims Delivery</text>
+<text x="420" y="804" text-anchor="middle" font-size="10.5" fill="#64748b">SELECT ... FOR UPDATE SKIP LOCKED</text>
+<polygon points="960,185.0 1072.5,225 960,265.0 847.5,225" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+<text x="960" y="221" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Duplicate or</text>
+<text x="960" y="237" text-anchor="middle" font-size="10.5" fill="#64748b">Stale Event?</text>
+<rect x="1212.5" y="199.0" width="255" height="52" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="1.7"/>
+<text x="1340" y="221" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Suppress Duplicate Delivery</text>
+<text x="1340" y="237" text-anchor="middle" font-size="10.5" fill="#64748b">Log DUPLICATE_IGNORED in audit_logs</text>
+<rect x="817.5" y="322.0" width="285" height="52" rx="4" fill="#f8fafc" stroke="#1e3a5f" stroke-width="1.7"/>
+<text x="960" y="344" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Load Role-to-Access Mappings</text>
+<text x="960" y="360" text-anchor="middle" font-size="10.5" fill="#64748b">Query active access_mapping_rules</text>
+<polygon points="960,417.0 1067.5,455 960,493.0 852.5,455" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+<text x="960" y="451" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Event Type?</text>
+<text x="960" y="467" text-anchor="middle" font-size="10.5" fill="#64748b">hired vs exited</text>
+<rect x="705.0" y="550.0" width="250" height="60" rx="4" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/>
+<line x1="717.0" y1="550.0" x2="717.0" y2="610.0" stroke="#0f766e" stroke-width="1.5"/>
+<line x1="943.0" y1="550.0" x2="943.0" y2="610.0" stroke="#0f766e" stroke-width="1.5"/>
+<text x="830" y="576" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Provision Platform Access</text>
+<text x="830" y="592" text-anchor="middle" font-size="10.5" fill="#64748b">GitHub Team/Invite + Mock Workspace</text>
+<rect x="1017.5" y="550.0" width="255" height="60" rx="4" fill="#fef2f2" stroke="#991b1b" stroke-width="1.8"/>
+<line x1="1029.5" y1="550.0" x2="1029.5" y2="610.0" stroke="#991b1b" stroke-width="1.5"/>
+<line x1="1260.5" y1="550.0" x2="1260.5" y2="610.0" stroke="#991b1b" stroke-width="1.5"/>
+<text x="1145" y="576" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Revoke Platform Access</text>
+<text x="1145" y="592" text-anchor="middle" font-size="10.5" fill="#64748b">DELETE GitHub Org/Invite + Workspace</text>
+<polygon points="960,664.0 1065.0,702 960,740.0 855.0,702" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+<text x="960" y="698" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Connector</text>
+<text x="960" y="714" text-anchor="middle" font-size="10.5" fill="#64748b">HTTP 2xx?</text>
+<rect x="1212.5" y="674.0" width="255" height="56" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.7"/>
+<text x="1340" y="698" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Schedule Retry or Mark FAILED</text>
+<text x="1340" y="714" text-anchor="middle" font-size="10.5" fill="#64748b">Sanitize error &amp; backoff timer</text>
+<path d="M 805.0 804.0 L 805.0 860.0 A 155.0 11 0 0 0 1115.0 860.0 L 1115.0 804.0 Z" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.7"/>
+<ellipse cx="960" cy="804.0" rx="155.0" ry="11" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.7"/>
+<text x="960" y="834" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Persist Grants &amp; Audit Trail</text>
+<text x="960" y="850" text-anchor="middle" font-size="10.5" fill="#64748b">access_grants + event_deliveries SUCCEEDED</text>
+<polygon points="803.5,924.0 1140.5,924.0 1116.5,980.0 779.5,980.0" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.7"/>
+<text x="960" y="948" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Render HR Progress &amp; IT Inspector</text>
+<text x="960" y="964" text-anchor="middle" font-size="10.5" fill="#64748b">Per-platform badges &amp; v1.0 delivery logs</text>
+<rect x="865.0" y="1025.0" width="190" height="46" rx="23.0" fill="#0f172a" stroke="#0f172a" stroke-width="1.8"/>
+<text x="960" y="1044" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">END</text>
+<text x="960" y="1060" text-anchor="middle" font-size="10.5" fill="#cbd5e1">Lifecycle synchronized</text>
+<text x="36" y="1120" font-size="11.5" fill="#64748b">ISO 5807 Symbols:  Stadium = Start / End  ·  Parallelogram = Input / Output  ·  Rectangle = Process  ·  Double-Bar Rectangle = External Connector Module  ·  Diamond = Decision  ·  Cylinder = Database</text>
+</svg>

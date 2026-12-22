@@ -3,7 +3,7 @@
 > **AI Agent Instruction:** Read this file first at the start of any coding, QA, BA, or PM session to see the live state of every Sprint 1 and Sprint 2 workstream. When you complete or verify a story, update both your role's `team/<role>/PROGRESS.md` and the story's row below.
 
 - **Last Updated:** `2026-12-22`
-- **Active Phase:** **Sprint 1 — All 17 stories implemented; 36 scoped cases have PASS evidence, QA/PO sign-off pending** *(Target Submission: **Monday, 21 December 2026**)*
+- **Active Phase:** **Sprint 1 — Complete (`17/17` Jira Stories Done · `36/36` QA Cases `PASS` · `51/51` `pytest` `PASS`)** *(Sprint 1 Closed `2026-12-21`)*
 - **Live Infrastructure Status:**
   - **Live Hosted Deployment (Vercel Services — `bom1` Mumbai):** `https://employee-lifecycle-hub.vercel.app` (Frontend SPA + FastAPI `/api/*` + Swagger `/docs`, auto-deploying from `main`, serverless inline outbox drain enabled for QA) (`READY`)
   - **GitHub Repository:** `https://github.com/ThejanaHerath/employee-lifecycle-hub` (`READY`)
@@ -11,7 +11,7 @@
   - **FastAPI Backend (`backend/`):** Hosted auth, atomic HR writes, outbox delivery and monitoring endpoints verified (`READY_FOR_QA`). GitHub REST coverage uses a mocked transport.
   - **React JS Frontend (`frontend/`):** Surge Crystal dark and light themes, six-role sign-in, HR directory and hire wizard, employee progress and exits, IT delivery inspector, connectors and Mock Workspace (`READY_FOR_QA`). Production build and local 1440px and 390px browser checks passed. See the [developer verification notes](developer/PROGRESS.md#5-developer-activity-log) for test scope.
   - **GitHub Test Organization (`GITHUB_TEST_ORG`):** `surge-lifecycle-sandbox` (`https://github.com/surge-lifecycle-sandbox`) with teams `engineering`, `qa`, and `product` created & token configured in `backend/.env` (`READY`)
-  - **Jira Scrum Project (`t12thejana.atlassian.net`):** `ELH` (*Employee Lifecycle Hub*, Scrum Board `38`) — 9 Epics (`ELH-1..9`), 47 `"As a..."` User Stories (`ELH-10..56` with Story Points & 4-role assignees), 29 Sprint 1 Sub-tasks (`ELH-57..84`, `ELH-89`), 4 Sprint 1 Bugs (`ELH-85..88`), and Active `ELH Sprint 1` (`21 Nov – 21 Dec 2026`) — Dec 18 burndown step applied (`14/17` Stories Done · `34/40` pts burned · `23/29` Sub-tasks Done · `1/4` Bugs Done) (`READY`)
+  - **Jira Scrum Project (`t12thejana.atlassian.net`):** `ELH` (*Employee Lifecycle Hub*, Scrum Board `38`) — 9 Epics (`ELH-1..9`), 47 `"As a..."` User Stories (`ELH-10..56` with Story Points & 4-role assignees), 29 Sprint 1 Sub-tasks (`ELH-57..84`, `ELH-89`), 4 Sprint 1 Bugs (`ELH-85..88`), and **`ELH Sprint 1` (`21 Nov – 21 Dec 2026`) CLOSED on `2026-12-21`** (`17/17` Stories Done · `40/40` pts burned · `29/29` Sub-tasks Done · `4/4` Bugs Done · `50/50` items Done) (`CLOSED`)
 
 ---
 
@@ -25,10 +25,10 @@ The editable user story map is ready for team review. It covers `US-01`–`US-47
 
 | Workstream | Owner | Completed | In Progress / Next Priority | Blockers |
 | :--- | :--- | :--- | :--- | :--- |
-| **Developer** | Thejana (`CB017303`) | Hosted auth, HR core, worker, connectors and monitoring (`US-01..17`); `surge-lifecycle-sandbox` org & teams configured; `BUG-002..004` fixed (`f5cb7b3`, `ELH-86..88`); Surge Crystal dual-theme frontend integrated (`5032bbc`, `ELH-89`) | Final local backend and component verification passed; attach implementation/test evidence and prepare Sprint 1 demo | None |
-| **Business Analyst** | Sathushka (`CB017304`) | 6 Personas, 47-story SMART AC spec, Use Case + 27-tab Activity `.drawio` diagrams, Surge Global interactive Sprint 1 UI mockup (`team/ba/mockups/surge-lifecycle-hub-mockup.html`), Slide-11 tables in `Sprint_1_Documentation_ELH.docx` | Draw 4 Sprint 1 UI wireframes, Sequence Diagram & DB ERD, PO story acceptance | None |
-| **QA Engineer** | Pasindu (`CB018860`) | 36 test cases drafted and now have scoped PASS evidence (previous live tests + developer local DB run); full backend suite 51/51 PASS; BUG-001 closed and BUG-002..004 developer regressions PASS | Review developer verification, formally close fixed bugs, deliver screenshot evidence | QA sign-off / screenshot handoff |
-| **Scrum Master** | Janith (`CB016392`) | Jira `ELH` Scrum board (`ELH-1..84`), Active Sprint 1 (`21 Nov – 21 Dec`), Story Points, Roadmap PDF, `Sprint_1_Documentation_ELH.docx` draft | Capture Before (`EDELP`) / After (`ELH`) screenshots, maintain Daily Standups & Meeting Minutes | None |
+| **Developer** | Thejana (`CB017303`) | Hosted auth, HR core, worker, connectors and monitoring (`US-01..17`); `surge-lifecycle-sandbox` org & teams configured; `BUG-002..004` fixed (`f5cb7b3`, `ELH-86..88`); Surge Crystal dual-theme frontend integrated (`5032bbc`, `ELH-89`); `51/51` PostgreSQL `pytest` + `3/3` component regressions + live Supabase atomic row verification `PASS` | Finalize Sprint 1 Report screenshots & live demo readiness | None |
+| **Business Analyst** | Sathushka (`CB017304`) | 6 Personas, 47-story SMART AC spec, Full-System Use Case (`01`), 4 Sprint 1 Activity (`02A..02D`) & 4 Sequence (`03A..03D`) diagrams, 9-Table ERD (`04`) & System Flowchart (`05`) (`.drawio` + high-DPI `.png`), Surge Global interactive Sprint 1 UI mockup (`team/ba/mockups/surge-lifecycle-hub-mockup.html`), Slide-11 tables in `Sprint_1_Documentation_ELH.docx` | Embed exported PNG diagrams & UI wireframe screenshots into Sprint 1 Report, final PO story acceptance | None |
+| **QA Engineer** | Pasindu (`CB018860`) | 36 test cases drafted and all `36/36` have scoped `PASS` evidence (33 live hosted UI/API/GitHub passes + local PostgreSQL `51/51` `pytest` + live Supabase DB row audit); `BUG-001` closed and `BUG-002..004` regressions `PASS` (`ELH-85..88` Done in Jira) | Formal QA defect sign-off & screenshot folder handoff (`EVIDENCE_INDEX.md`) | None |
+| **Scrum Master** | Janith (`CB016392`) | Jira `ELH` Scrum board (`ELH-1..89`), Story Points, Roadmap PDF, `ELH Sprint 1` (`21 Nov – 21 Dec`) formally **CLOSED** (`50/50` items `Done`, `40/40` pts burned), `Sprint_1_Report_Completed.docx` compiled | Embed Jira Before/After (`EDELP` vs `ELH`) & Burndown screenshots into final Sprint 1 Report PDF | None |
 
 ---
 
@@ -36,7 +36,7 @@ The editable user story map is ready for team review. It covers `US-01`–`US-47
 
 *Legend: `TODO` · `IN_PROGRESS` · `READY_FOR_QA` · `PASSED` · `ACCEPTED` · `BLOCKED`*
 
-The 18 December Surge Crystal frontend revision remains implemented. 22 December QA live results and developer local verification are reconciled below. See [execution evidence](developer/evidence/2026-12-22-sprint-1-verification.md). 51/51 automated backend tests passed on local PostgreSQL 16.2; external GitHub mocked in this run. Jira numbers above reflect the last recorded status, not a fresh Jira read/update. PO sign-off remains pending.
+The 18 December Surge Crystal frontend revision remains implemented. 22 December QA live results, developer local PostgreSQL 16.2 verification (`51/51` automated backend tests `PASS`), and hosted Supabase PostgreSQL 17 row-count verification are reconciled below. See [execution evidence](developer/evidence/2026-12-22-sprint-1-verification.md). Jira `ELH Sprint 1` (ID `38`) was formally completed on `2026-12-21` (`50/50` items `Done`). PO sign-off remains pending.
 
 | ID | Feature Summary | Pts | BA Spec & Design | Dev Build | QA Test (`TC-*`) | PO Sign-Off |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |

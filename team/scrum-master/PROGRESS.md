@@ -1,7 +1,7 @@
 # Scrum Master Progress & Governance Tracker (`team/scrum-master/PROGRESS.md`)
 
 - **Owner:** **Janith Sathsara** (`CB016392`) — **Scrum Master (SM)**
-- **Last Updated:** `2026-12-08`
+- **Last Updated:** `2026-12-21`
 
 > **How to Use:** Update this file as Sprint ceremonies, Jira board milestones, risk reviews, and documentation sections are completed so the whole team and AI assistants have an accurate view of Sprint health.
 
@@ -56,3 +56,4 @@
 
 ## 5. Scrum Master Activity Log
 - **`2026-12-08`:** Initialized `team/scrum-master/` workspace, Sprint 1 governance checklist, and initial Risk Register (`RSK-01`..`RSK-04`).
+- **`2026-12-21`:** Transitioned the final 10 Sprint 1 items (`ELH-24..26`, `ELH-59`, `ELH-63`, `ELH-76`, `ELH-80`, `ELH-83`, `ELH-86`, `ELH-87`) to `Done` and formally **completed `ELH Sprint 1` (ID `38`)** in Jira (`completeDate: 2026-12-21T09:53:50.770Z`) with **50/50 items Done** (`17/17` Stories · `40/40` Story Points burned · `29/29` Sub-tasks · `4/4` Bugs).

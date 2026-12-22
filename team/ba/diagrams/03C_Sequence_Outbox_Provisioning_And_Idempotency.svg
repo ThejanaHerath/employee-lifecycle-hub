@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1040" viewBox="0 0 1520 1040">
+<defs>
+  <marker id="syncHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f172a"/>
+  </marker>
+  <marker id="syncBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="syncTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f766e"/>
+  </marker>
+  <marker id="retHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 1.5 1.5 L 9 5 L 1.5 8.5" fill="none" stroke="#475569" stroke-width="1.6"/>
+  </marker>
+  <marker id="retErr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 1.5 1.5 L 9 5 L 1.5 8.5" fill="none" stroke="#b91c1c" stroke-width="1.6"/>
+  </marker>
+</defs>
+<rect width="1520" height="1040" fill="#ffffff"/>
+<text x="34" y="40" font-size="22" font-weight="700" fill="#0f172a">Sequence Diagram 3 — Outbox Provisioning (GitHub + Workspace) &amp; Idempotency</text>
+<text x="34" y="63" font-size="13" fill="#64748b">Sprint 1 Core Function 3  |  Covers US-10, US-11, US-12, US-15, US-16 &amp; US-17</text>
+<rect x="75" y="165" width="825" height="170" rx="4" fill="#fffbeb" fill-opacity="0.45" stroke="#b45309" stroke-width="1.4"/>
+<rect x="345" y="488" width="1115" height="387" rx="4" fill="#f0fdfa" fill-opacity="0.45" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="345" y1="625" x2="1460" y2="625" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="6 4"/>
+<rect x="365" y="688" width="1080" height="172" rx="4" fill="#ffffff" fill-opacity="0.45" stroke="#334155" stroke-width="1.4"/>
+<line x1="365" y1="778" x2="1445" y2="778" stroke="#334155" stroke-width="1.2" stroke-dasharray="6 4"/>
+<line x1="140" y1="146" x2="140" y2="984" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="42.0" y="92" width="196" height="54" rx="6" fill="#f8fafc" stroke="#1e3a5f" stroke-width="1.7"/>
+<text x="140" y="115" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">IT Admin</text>
+<text x="140" y="132" text-anchor="middle" font-size="10.5" fill="#64748b">«actor» Kavindu</text>
+<line x1="430" y1="146" x2="430" y2="984" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="332.0" y="92" width="196" height="54" rx="6" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.7"/>
+<text x="430" y="115" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">OutboxWorker &amp; API</text>
+<text x="430" y="132" text-anchor="middle" font-size="10.5" fill="#64748b">Worker / /api/deliveries</text>
+<line x1="745" y1="146" x2="745" y2="984" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="647.0" y="92" width="196" height="54" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.7"/>
+<text x="745" y="115" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">PostgreSQL 17</text>
+<text x="745" y="132" text-anchor="middle" font-size="10.5" fill="#64748b">Outbox, Rules &amp; Grants</text>
+<line x1="1065" y1="146" x2="1065" y2="984" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="967.0" y="92" width="196" height="54" rx="6" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.7"/>
+<text x="1065" y="115" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">MockWorkspace</text>
+<text x="1065" y="132" text-anchor="middle" font-size="10.5" fill="#64748b">Sandbox Connector</text>
+<line x1="1375" y1="146" x2="1375" y2="984" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="1277.0" y="92" width="196" height="54" rx="6" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.7"/>
+<text x="1375" y="115" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">GitHub REST API</text>
+<text x="1375" y="132" text-anchor="middle" font-size="10.5" fill="#64748b">api.github.com</text>
+<rect x="424" y="195" width="12" height="127" rx="2" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/>
+<rect x="739" y="220" width="12" height="80" rx="2" fill="#dbeafe" stroke="#334155" stroke-width="1.1"/>
+<rect x="424" y="360" width="12" height="605" rx="2" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/>
+<rect x="739" y="370" width="12" height="95" rx="2" fill="#dbeafe" stroke="#334155" stroke-width="1.1"/>
+<rect x="1059" y="520" width="12" height="45" rx="2" fill="#ccfbf1" stroke="#334155" stroke-width="1.1"/>
+<rect x="739" y="580" width="12" height="30" rx="2" fill="#dbeafe" stroke="#334155" stroke-width="1.1"/>
+<rect x="1369" y="660" width="12" height="130" rx="2" fill="#ccfbf1" stroke="#334155" stroke-width="1.1"/>
+<rect x="739" y="738" width="12" height="28" rx="2" fill="#dbeafe" stroke="#334155" stroke-width="1.1"/>
+<rect x="739" y="822" width="12" height="28" rx="2" fill="#dbeafe" stroke="#334155" stroke-width="1.1"/>
+<rect x="739" y="912" width="12" height="28" rx="2" fill="#dbeafe" stroke="#334155" stroke-width="1.1"/>
+<polygon points="75,165 122,165 122,179 114,187 75,187" fill="#b45309"/>
+<text x="83" y="180" font-size="11.5" font-weight="700" fill="#ffffff">opt</text>
+<rect x="128" y="168" width="322.0" height="17" rx="3" fill="#ffffff" fill-opacity="0.93"/>
+<text x="133" y="180.5" font-size="11.2" font-weight="700" fill="#b45309">[Idempotent Duplicate Event Suppression (US-15)]</text>
+<polygon points="345,488 392,488 392,502 384,510 345,510" fill="#0f766e"/>
+<text x="353" y="503" font-size="11.5" font-weight="700" fill="#ffffff">par</text>
+<rect x="398" y="491" width="250.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.93"/>
+<text x="403" y="503.5" font-size="11.2" font-weight="700" fill="#0f766e">[Mock Workspace Provisioning (US-11)]</text>
+<rect x="353" y="628" width="315.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.93"/>
+<text x="358" y="640.5" font-size="11.2" font-weight="700" fill="#0f766e">[Real GitHub Organization Provisioning (US-12)]</text>
+<polygon points="365,688 412,688 412,702 404,710 365,710" fill="#334155"/>
+<text x="373" y="703" font-size="11.5" font-weight="700" fill="#ffffff">alt</text>
+<rect x="418" y="691" width="159.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.93"/>
+<text x="423" y="703.5" font-size="11.2" font-weight="700" fill="#334155">[GitHub HTTP 200 / 201]</text>
+<rect x="373" y="781" width="185.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.93"/>
+<text x="378" y="793.5" font-size="11.2" font-weight="700" fill="#334155">[GitHub HTTP 5xx / Timeout]</text>
+<line x1="146" y1="202" x2="422" y2="202" stroke="#1d4ed8" stroke-width="1.55" marker-end="url(#syncBlue)"/>
+<rect x="126.1" y="184" width="315.8" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="284.0" y="196" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">1. POST /api/events/{event_id}/simulate-duplicate</text>
+<line x1="436" y1="232" x2="737" y2="232" stroke="#0f766e" stroke-width="1.55" marker-end="url(#syncTeal)"/>
+<rect x="351.1" y="214" width="470.8" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="586.5" y="226" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">2. INSERT event_deliveries ON CONFLICT (connector_id, event_id) DO NOTHING</text>
+<line x1="739" y1="262" x2="438" y2="262" stroke="#475569" stroke-width="1.55" stroke-dasharray="6 4" marker-end="url(#retHead)"/>
+<rect x="455.4" y="244" width="266.2" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="588.5" y="256" text-anchor="middle" font-size="11" font-weight="500" fill="#475569">3. 0 rows inserted (duplicate suppressed)</text>
+<line x1="436" y1="290" x2="737" y2="290" stroke="#0f766e" stroke-width="1.55" marker-end="url(#syncTeal)"/>
+<rect x="450.3" y="272" width="272.4" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="586.5" y="284" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">4. INSERT audit_logs (&#x27;DUPLICATE_IGNORED&#x27;)</text>
+<line x1="424" y1="318" x2="148" y2="318" stroke="#475569" stroke-width="1.55" stroke-dasharray="6 4" marker-end="url(#retHead)"/>
+<rect x="94.0" y="300" width="384.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="286.0" y="312" text-anchor="middle" font-size="11" font-weight="500" fill="#475569">5. 200 OK (DUPLICATE_IGNORED — external APIs not re-invoked)</text>
+<line x1="436" y1="375" x2="737" y2="375" stroke="#0f766e" stroke-width="1.55" marker-end="url(#syncTeal)"/>
+<rect x="425.5" y="357" width="322.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="586.5" y="369" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">6. CLAIM pending delivery (FOR UPDATE SKIP LOCKED)</text>
+<line x1="739" y1="405" x2="438" y2="405" stroke="#475569" stroke-width="1.55" stroke-dasharray="6 4" marker-end="url(#retHead)"/>
+<rect x="449.2" y="387" width="278.6" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="588.5" y="399" text-anchor="middle" font-size="11" font-weight="500" fill="#475569">7. Delivery + employee + v1.0 event context</text>
+<line x1="436" y1="435" x2="737" y2="435" stroke="#0f766e" stroke-width="1.55" marker-end="url(#syncTeal)"/>
+<rect x="394.5" y="417" width="384.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="586.5" y="429" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">8. SELECT target_grant FROM access_mapping_rules (role/team)</text>
+<line x1="739" y1="462" x2="438" y2="462" stroke="#475569" stroke-width="1.55" stroke-dasharray="6 4" marker-end="url(#retHead)"/>
+<rect x="387.2" y="444" width="402.6" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="588.5" y="456" text-anchor="middle" font-size="11" font-weight="500" fill="#475569">9. Mapped targets (e.g. &#x27;engineering&#x27;, &#x27;workspace:engineering&#x27;)</text>
+<line x1="436" y1="528" x2="1057" y2="528" stroke="#0f766e" stroke-width="1.55" marker-end="url(#syncTeal)"/>
+<rect x="601.0" y="510" width="291.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="746.5" y="522" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">10. provision(work_email, &#x27;workspace:&lt;team&gt;&#x27;)</text>
+<line x1="1059" y1="558" x2="438" y2="558" stroke="#475569" stroke-width="1.55" stroke-dasharray="6 4" marker-end="url(#retHead)"/>
+<rect x="609.2" y="540" width="278.6" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="748.5" y="552" text-anchor="middle" font-size="11" font-weight="500" fill="#475569">11. Grant(status=&#x27;ACTIVE&#x27;, http_status=200)</text>
+<line x1="436" y1="592" x2="737" y2="592" stroke="#1d4ed8" stroke-width="1.55" marker-end="url(#syncBlue)"/>
+<rect x="416.2" y="574" width="340.6" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="586.5" y="586" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">12. UPSERT access_grants (ACTIVE) &amp; finish(SUCCEEDED)</text>
+<line x1="436" y1="668" x2="1367" y2="668" stroke="#0f766e" stroke-width="1.55" marker-end="url(#syncTeal)"/>
+<rect x="659.9" y="650" width="483.2" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="901.5" y="662" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">13. PUT /orgs/{org}/teams/{slug}/memberships/{handle} (or POST /invitations)</text>
+<line x1="1369" y1="720" x2="438" y2="720" stroke="#475569" stroke-width="1.55" stroke-dasharray="6 4" marker-end="url(#retHead)"/>
+<rect x="748.7" y="702" width="309.6" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="903.5" y="714" text-anchor="middle" font-size="11" font-weight="500" fill="#475569">14. 200/201 membership (state: active | pending)</text>
+<line x1="436" y1="752" x2="737" y2="752" stroke="#1d4ed8" stroke-width="1.55" marker-end="url(#syncBlue)"/>
+<rect x="410.0" y="734" width="353.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="586.5" y="746" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">15. UPSERT access_grants &amp; event_deliveries (SUCCEEDED)</text>
+<line x1="1369" y1="806" x2="438" y2="806" stroke="#b91c1c" stroke-width="1.55" stroke-dasharray="6 4" marker-end="url(#retErr)"/>
+<rect x="779.7" y="788" width="247.6" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="903.5" y="800" text-anchor="middle" font-size="11" font-weight="500" fill="#b91c1c">16. 503 Unavailable / TimeoutException</text>
+<line x1="436" y1="838" x2="737" y2="838" stroke="#b91c1c" stroke-width="1.55" marker-end="url(#syncHead)"/>
+<rect x="388.3" y="820" width="396.4" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="586.5" y="832" text-anchor="middle" font-size="11" font-weight="600" fill="#b91c1c">17. UPDATE event_deliveries (RETRY_SCHEDULED, sanitized_error)</text>
+<line x1="146" y1="902" x2="422" y2="902" stroke="#1d4ed8" stroke-width="1.55" marker-end="url(#syncBlue)"/>
+<rect x="110.6" y="884" width="346.8" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="284.0" y="896" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">18. GET /api/deliveries (inspect outcomes &amp; v1.0 JSON)</text>
+<line x1="436" y1="926" x2="737" y2="926" stroke="#0f766e" stroke-width="1.55" marker-end="url(#syncTeal)"/>
+<rect x="431.7" y="908" width="309.6" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="586.5" y="920" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">19. SELECT deliveries + events + observed_access</text>
+<line x1="424" y1="956" x2="148" y2="956" stroke="#475569" stroke-width="1.55" stroke-dasharray="6 4" marker-end="url(#retHead)"/>
+<rect x="115.7" y="938" width="340.6" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="286.0" y="950" text-anchor="middle" font-size="11" font-weight="500" fill="#475569">20. 200 OK (per-connector delivery statuses &amp; grants)</text>
+<text x="34" y="1022" font-size="11.5" fill="#64748b">UML 2.5 Sequence Notation:  Solid arrow (→) synchronous call  ·  Dashed arrow (⤏) return response  ·  Vertical bar = lifeline activation  ·  alt / opt / par combined fragments</text>
+</svg>

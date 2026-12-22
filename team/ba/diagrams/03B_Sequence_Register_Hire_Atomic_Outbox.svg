@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="960" viewBox="0 0 1520 960">
+<defs>
+  <marker id="syncHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f172a"/>
+  </marker>
+  <marker id="syncBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="syncTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f766e"/>
+  </marker>
+  <marker id="retHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 1.5 1.5 L 9 5 L 1.5 8.5" fill="none" stroke="#475569" stroke-width="1.6"/>
+  </marker>
+  <marker id="retErr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 1.5 1.5 L 9 5 L 1.5 8.5" fill="none" stroke="#b91c1c" stroke-width="1.6"/>
+  </marker>
+</defs>
+<rect width="1520" height="960" fill="#ffffff"/>
+<text x="34" y="40" font-size="22" font-weight="700" fill="#0f172a">Sequence Diagram 2 — HR Register New Hire &amp; Atomic Transactional Outbox</text>
+<text x="34" y="63" font-size="13" fill="#64748b">Sprint 1 Core Function 2  |  Covers US-06, US-07, US-08 &amp; US-17</text>
+<rect x="80" y="425" width="1375" height="470" rx="4" fill="#f8fafc" fill-opacity="0.45" stroke="#1e3a5f" stroke-width="1.4"/>
+<line x1="80" y1="795" x2="1455" y2="795" stroke="#1e3a5f" stroke-width="1.2" stroke-dasharray="6 4"/>
+<line x1="145" y1="146" x2="145" y2="904" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="47.0" y="92" width="196" height="54" rx="6" fill="#f8fafc" stroke="#1e3a5f" stroke-width="1.7"/>
+<text x="145" y="115" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">HR Officer</text>
+<text x="145" y="132" text-anchor="middle" font-size="10.5" fill="#64748b">«actor» Nadeesha</text>
+<line x1="430" y1="146" x2="430" y2="904" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="332.0" y="92" width="196" height="54" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.7"/>
+<text x="430" y="115" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">React SPA</text>
+<text x="430" y="132" text-anchor="middle" font-size="10.5" fill="#64748b">HR Directory &amp; Hire UI</text>
+<line x1="740" y1="146" x2="740" y2="904" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="642.0" y="92" width="196" height="54" rx="6" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.7"/>
+<text x="740" y="115" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">FastAPI Employees</text>
+<text x="740" y="132" text-anchor="middle" font-size="10.5" fill="#64748b">/api/employees</text>
+<line x1="1070" y1="146" x2="1070" y2="904" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="972.0" y="92" width="196" height="54" rx="6" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.7"/>
+<text x="1070" y="115" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">PostgreSQL 17</text>
+<text x="1070" y="132" text-anchor="middle" font-size="10.5" fill="#64748b">Transactional DB &amp; Outbox</text>
+<line x1="1380" y1="146" x2="1380" y2="904" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="1282.0" y="92" width="196" height="54" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.7"/>
+<text x="1380" y="115" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">OutboxWorker</text>
+<text x="1380" y="132" text-anchor="middle" font-size="10.5" fill="#64748b">Inline / Async Drain</text>
+<rect x="424" y="175" width="12" height="705" rx="2" fill="#dbeafe" stroke="#334155" stroke-width="1.1"/>
+<rect x="734" y="200" width="12" height="660" rx="2" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/>
+<rect x="1064" y="220" width="12" height="45" rx="2" fill="#ccfbf1" stroke="#334155" stroke-width="1.1"/>
+<rect x="1064" y="460" width="12" height="185" rx="2" fill="#ccfbf1" stroke="#334155" stroke-width="1.1"/>
+<rect x="1374" y="675" width="12" height="45" rx="2" fill="#fef3c7" stroke="#334155" stroke-width="1.1"/>
+<polygon points="80,425 127,425 127,439 119,447 80,447" fill="#1e3a5f"/>
+<text x="88" y="440" font-size="11.5" font-weight="700" fill="#ffffff">alt</text>
+<rect x="133" y="428" width="406.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.93"/>
+<text x="138" y="440.5" font-size="11.2" font-weight="700" fill="#1e3a5f">[authorized HR &amp; unique work_email &amp; valid active manager_id]</text>
+<rect x="88" y="798" width="458.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.93"/>
+<text x="93" y="810.5" font-size="11.2" font-weight="700" fill="#1e3a5f">[duplicate work_email (409) or invalid manager (422) or non-HR (403)]</text>
+<line x1="151" y1="180" x2="422" y2="180" stroke="#0f172a" stroke-width="1.55" marker-end="url(#syncHead)"/>
+<rect x="193.7" y="162" width="185.6" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="286.5" y="174" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">1. openRegisterNewHireForm()</text>
+<line x1="436" y1="210" x2="732" y2="210" stroke="#1d4ed8" stroke-width="1.55" marker-end="url(#syncBlue)"/>
+<rect x="454.0" y="192" width="260.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="584.0" y="204" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">2. GET /api/employees?managers_only=true</text>
+<line x1="746" y1="236" x2="1062" y2="236" stroke="#0f766e" stroke-width="1.55" marker-end="url(#syncTeal)"/>
+<rect x="743.0" y="218" width="322.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="904.0" y="230" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">3. SELECT active employees WHERE is_manager = true</text>
+<line x1="1064" y1="262" x2="748" y2="262" stroke="#475569" stroke-width="1.55" stroke-dasharray="6 4" marker-end="url(#retHead)"/>
+<rect x="794.6" y="244" width="222.8" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="906.0" y="256" text-anchor="middle" font-size="11" font-weight="500" fill="#475569">4. Active designated managers list</text>
+<line x1="734" y1="288" x2="438" y2="288" stroke="#475569" stroke-width="1.55" stroke-dasharray="6 4" marker-end="url(#retHead)"/>
+<rect x="502.5" y="270" width="167.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="586.0" y="282" text-anchor="middle" font-size="11" font-weight="500" fill="#475569">5. 200 OK (DirectoryPage)</text>
+<line x1="151" y1="325" x2="422" y2="325" stroke="#0f172a" stroke-width="1.55" marker-end="url(#syncHead)"/>
+<rect x="79.0" y="307" width="415.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="286.5" y="319" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">6. submitHire(full_name, work_email, role, team, github_username)</text>
+<line x1="436" y1="355" x2="732" y2="355" stroke="#1d4ed8" stroke-width="1.55" marker-end="url(#syncBlue)"/>
+<rect x="429.2" y="337" width="309.6" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="584.0" y="349" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">7. POST /api/employees (Bearer JWT, HireRequest)</text>
+<path d="M 746 382 L 784 382 L 784 404 L 748 404" fill="none" stroke="#0f172a" stroke-width="1.5" marker-end="url(#syncHead)"/>
+<rect x="790" y="383" width="270.3" height="18" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="794" y="396" font-size="11" font-weight="600" fill="#0f172a">8. require_roles(&#x27;HR&#x27;) &amp; validate payload</text>
+<line x1="746" y1="468" x2="1062" y2="468" stroke="#0f766e" stroke-width="1.55" marker-end="url(#syncTeal)"/>
+<rect x="708.9" y="450" width="390.2" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="904.0" y="462" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">9. BEGIN + INSERT INTO employees (ACTIVE, sequence_version=1)</text>
+<line x1="746" y1="505" x2="1062" y2="505" stroke="#0f766e" stroke-width="1.55" marker-end="url(#syncTeal)"/>
+<rect x="699.6" y="487" width="408.8" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="904.0" y="499" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">10. INSERT INTO lifecycle_events (&#x27;employee.hired&#x27;, schema v1.0)</text>
+<line x1="746" y1="542" x2="1062" y2="542" stroke="#0f766e" stroke-width="1.55" marker-end="url(#syncTeal)"/>
+<rect x="677.9" y="524" width="452.2" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="904.0" y="536" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">11. INSERT INTO event_deliveries (github_org &amp; mock_workspace, PENDING)</text>
+<line x1="746" y1="579" x2="1062" y2="579" stroke="#0f766e" stroke-width="1.55" marker-end="url(#syncTeal)"/>
+<rect x="730.6" y="561" width="346.8" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="904.0" y="573" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">12. INSERT INTO audit_logs (&#x27;employee.hired&#x27;) + COMMIT</text>
+<line x1="1064" y1="618" x2="748" y2="618" stroke="#475569" stroke-width="1.55" stroke-dasharray="6 4" marker-end="url(#retHead)"/>
+<rect x="788.4" y="600" width="235.2" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="906.0" y="612" text-anchor="middle" font-size="11" font-weight="500" fill="#475569">13. Committed Employee &amp; Outbox rows</text>
+<line x1="746" y1="678" x2="1372" y2="678" stroke="#1d4ed8" stroke-width="1.55" marker-end="url(#syncBlue)"/>
+<rect x="984.8" y="660" width="148.4" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1059.0" y="672" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">14. drain(max_items=6)</text>
+<line x1="1374" y1="712" x2="748" y2="712" stroke="#475569" stroke-width="1.55" stroke-dasharray="6 4" marker-end="url(#retHead)"/>
+<rect x="949.6" y="694" width="222.8" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1061.0" y="706" text-anchor="middle" font-size="11" font-weight="500" fill="#475569">15. Connector deliveries processed</text>
+<line x1="734" y1="745" x2="438" y2="745" stroke="#475569" stroke-width="1.55" stroke-dasharray="6 4" marker-end="url(#retHead)"/>
+<rect x="403.3" y="727" width="365.4" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="586.0" y="739" text-anchor="middle" font-size="11" font-weight="500" fill="#475569">16. 201 Created (Employee, Location: /api/employees/{id})</text>
+<line x1="424" y1="775" x2="153" y2="775" stroke="#475569" stroke-width="1.55" stroke-dasharray="6 4" marker-end="url(#retHead)"/>
+<rect x="112.0" y="757" width="353.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="288.5" y="769" text-anchor="middle" font-size="11" font-weight="500" fill="#475569">17. Render Employee Detail &amp; Onboarding Progress Badges</text>
+<line x1="734" y1="838" x2="438" y2="838" stroke="#b91c1c" stroke-width="1.55" stroke-dasharray="6 4" marker-end="url(#retErr)"/>
+<rect x="384.7" y="820" width="402.6" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="586.0" y="832" text-anchor="middle" font-size="11" font-weight="500" fill="#b91c1c">18. 409 Conflict / 422 Unprocessable / 403 Forbidden (rollback)</text>
+<line x1="424" y1="872" x2="153" y2="872" stroke="#b91c1c" stroke-width="1.55" stroke-dasharray="6 4" marker-end="url(#retErr)"/>
+<rect x="136.8" y="854" width="303.4" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="288.5" y="866" text-anchor="middle" font-size="11" font-weight="500" fill="#b91c1c">19. Display validation or duplicate email error</text>
+<text x="34" y="942" font-size="11.5" fill="#64748b">UML 2.5 Sequence Notation:  Solid arrow (→) synchronous call  ·  Dashed arrow (⤏) return response  ·  Vertical bar = lifeline activation  ·  alt / opt / par combined fragments</text>
+</svg>

@@ -1,7 +1,7 @@
 # Business Analyst Progress Tracker (`team/ba/PROGRESS.md`)
 
 - **Owner:** **Sathushka Weerakoon** (`CB017304`) — **Business Analyst (BA) & Product Owner Proxy**
-- **Last Updated:** `2026-12-21`
+- **Last Updated:** `2026-12-22`
 
 > **How to Use:** Check off items (`- [x]`) as wireframes, diagrams, and User Story spec tables are completed, add links/files in `team/ba/diagrams/`, and update the **Product Owner Story Sign-Off** status once QA passes each feature.
 
@@ -29,9 +29,10 @@
 - *Interactive Clickable HTML Mockup:* `team/ba/mockups/surge-lifecycle-hub-mockup.html` *(press `H` to hide the prototype switcher bar for clean report screenshots)*
 
 ### UML & Database Design Artifacts (Target: By 11 Dec 2026)
-- [ ] Review `01_Use_Case_Diagram.drawio` & `02_Activity_Diagrams_Lifecycle_Flows.drawio` in `app.diagrams.net` and export 300-DPI PNGs into `team/ba/diagrams/`.
-- [ ] Create **`03_Sequence_Diagram.drawio`** (Hire & Atomic Outbox -> Parallel Real GitHub + Mock Workspace with `alt` idempotency/failure block) and export PNG.
-- [ ] Create **`04_Database_ERD.drawio`** matching the 9 tables in `supabase/migrations/20261208100500_init_lifecycle_hub_schema.sql` and export PNG.
+- [x] Review `01_Use_Case_Diagram.drawio` & `02_Sprint1_Activity_Diagrams.drawio` (plus `02_Activity_Diagrams_Lifecycle_Flows.drawio`) and export high-DPI PNGs (`01_Use_Case_Diagram.png`, `02A`–`02D`) into `team/ba/diagrams/` and `Project Management/UML_Diagrams/`.
+- [x] Create **`03_Sprint1_Sequence_Diagrams.drawio`** (4 Sprint 1 core functions: Auth & PKCE Recovery, Register Hire & Atomic Outbox, Parallel GitHub + Mock Workspace Provisioning & Idempotency, and Record Exit & Access Revocation) and export PNGs (`03A`–`03D`).
+- [x] Create **`04_Database_ERD.drawio`** matching all 9 tables in `supabase/migrations/20261208100500_init_lifecycle_hub_schema.sql` + `20261216120000_add_employee_is_manager.sql` and export `04_Database_ERD.png`.
+- [x] Create **`05_System_Flowchart.drawio`** (ISO 5807 Sprint 1 end-to-end event-driven system flowchart) and export `05_System_Flowchart.png`.
 
 ### Sprint 1 Documentation & PO Sign-Off (Target: 12–19 Dec 2026)
 - [ ] Format all 17 Sprint 1 stories (`US-01` – `US-17`) into the 12-row User Story Specification Table format (Slide 11 of `Acceptance-Criteria.pdf`).
@@ -51,3 +52,4 @@
 - **`2026-12-10`** — Proposed keeping the role-scoped workspaces, using violet for primary actions and lavender for selection, keeping Record exit on the full employee record, and showing request dispatch beside the latest observed access in IT. Prioritized accurate per-platform progress in HR and an explicit Not observed state in IT. Reviewed the desktop and mobile concept using sample records. [Craxe design reference](https://www.craxe.org/index.html)
 - **`2026-12-14`** — Created interactive Surge Global Sprint 1 clickable HTML mockup (`team/ba/mockups/surge-lifecycle-hub-mockup.html`) covering all 4 Sprint 1 UI wireframe groups (`US-01`–`US-17`) with hybrid Surge branding (Obsidian Dark Crimson Glass auth matching `LoginScreen.jsx` + Light Editorial HR/IT workspaces aligned with `surge-scenario-04.pdf`), interactive hire/exit/idempotency flows, and a built-in Surge Design Tokens specification drawer.
 - **`2026-12-21` (Codex)** — Checked the story map against Surge Global Scenario 04 and verified all 47 story IDs, statements, dependencies, and planned QA references against the master backlog.
+- **`2026-12-22`** — Finalized and exported the complete Sprint 1 design diagram suite (`.drawio` + high-DPI `.png` in `team/ba/diagrams/` and `Project Management/UML_Diagrams/`): Full-System Use Case Diagram (`01`), 4 Sprint 1 Core Activity Diagrams (`02A`–`02D`), 4 Sprint 1 Core Sequence Diagrams (`03A`–`03D`), 9-Table PostgreSQL 17 Crow's-Foot ERD (`04`), and ISO 5807 Sprint 1 System Flowchart (`05`).

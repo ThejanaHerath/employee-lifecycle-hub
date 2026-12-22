@@ -1,0 +1,423 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1860" height="1290" viewBox="0 0 1860 1290">
+<rect width="1860" height="1290" fill="#ffffff"/>
+<text x="50" y="42" font-size="24" font-weight="700" fill="#0f172a">Employee Lifecycle Hub — Database Entity-Relationship Diagram (ERD)</text>
+<text x="50" y="66" font-size="13.5" fill="#64748b">Supabase PostgreSQL 17 Live Schema (9 Tables · Row-Level Security Enabled · Transactional Outbox &amp; Immutable Audit Trigger)</text>
+<path d="M 260.0 330.0 L 260.0 302.0" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="253.5" y1="324.0" x2="266.5" y2="324.0" stroke="#475569" stroke-width="1.7"/>
+<circle cx="260.0" cy="315.0" r="4.2" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+<line x1="266.5" y1="308.0" x2="253.5" y2="308.0" stroke="#475569" stroke-width="1.7"/>
+<circle cx="260.0" cy="317.0" r="4.2" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+<rect x="266.7" y="302.0" width="90.6" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="312.0" y="314.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">links profile</text>
+<path d="M 50.0 384.0 L 14.0 384.0 L 14.0 560.0 L 50.0 560.0" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="44.0" y1="390.5" x2="44.0" y2="377.5" stroke="#1d4ed8" stroke-width="1.7"/>
+<circle cx="35.0" cy="384.0" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+<line x1="37.0" y1="560.0" x2="50.0" y2="567.5" stroke="#1d4ed8" stroke-width="1.6"/>
+<line x1="37.0" y1="560.0" x2="50.0" y2="552.5" stroke="#1d4ed8" stroke-width="1.6"/>
+<circle cx="31.5" cy="560.0" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+<rect x="6.7" y="311.0" width="90.6" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="52.0" y="323.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">self: manager</text>
+<path d="M 260.0 752.0 L 260.0 825.0" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="266.5" y1="758.0" x2="253.5" y2="758.0" stroke="#b45309" stroke-width="1.7"/>
+<line x1="266.5" y1="764.0" x2="253.5" y2="764.0" stroke="#b45309" stroke-width="1.7"/>
+<line x1="253.5" y1="819.0" x2="266.5" y2="819.0" stroke="#b45309" stroke-width="1.7"/>
+<circle cx="260.0" cy="810.0" r="4.2" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+<rect x="271.1" y="775.0" width="127.8" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="335.0" y="787.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b45309">1:0..1 payroll sync</text>
+<path d="M 515.0 384.0 L 555.0 384.0 L 555.0 176.0 L 695.0 176.0" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="521.0" y1="377.5" x2="521.0" y2="390.5" stroke="#1d4ed8" stroke-width="1.7"/>
+<line x1="527.0" y1="377.5" x2="527.0" y2="390.5" stroke="#1d4ed8" stroke-width="1.7"/>
+<line x1="682.0" y1="176.0" x2="695.0" y2="183.5" stroke="#1d4ed8" stroke-width="1.6"/>
+<line x1="682.0" y1="176.0" x2="695.0" y2="168.5" stroke="#1d4ed8" stroke-width="1.6"/>
+<circle cx="676.5" cy="176.0" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+<rect x="579.8" y="156.0" width="84.4" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="622.0" y="168.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">emits events</text>
+<path d="M 515.0 428.0 L 585.0 428.0 L 585.0 505.0 L 695.0 505.0" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="521.0" y1="421.5" x2="521.0" y2="434.5" stroke="#0f766e" stroke-width="1.7"/>
+<line x1="527.0" y1="421.5" x2="527.0" y2="434.5" stroke="#0f766e" stroke-width="1.7"/>
+<line x1="682.0" y1="505.0" x2="695.0" y2="512.5" stroke="#0f766e" stroke-width="1.6"/>
+<line x1="682.0" y1="505.0" x2="695.0" y2="497.5" stroke="#0f766e" stroke-width="1.6"/>
+<circle cx="676.5" cy="505.0" r="4.2" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+<path d="M 515.0 472.0 L 615.0 472.0 L 615.0 947.0 L 695.0 947.0" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="521.0" y1="465.5" x2="521.0" y2="478.5" stroke="#64748b" stroke-width="1.7"/>
+<circle cx="530.0" cy="472.0" r="4.2" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+<line x1="682.0" y1="947.0" x2="695.0" y2="954.5" stroke="#64748b" stroke-width="1.6"/>
+<line x1="682.0" y1="947.0" x2="695.0" y2="939.5" stroke="#64748b" stroke-width="1.6"/>
+<circle cx="676.5" cy="947.0" r="4.2" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+<path d="M 515.0 516.0 L 540.0 516.0 L 540.0 1115.0 L 1295.0 1115.0 L 1295.0 716.0 L 1345.0 716.0" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="521.0" y1="509.5" x2="521.0" y2="522.5" stroke="#0f766e" stroke-width="1.7"/>
+<line x1="527.0" y1="509.5" x2="527.0" y2="522.5" stroke="#0f766e" stroke-width="1.7"/>
+<line x1="1332.0" y1="716.0" x2="1345.0" y2="723.5" stroke="#0f766e" stroke-width="1.6"/>
+<line x1="1332.0" y1="716.0" x2="1345.0" y2="708.5" stroke="#0f766e" stroke-width="1.6"/>
+<circle cx="1326.5" cy="716.0" r="4.2" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+<rect x="859.9" y="1096.0" width="140.2" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="930.0" y="1108.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f766e">holds platform grants</text>
+<path d="M 930.0 346.0 L 930.0 385.0" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="936.5" y1="352.0" x2="923.5" y2="352.0" stroke="#1d4ed8" stroke-width="1.7"/>
+<line x1="936.5" y1="358.0" x2="923.5" y2="358.0" stroke="#1d4ed8" stroke-width="1.7"/>
+<line x1="930.0" y1="372.0" x2="922.5" y2="385.0" stroke="#1d4ed8" stroke-width="1.6"/>
+<line x1="930.0" y1="372.0" x2="937.5" y2="385.0" stroke="#1d4ed8" stroke-width="1.6"/>
+<line x1="923.5" y1="370.0" x2="936.5" y2="370.0" stroke="#1d4ed8" stroke-width="1.7"/>
+<rect x="941.1" y="356.0" width="127.8" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1005.0" y="368.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">fans out deliveries</text>
+<path d="M 695.0 264.0 L 650.0 264.0 L 650.0 1011.0 L 515.0 1011.0" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="689.0" y1="270.5" x2="689.0" y2="257.5" stroke="#b45309" stroke-width="1.7"/>
+<circle cx="680.0" cy="264.0" r="4.2" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+<line x1="528.0" y1="1011.0" x2="515.0" y2="1003.5" stroke="#b45309" stroke-width="1.6"/>
+<line x1="528.0" y1="1011.0" x2="515.0" y2="1018.5" stroke="#b45309" stroke-width="1.6"/>
+<circle cx="533.5" cy="1011.0" r="4.2" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+<path d="M 1165.0 286.0 L 1195.0 286.0 L 1195.0 969.0 L 1165.0 969.0" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="1171.0" y1="279.5" x2="1171.0" y2="292.5" stroke="#64748b" stroke-width="1.7"/>
+<circle cx="1180.0" cy="286.0" r="4.2" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1178.0" y1="969.0" x2="1165.0" y2="961.5" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1178.0" y1="969.0" x2="1165.0" y2="976.5" stroke="#64748b" stroke-width="1.6"/>
+<circle cx="1183.5" cy="969.0" r="4.2" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+<path d="M 1165.0 220.0 L 1225.0 220.0 L 1225.0 870.0 L 1345.0 870.0" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="1171.0" y1="213.5" x2="1171.0" y2="226.5" stroke="#1d4ed8" stroke-width="1.7"/>
+<circle cx="1180.0" cy="220.0" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+<line x1="1332.0" y1="870.0" x2="1345.0" y2="877.5" stroke="#1d4ed8" stroke-width="1.6"/>
+<line x1="1332.0" y1="870.0" x2="1345.0" y2="862.5" stroke="#1d4ed8" stroke-width="1.6"/>
+<circle cx="1326.5" cy="870.0" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+<path d="M 1577.0 346.0 L 1577.0 385.0" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="1583.5" y1="352.0" x2="1570.5" y2="352.0" stroke="#0f766e" stroke-width="1.7"/>
+<line x1="1583.5" y1="358.0" x2="1570.5" y2="358.0" stroke="#0f766e" stroke-width="1.7"/>
+<line x1="1577.0" y1="372.0" x2="1569.5" y2="385.0" stroke="#0f766e" stroke-width="1.6"/>
+<line x1="1577.0" y1="372.0" x2="1584.5" y2="385.0" stroke="#0f766e" stroke-width="1.6"/>
+<circle cx="1577.0" cy="366.5" r="4.2" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+<rect x="1589.7" y="356.0" width="90.6" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1635.0" y="368.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f766e">defines rules</text>
+<path d="M 1345.0 198.0 L 1255.0 198.0 L 1255.0 483.0 L 1165.0 483.0" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="1339.0" y1="204.5" x2="1339.0" y2="191.5" stroke="#0f766e" stroke-width="1.7"/>
+<line x1="1333.0" y1="204.5" x2="1333.0" y2="191.5" stroke="#0f766e" stroke-width="1.7"/>
+<line x1="1178.0" y1="483.0" x2="1165.0" y2="475.5" stroke="#0f766e" stroke-width="1.6"/>
+<line x1="1178.0" y1="483.0" x2="1165.0" y2="490.5" stroke="#0f766e" stroke-width="1.6"/>
+<circle cx="1183.5" cy="483.0" r="4.2" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+<rect x="1222.1" y="280.0" width="65.8" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1255.0" y="292.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f766e">routes to</text>
+<path d="M 1810.0 242.0 L 1836.0 242.0 L 1836.0 738.0 L 1810.0 738.0" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="1816.0" y1="235.5" x2="1816.0" y2="248.5" stroke="#0f766e" stroke-width="1.7"/>
+<line x1="1822.0" y1="235.5" x2="1822.0" y2="248.5" stroke="#0f766e" stroke-width="1.7"/>
+<line x1="1823.0" y1="738.0" x2="1810.0" y2="730.5" stroke="#0f766e" stroke-width="1.6"/>
+<line x1="1823.0" y1="738.0" x2="1810.0" y2="745.5" stroke="#0f766e" stroke-width="1.6"/>
+<circle cx="1828.5" cy="738.0" r="4.2" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+<path d="M 1345.0 286.0 L 1275.0 286.0 L 1275.0 991.0 L 1165.0 991.0" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="1339.0" y1="292.5" x2="1339.0" y2="279.5" stroke="#64748b" stroke-width="1.7"/>
+<circle cx="1330.0" cy="286.0" r="4.2" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1178.0" y1="991.0" x2="1165.0" y2="983.5" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1178.0" y1="991.0" x2="1165.0" y2="998.5" stroke="#64748b" stroke-width="1.6"/>
+<circle cx="1183.5" cy="991.0" r="4.2" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+<rect x="50" y="100" width="465" height="202" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+<path d="M 50 107 Q 50 100 57 100 L 508 100 Q 515 100 515 107 L 515 138 L 50 138 Z" fill="#1e3a5f"/>
+<text x="64" y="124" font-size="13.5" font-weight="700" fill="#ffffff">public.user_profiles</text>
+<rect x="431.4" y="109" width="73.6" height="20" rx="10" fill="#ffffff" fill-opacity="0.18"/>
+<text x="468.2" y="123" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">RBAC Auth</text>
+<text x="62" y="158" font-size="10" font-weight="700" fill="#1d4ed8">PK, FK</text>
+<text x="124" y="158" font-size="11.5" font-weight="700" fill="#0f172a">user_id</text>
+<text x="282" y="158" font-size="10.8" fill="#64748b">uuid  → auth.users(id)</text>
+<rect x="52" y="165" width="461" height="22" fill="#f8fafc"/>
+<text x="62" y="180" font-size="10" font-weight="700" fill="#b45309">UK</text>
+<text x="124" y="180" font-size="11.5" font-weight="600" fill="#0f172a">email</text>
+<text x="282" y="180" font-size="10.8" fill="#64748b">text NOT NULL</text>
+<text x="124" y="202" font-size="11.5" font-weight="600" fill="#0f172a">full_name</text>
+<text x="282" y="202" font-size="10.8" fill="#64748b">text NOT NULL</text>
+<rect x="52" y="209" width="461" height="22" fill="#f8fafc"/>
+<text x="124" y="224" font-size="11.5" font-weight="600" fill="#0f172a">role</text>
+<text x="282" y="224" font-size="10.8" fill="#64748b">text (&#x27;HR&#x27;|&#x27;IT_ADMIN&#x27;|... 6 roles)</text>
+<text x="62" y="246" font-size="10" font-weight="700" fill="#0f766e">FK</text>
+<text x="124" y="246" font-size="11.5" font-weight="600" fill="#0f172a">employee_id</text>
+<text x="282" y="246" font-size="10.8" fill="#64748b">uuid NULL  → employees(id)</text>
+<rect x="52" y="253" width="461" height="22" fill="#f8fafc"/>
+<text x="124" y="268" font-size="11.5" font-weight="600" fill="#0f172a">created_at</text>
+<text x="282" y="268" font-size="10.8" fill="#64748b">timestamptz DEFAULT now()</text>
+<text x="124" y="290" font-size="11.5" font-weight="600" fill="#0f172a">updated_at</text>
+<text x="282" y="290" font-size="10.8" fill="#64748b">timestamptz DEFAULT now()</text>
+<rect x="50" y="330" width="465" height="422" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+<path d="M 50 337 Q 50 330 57 330 L 508 330 Q 515 330 515 337 L 515 368 L 50 368 Z" fill="#1d4ed8"/>
+<text x="64" y="354" font-size="13.5" font-weight="700" fill="#ffffff">public.employees</text>
+<rect x="367.4" y="339" width="137.6" height="20" rx="10" fill="#ffffff" fill-opacity="0.18"/>
+<text x="436.2" y="353" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Canonical HR Source</text>
+<text x="62" y="388" font-size="10" font-weight="700" fill="#1d4ed8">PK</text>
+<text x="124" y="388" font-size="11.5" font-weight="700" fill="#0f172a">id</text>
+<text x="282" y="388" font-size="10.8" fill="#64748b">uuid DEFAULT gen_random_uuid()</text>
+<rect x="52" y="395" width="461" height="22" fill="#f8fafc"/>
+<text x="62" y="410" font-size="10" font-weight="700" fill="#b45309">UK</text>
+<text x="124" y="410" font-size="11.5" font-weight="600" fill="#0f172a">employee_code</text>
+<text x="282" y="410" font-size="10.8" fill="#64748b">text NOT NULL</text>
+<text x="124" y="432" font-size="11.5" font-weight="600" fill="#0f172a">full_name</text>
+<text x="282" y="432" font-size="10.8" fill="#64748b">text NOT NULL</text>
+<rect x="52" y="439" width="461" height="22" fill="#f8fafc"/>
+<text x="62" y="454" font-size="10" font-weight="700" fill="#b45309">UK</text>
+<text x="124" y="454" font-size="11.5" font-weight="600" fill="#0f172a">work_email</text>
+<text x="282" y="454" font-size="10.8" fill="#64748b">text NOT NULL</text>
+<text x="124" y="476" font-size="11.5" font-weight="600" fill="#0f172a">github_username</text>
+<text x="282" y="476" font-size="10.8" fill="#64748b">text NULL</text>
+<rect x="52" y="483" width="461" height="22" fill="#f8fafc"/>
+<text x="124" y="498" font-size="11.5" font-weight="600" fill="#0f172a">jira_account_id</text>
+<text x="282" y="498" font-size="10.8" fill="#64748b">text NULL</text>
+<text x="124" y="520" font-size="11.5" font-weight="600" fill="#0f172a">job_role</text>
+<text x="282" y="520" font-size="10.8" fill="#64748b">text NOT NULL</text>
+<rect x="52" y="527" width="461" height="22" fill="#f8fafc"/>
+<text x="124" y="542" font-size="11.5" font-weight="600" fill="#0f172a">department_team</text>
+<text x="282" y="542" font-size="10.8" fill="#64748b">text NOT NULL</text>
+<text x="62" y="564" font-size="10" font-weight="700" fill="#0f766e">FK</text>
+<text x="124" y="564" font-size="11.5" font-weight="600" fill="#0f172a">manager_id</text>
+<text x="282" y="564" font-size="10.8" fill="#64748b">uuid NULL  → employees(id)</text>
+<rect x="52" y="571" width="461" height="22" fill="#f8fafc"/>
+<text x="124" y="586" font-size="11.5" font-weight="600" fill="#0f172a">is_manager</text>
+<text x="282" y="586" font-size="10.8" fill="#64748b">boolean DEFAULT false</text>
+<text x="124" y="608" font-size="11.5" font-weight="600" fill="#0f172a">employment_status</text>
+<text x="282" y="608" font-size="10.8" fill="#64748b">text (&#x27;ACTIVE&#x27;|&#x27;ON_LEAVE&#x27;|&#x27;EXITED&#x27;)</text>
+<rect x="52" y="615" width="461" height="22" fill="#f8fafc"/>
+<text x="124" y="630" font-size="11.5" font-weight="600" fill="#0f172a">start_date</text>
+<text x="282" y="630" font-size="10.8" fill="#64748b">date NOT NULL</text>
+<text x="124" y="652" font-size="11.5" font-weight="600" fill="#0f172a">leave_start_date</text>
+<text x="282" y="652" font-size="10.8" fill="#64748b">date NULL</text>
+<rect x="52" y="659" width="461" height="22" fill="#f8fafc"/>
+<text x="124" y="674" font-size="11.5" font-weight="600" fill="#0f172a">exit_date</text>
+<text x="282" y="674" font-size="10.8" fill="#64748b">date NULL</text>
+<text x="124" y="696" font-size="11.5" font-weight="600" fill="#0f172a">sequence_version</text>
+<text x="282" y="696" font-size="10.8" fill="#64748b">integer &gt;= 1 DEFAULT 1</text>
+<rect x="52" y="703" width="461" height="22" fill="#f8fafc"/>
+<text x="62" y="718" font-size="10" font-weight="700" fill="#0f766e">FK</text>
+<text x="124" y="718" font-size="11.5" font-weight="600" fill="#0f172a">created_by</text>
+<text x="282" y="718" font-size="10.8" fill="#64748b">uuid NULL  → auth.users(id)</text>
+<text x="124" y="740" font-size="11.5" font-weight="600" fill="#0f172a">created_at / updated_at</text>
+<text x="282" y="740" font-size="10.8" fill="#64748b">timestamptz DEFAULT now()</text>
+<rect x="50" y="825" width="465" height="224" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+<path d="M 50 832 Q 50 825 57 825 L 508 825 Q 515 825 515 832 L 515 863 L 50 863 Z" fill="#b45309"/>
+<text x="64" y="849" font-size="13.5" font-weight="700" fill="#ffffff">public.mock_payroll_profiles</text>
+<rect x="386.6" y="834" width="118.4" height="20" rx="10" fill="#ffffff" fill-opacity="0.18"/>
+<text x="445.8" y="848" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Sprint 2 Sandbox</text>
+<text x="62" y="883" font-size="10" font-weight="700" fill="#1d4ed8">PK</text>
+<text x="124" y="883" font-size="11.5" font-weight="700" fill="#0f172a">id</text>
+<text x="282" y="883" font-size="10.8" fill="#64748b">uuid DEFAULT gen_random_uuid()</text>
+<rect x="52" y="890" width="461" height="22" fill="#f8fafc"/>
+<text x="62" y="905" font-size="10" font-weight="700" fill="#0f766e">UK, FK</text>
+<text x="124" y="905" font-size="11.5" font-weight="600" fill="#0f172a">employee_id</text>
+<text x="282" y="905" font-size="10.8" fill="#64748b">uuid NOT NULL  → employees(id)</text>
+<text x="62" y="927" font-size="10" font-weight="700" fill="#b45309">UK</text>
+<text x="124" y="927" font-size="11.5" font-weight="600" fill="#0f172a">synthetic_employee_ref</text>
+<text x="282" y="927" font-size="10.8" fill="#64748b">text NOT NULL</text>
+<rect x="52" y="934" width="461" height="22" fill="#f8fafc"/>
+<text x="124" y="949" font-size="11.5" font-weight="600" fill="#0f172a">payroll_status</text>
+<text x="282" y="949" font-size="10.8" fill="#64748b">text (&#x27;ACTIVE&#x27;|&#x27;EXITED&#x27;)</text>
+<text x="124" y="971" font-size="11.5" font-weight="600" fill="#0f172a">effective_hire_date</text>
+<text x="282" y="971" font-size="10.8" fill="#64748b">date NOT NULL</text>
+<rect x="52" y="978" width="461" height="22" fill="#f8fafc"/>
+<text x="124" y="993" font-size="11.5" font-weight="600" fill="#0f172a">effective_exit_date</text>
+<text x="282" y="993" font-size="10.8" fill="#64748b">date NULL</text>
+<text x="62" y="1015" font-size="10" font-weight="700" fill="#0f766e">FK</text>
+<text x="124" y="1015" font-size="11.5" font-weight="600" fill="#0f172a">last_event_id</text>
+<text x="282" y="1015" font-size="10.8" fill="#64748b">uuid NULL  → lifecycle_events(id)</text>
+<rect x="52" y="1022" width="461" height="22" fill="#f8fafc"/>
+<text x="124" y="1037" font-size="11.5" font-weight="600" fill="#0f172a">synced_at</text>
+<text x="282" y="1037" font-size="10.8" fill="#64748b">timestamptz DEFAULT now()</text>
+<rect x="695" y="100" width="470" height="246" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+<path d="M 695 107 Q 695 100 702 100 L 1158 100 Q 1165 100 1165 107 L 1165 138 L 695 138 Z" fill="#1d4ed8"/>
+<text x="709" y="124" font-size="13.5" font-weight="700" fill="#ffffff">public.lifecycle_events</text>
+<rect x="1011.0" y="109" width="144.0" height="20" rx="10" fill="#ffffff" fill-opacity="0.18"/>
+<text x="1083.0" y="123" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Transactional Outbox</text>
+<text x="707" y="158" font-size="10" font-weight="700" fill="#1d4ed8">PK</text>
+<text x="769" y="158" font-size="11.5" font-weight="700" fill="#0f172a">id</text>
+<text x="927" y="158" font-size="10.8" fill="#64748b">uuid DEFAULT gen_random_uuid()</text>
+<rect x="697" y="165" width="466" height="22" fill="#f8fafc"/>
+<text x="707" y="180" font-size="10" font-weight="700" fill="#0f766e">UK*, FK</text>
+<text x="769" y="180" font-size="11.5" font-weight="600" fill="#0f172a">employee_id</text>
+<text x="927" y="180" font-size="10.8" fill="#64748b">uuid NOT NULL  → employees(id)</text>
+<text x="769" y="202" font-size="11.5" font-weight="600" fill="#0f172a">event_type</text>
+<text x="927" y="202" font-size="10.8" fill="#64748b">text (hired | exited | role_changed...)</text>
+<rect x="697" y="209" width="466" height="22" fill="#f8fafc"/>
+<text x="769" y="224" font-size="11.5" font-weight="600" fill="#0f172a">schema_version</text>
+<text x="927" y="224" font-size="10.8" fill="#64748b">text DEFAULT &#x27;1.0&#x27;</text>
+<text x="707" y="246" font-size="10" font-weight="700" fill="#b45309">UK*</text>
+<text x="769" y="246" font-size="11.5" font-weight="600" fill="#0f172a">sequence_version</text>
+<text x="927" y="246" font-size="10.8" fill="#64748b">integer &gt;= 1</text>
+<rect x="697" y="253" width="466" height="22" fill="#f8fafc"/>
+<text x="707" y="268" font-size="10" font-weight="700" fill="#b45309">UK</text>
+<text x="769" y="268" font-size="11.5" font-weight="600" fill="#0f172a">idempotency_key</text>
+<text x="927" y="268" font-size="10.8" fill="#64748b">text NOT NULL</text>
+<text x="707" y="290" font-size="10" font-weight="700" fill="#0f766e">FK</text>
+<text x="769" y="290" font-size="11.5" font-weight="600" fill="#0f172a">actor_user_id</text>
+<text x="927" y="290" font-size="10.8" fill="#64748b">uuid NULL  → auth.users(id)</text>
+<rect x="697" y="297" width="466" height="22" fill="#f8fafc"/>
+<text x="769" y="312" font-size="11.5" font-weight="600" fill="#0f172a">payload</text>
+<text x="927" y="312" font-size="10.8" fill="#64748b">jsonb NOT NULL DEFAULT &#x27;{}&#x27;</text>
+<text x="769" y="334" font-size="11.5" font-weight="600" fill="#0f172a">occurred_at</text>
+<text x="927" y="334" font-size="10.8" fill="#64748b">timestamptz DEFAULT now()</text>
+<rect x="695" y="385" width="470" height="356" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+<path d="M 695 392 Q 695 385 702 385 L 1158 385 Q 1165 385 1165 392 L 1165 423 L 695 423 Z" fill="#0f766e"/>
+<text x="709" y="409" font-size="13.5" font-weight="700" fill="#ffffff">public.event_deliveries</text>
+<rect x="1017.4" y="394" width="137.6" height="20" rx="10" fill="#ffffff" fill-opacity="0.18"/>
+<text x="1086.2" y="408" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Queue &amp; Idempotency</text>
+<text x="707" y="443" font-size="10" font-weight="700" fill="#1d4ed8">PK</text>
+<text x="769" y="443" font-size="11.5" font-weight="700" fill="#0f172a">id</text>
+<text x="927" y="443" font-size="10.8" fill="#64748b">uuid DEFAULT gen_random_uuid()</text>
+<rect x="697" y="450" width="466" height="22" fill="#f8fafc"/>
+<text x="707" y="465" font-size="10" font-weight="700" fill="#0f766e">UK*, FK</text>
+<text x="769" y="465" font-size="11.5" font-weight="600" fill="#0f172a">event_id</text>
+<text x="927" y="465" font-size="10.8" fill="#64748b">uuid NOT NULL  → lifecycle_events(id)</text>
+<text x="707" y="487" font-size="10" font-weight="700" fill="#0f766e">UK*, FK</text>
+<text x="769" y="487" font-size="11.5" font-weight="600" fill="#0f172a">connector_id</text>
+<text x="927" y="487" font-size="10.8" fill="#64748b">text NOT NULL  → connectors(id)</text>
+<rect x="697" y="494" width="466" height="22" fill="#f8fafc"/>
+<text x="707" y="509" font-size="10" font-weight="700" fill="#0f766e">FK</text>
+<text x="769" y="509" font-size="11.5" font-weight="600" fill="#0f172a">employee_id</text>
+<text x="927" y="509" font-size="10.8" fill="#64748b">uuid NOT NULL  → employees(id)</text>
+<text x="769" y="531" font-size="11.5" font-weight="600" fill="#0f172a">operation_action</text>
+<text x="927" y="531" font-size="10.8" fill="#64748b">text (&#x27;PROVISION&#x27;|&#x27;REVOKE&#x27;|...)</text>
+<rect x="697" y="538" width="466" height="22" fill="#f8fafc"/>
+<text x="769" y="553" font-size="11.5" font-weight="600" fill="#0f172a">delivery_status</text>
+<text x="927" y="553" font-size="10.8" fill="#64748b">text (&#x27;PENDING&#x27;..&#x27;SUCCEEDED&#x27;|&#x27;FAILED&#x27;)</text>
+<text x="769" y="575" font-size="11.5" font-weight="600" fill="#0f172a">attempt_count / max</text>
+<text x="927" y="575" font-size="10.8" fill="#64748b">integer DEFAULT 0 / 3</text>
+<rect x="697" y="582" width="466" height="22" fill="#f8fafc"/>
+<text x="769" y="597" font-size="11.5" font-weight="600" fill="#0f172a">next_attempt_at</text>
+<text x="927" y="597" font-size="10.8" fill="#64748b">timestamptz DEFAULT now()</text>
+<text x="769" y="619" font-size="11.5" font-weight="600" fill="#0f172a">http_status</text>
+<text x="927" y="619" font-size="10.8" fill="#64748b">integer NULL</text>
+<rect x="697" y="626" width="466" height="22" fill="#f8fafc"/>
+<text x="769" y="641" font-size="11.5" font-weight="600" fill="#0f172a">sanitized_error</text>
+<text x="927" y="641" font-size="10.8" fill="#64748b">text NULL</text>
+<text x="769" y="663" font-size="11.5" font-weight="600" fill="#0f172a">response_summary</text>
+<text x="927" y="663" font-size="10.8" fill="#64748b">jsonb NOT NULL DEFAULT &#x27;{}&#x27;</text>
+<rect x="697" y="670" width="466" height="22" fill="#f8fafc"/>
+<text x="769" y="685" font-size="11.5" font-weight="600" fill="#0f172a">is_replay</text>
+<text x="927" y="685" font-size="10.8" fill="#64748b">boolean DEFAULT false</text>
+<text x="769" y="707" font-size="11.5" font-weight="600" fill="#0f172a">last_attempted / completed</text>
+<text x="927" y="707" font-size="10.8" fill="#64748b">timestamptz NULL</text>
+<rect x="697" y="714" width="466" height="22" fill="#f8fafc"/>
+<text x="769" y="729" font-size="11.5" font-weight="600" fill="#0f172a">created_at</text>
+<text x="927" y="729" font-size="10.8" fill="#64748b">timestamptz DEFAULT now()</text>
+<rect x="695" y="805" width="470" height="268" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+<path d="M 695 812 Q 695 805 702 805 L 1158 805 Q 1165 805 1165 812 L 1165 843 L 695 843 Z" fill="#334155"/>
+<text x="709" y="829" font-size="13.5" font-weight="700" fill="#ffffff">public.audit_logs</text>
+<rect x="1017.4" y="814" width="137.6" height="20" rx="10" fill="#ffffff" fill-opacity="0.18"/>
+<text x="1086.2" y="828" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Append-Only Trigger</text>
+<text x="707" y="863" font-size="10" font-weight="700" fill="#1d4ed8">PK</text>
+<text x="769" y="863" font-size="11.5" font-weight="700" fill="#0f172a">id</text>
+<text x="927" y="863" font-size="10.8" fill="#64748b">uuid DEFAULT gen_random_uuid()</text>
+<rect x="697" y="870" width="466" height="22" fill="#f8fafc"/>
+<text x="769" y="885" font-size="11.5" font-weight="600" fill="#0f172a">occurred_at</text>
+<text x="927" y="885" font-size="10.8" fill="#64748b">timestamptz DEFAULT now()</text>
+<text x="707" y="907" font-size="10" font-weight="700" fill="#0f766e">FK</text>
+<text x="769" y="907" font-size="11.5" font-weight="600" fill="#0f172a">actor_user_id</text>
+<text x="927" y="907" font-size="10.8" fill="#64748b">uuid NULL  → auth.users(id)</text>
+<rect x="697" y="914" width="466" height="22" fill="#f8fafc"/>
+<text x="769" y="929" font-size="11.5" font-weight="600" fill="#0f172a">actor_label</text>
+<text x="927" y="929" font-size="10.8" fill="#64748b">text NOT NULL</text>
+<text x="707" y="951" font-size="10" font-weight="700" fill="#0f766e">FK</text>
+<text x="769" y="951" font-size="11.5" font-weight="600" fill="#0f172a">employee_id</text>
+<text x="927" y="951" font-size="10.8" fill="#64748b">uuid NULL  → employees(id)</text>
+<rect x="697" y="958" width="466" height="22" fill="#f8fafc"/>
+<text x="707" y="973" font-size="10" font-weight="700" fill="#0f766e">FK</text>
+<text x="769" y="973" font-size="11.5" font-weight="600" fill="#0f172a">event_id</text>
+<text x="927" y="973" font-size="10.8" fill="#64748b">uuid NULL  → lifecycle_events(id)</text>
+<text x="707" y="995" font-size="10" font-weight="700" fill="#0f766e">FK</text>
+<text x="769" y="995" font-size="11.5" font-weight="600" fill="#0f172a">connector_id</text>
+<text x="927" y="995" font-size="10.8" fill="#64748b">text NULL  → connectors(id)</text>
+<rect x="697" y="1002" width="466" height="22" fill="#f8fafc"/>
+<text x="769" y="1017" font-size="11.5" font-weight="600" fill="#0f172a">action</text>
+<text x="927" y="1017" font-size="10.8" fill="#64748b">text NOT NULL</text>
+<text x="769" y="1039" font-size="11.5" font-weight="600" fill="#0f172a">outcome</text>
+<text x="927" y="1039" font-size="10.8" fill="#64748b">text NOT NULL</text>
+<rect x="697" y="1046" width="466" height="22" fill="#f8fafc"/>
+<text x="769" y="1061" font-size="11.5" font-weight="600" fill="#0f172a">details</text>
+<text x="927" y="1061" font-size="10.8" fill="#64748b">jsonb NOT NULL DEFAULT &#x27;{}&#x27;</text>
+<rect x="1345" y="100" width="465" height="246" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+<path d="M 1345 107 Q 1345 100 1352 100 L 1803 100 Q 1810 100 1810 107 L 1810 138 L 1345 138 Z" fill="#0f766e"/>
+<text x="1359" y="124" font-size="13.5" font-weight="700" fill="#ffffff">public.connectors</text>
+<rect x="1675.2" y="109" width="124.8" height="20" rx="10" fill="#ffffff" fill-opacity="0.18"/>
+<text x="1737.6" y="123" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Platform Registry</text>
+<text x="1357" y="158" font-size="10" font-weight="700" fill="#1d4ed8">PK</text>
+<text x="1419" y="158" font-size="11.5" font-weight="700" fill="#0f172a">id</text>
+<text x="1577" y="158" font-size="10.8" fill="#64748b">text (&#x27;github_org&#x27;|&#x27;mock_workspace&#x27;...)</text>
+<rect x="1347" y="165" width="461" height="22" fill="#f8fafc"/>
+<text x="1419" y="180" font-size="11.5" font-weight="600" fill="#0f172a">display_name</text>
+<text x="1577" y="180" font-size="10.8" fill="#64748b">text NOT NULL</text>
+<text x="1419" y="202" font-size="11.5" font-weight="600" fill="#0f172a">connector_kind</text>
+<text x="1577" y="202" font-size="10.8" fill="#64748b">text (&#x27;REAL&#x27;|&#x27;MOCK&#x27;)</text>
+<rect x="1347" y="209" width="461" height="22" fill="#f8fafc"/>
+<text x="1419" y="224" font-size="11.5" font-weight="600" fill="#0f172a">status</text>
+<text x="1577" y="224" font-size="10.8" fill="#64748b">text (&#x27;ENABLED&#x27;|&#x27;PAUSED&#x27;|&#x27;DISABLED&#x27;)</text>
+<text x="1419" y="246" font-size="11.5" font-weight="600" fill="#0f172a">subscribed_events</text>
+<text x="1577" y="246" font-size="10.8" fill="#64748b">text[] NOT NULL</text>
+<rect x="1347" y="253" width="461" height="22" fill="#f8fafc"/>
+<text x="1419" y="268" font-size="11.5" font-weight="600" fill="#0f172a">self_service_password_url</text>
+<text x="1577" y="268" font-size="10.8" fill="#64748b">text NULL</text>
+<text x="1419" y="290" font-size="11.5" font-weight="600" fill="#0f172a">simulate_fault_mode</text>
+<text x="1577" y="290" font-size="10.8" fill="#64748b">text NULL (&#x27;HTTP_503&#x27;|&#x27;TIMEOUT&#x27;)</text>
+<rect x="1347" y="297" width="461" height="22" fill="#f8fafc"/>
+<text x="1419" y="312" font-size="11.5" font-weight="600" fill="#0f172a">config_summary</text>
+<text x="1577" y="312" font-size="10.8" fill="#64748b">jsonb NOT NULL DEFAULT &#x27;{}&#x27;</text>
+<text x="1419" y="334" font-size="11.5" font-weight="600" fill="#0f172a">updated_at</text>
+<text x="1577" y="334" font-size="10.8" fill="#64748b">timestamptz DEFAULT now()</text>
+<rect x="1345" y="385" width="465" height="202" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+<path d="M 1345 392 Q 1345 385 1352 385 L 1803 385 Q 1810 385 1810 392 L 1810 423 L 1345 423 Z" fill="#0f766e"/>
+<text x="1359" y="409" font-size="13.5" font-weight="700" fill="#ffffff">public.access_mapping_rules</text>
+<rect x="1675.2" y="394" width="124.8" height="20" rx="10" fill="#ffffff" fill-opacity="0.18"/>
+<text x="1737.6" y="408" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Entitlement Rules</text>
+<text x="1357" y="443" font-size="10" font-weight="700" fill="#1d4ed8">PK</text>
+<text x="1419" y="443" font-size="11.5" font-weight="700" fill="#0f172a">id</text>
+<text x="1577" y="443" font-size="10.8" fill="#64748b">uuid DEFAULT gen_random_uuid()</text>
+<rect x="1347" y="450" width="461" height="22" fill="#f8fafc"/>
+<text x="1357" y="465" font-size="10" font-weight="700" fill="#b45309">UK*</text>
+<text x="1419" y="465" font-size="11.5" font-weight="600" fill="#0f172a">subject_type</text>
+<text x="1577" y="465" font-size="10.8" fill="#64748b">text (&#x27;ROLE&#x27;|&#x27;TEAM&#x27;)</text>
+<text x="1357" y="487" font-size="10" font-weight="700" fill="#b45309">UK*</text>
+<text x="1419" y="487" font-size="11.5" font-weight="600" fill="#0f172a">subject_value</text>
+<text x="1577" y="487" font-size="10.8" fill="#64748b">text NOT NULL</text>
+<rect x="1347" y="494" width="461" height="22" fill="#f8fafc"/>
+<text x="1357" y="509" font-size="10" font-weight="700" fill="#0f766e">UK*, FK</text>
+<text x="1419" y="509" font-size="11.5" font-weight="600" fill="#0f172a">connector_id</text>
+<text x="1577" y="509" font-size="10.8" fill="#64748b">text NOT NULL  → connectors(id)</text>
+<text x="1357" y="531" font-size="10" font-weight="700" fill="#b45309">UK*</text>
+<text x="1419" y="531" font-size="11.5" font-weight="600" fill="#0f172a">target_grant</text>
+<text x="1577" y="531" font-size="10.8" fill="#64748b">text NOT NULL</text>
+<rect x="1347" y="538" width="461" height="22" fill="#f8fafc"/>
+<text x="1419" y="553" font-size="11.5" font-weight="600" fill="#0f172a">is_active</text>
+<text x="1577" y="553" font-size="10.8" fill="#64748b">boolean DEFAULT true</text>
+<text x="1419" y="575" font-size="11.5" font-weight="600" fill="#0f172a">created_at / updated_at</text>
+<text x="1577" y="575" font-size="10.8" fill="#64748b">timestamptz DEFAULT now()</text>
+<rect x="1345" y="640" width="465" height="290" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+<path d="M 1345 647 Q 1345 640 1352 640 L 1803 640 Q 1810 640 1810 647 L 1810 678 L 1345 678 Z" fill="#0f766e"/>
+<text x="1359" y="664" font-size="13.5" font-weight="700" fill="#ffffff">public.access_grants</text>
+<rect x="1656.0" y="649" width="144.0" height="20" rx="10" fill="#ffffff" fill-opacity="0.18"/>
+<text x="1728.0" y="663" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Grants &amp; Drift State</text>
+<text x="1357" y="698" font-size="10" font-weight="700" fill="#1d4ed8">PK</text>
+<text x="1419" y="698" font-size="11.5" font-weight="700" fill="#0f172a">id</text>
+<text x="1577" y="698" font-size="10.8" fill="#64748b">uuid DEFAULT gen_random_uuid()</text>
+<rect x="1347" y="705" width="461" height="22" fill="#f8fafc"/>
+<text x="1357" y="720" font-size="10" font-weight="700" fill="#0f766e">UK*, FK</text>
+<text x="1419" y="720" font-size="11.5" font-weight="600" fill="#0f172a">employee_id</text>
+<text x="1577" y="720" font-size="10.8" fill="#64748b">uuid NOT NULL  → employees(id)</text>
+<text x="1357" y="742" font-size="10" font-weight="700" fill="#0f766e">UK*, FK</text>
+<text x="1419" y="742" font-size="11.5" font-weight="600" fill="#0f172a">connector_id</text>
+<text x="1577" y="742" font-size="10.8" fill="#64748b">text NOT NULL  → connectors(id)</text>
+<rect x="1347" y="749" width="461" height="22" fill="#f8fafc"/>
+<text x="1419" y="764" font-size="11.5" font-weight="600" fill="#0f172a">external_account_ref</text>
+<text x="1577" y="764" font-size="10.8" fill="#64748b">text NULL</text>
+<text x="1357" y="786" font-size="10" font-weight="700" fill="#b45309">UK*</text>
+<text x="1419" y="786" font-size="11.5" font-weight="600" fill="#0f172a">grant_name</text>
+<text x="1577" y="786" font-size="10.8" fill="#64748b">text NOT NULL</text>
+<rect x="1347" y="793" width="461" height="22" fill="#f8fafc"/>
+<text x="1419" y="808" font-size="11.5" font-weight="600" fill="#0f172a">grant_status</text>
+<text x="1577" y="808" font-size="10.8" fill="#64748b">text (&#x27;PENDING_INVITE&#x27;|&#x27;ACTIVE&#x27;|&#x27;REVOKED&#x27;)</text>
+<text x="1419" y="830" font-size="11.5" font-weight="600" fill="#0f172a">has_drift</text>
+<text x="1577" y="830" font-size="10.8" fill="#64748b">boolean DEFAULT false</text>
+<rect x="1347" y="837" width="461" height="22" fill="#f8fafc"/>
+<text x="1419" y="852" font-size="11.5" font-weight="600" fill="#0f172a">observed_state</text>
+<text x="1577" y="852" font-size="10.8" fill="#64748b">text NULL</text>
+<text x="1357" y="874" font-size="10" font-weight="700" fill="#0f766e">FK</text>
+<text x="1419" y="874" font-size="11.5" font-weight="600" fill="#0f172a">source_event_id</text>
+<text x="1577" y="874" font-size="10.8" fill="#64748b">uuid NULL  → lifecycle_events(id)</text>
+<rect x="1347" y="881" width="461" height="22" fill="#f8fafc"/>
+<text x="1419" y="896" font-size="11.5" font-weight="600" fill="#0f172a">granted_at / revoked_at</text>
+<text x="1577" y="896" font-size="10.8" fill="#64748b">timestamptz</text>
+<text x="1419" y="918" font-size="11.5" font-weight="600" fill="#0f172a">updated_at</text>
+<text x="1577" y="918" font-size="10.8" fill="#64748b">timestamptz DEFAULT now()</text>
+<rect x="50" y="1148" width="1760" height="106" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="72" y="1174" font-size="12.5" font-weight="700" fill="#0f172a">Crow's-Foot Cardinality &amp; Key Constraint Legend</text>
+<text x="72" y="1198" font-size="11.5" fill="#334155">PK = Primary Key   ·   FK = Foreign Key   ·   UK = Unique Constraint   ·   UK* = Composite / Partial Unique Key (e.g. event_deliveries (connector_id, event_id) WHERE NOT is_replay)</text>
+<text x="72" y="1220" font-size="11.5" fill="#475569">||  Mandatory One (1)     ·     o|  Optional One (0..1)     ·     |&lt;  One or Many (1..*)     ·     o&lt;  Zero or Many (0..*)     ·     Note: user_profiles, employees, lifecycle_events &amp; audit_logs also reference Supabase auth.users(id).</text>
+<text x="72" y="1240" font-size="11" fill="#64748b">Immutability &amp; Security: All 9 public tables enforce PostgreSQL Row-Level Security (RLS) via private.get_my_role(); BEFORE UPDATE OR DELETE trigger on public.audit_logs enforces append-only compliance.</text>
+</svg>
